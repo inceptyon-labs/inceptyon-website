@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy — INCEPTŸON by Inceptyon Labs</title>
-    <meta name="description" content="INCEPTŸON Privacy Policy. We collect zero personal data. Your privacy is absolute.">
+    <meta name="description" content="INCEPTŸON Privacy Policy. What the app stores on your device, what it sends, and who receives it.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://inceptyon.io/privacy.html" />
 
@@ -219,8 +219,8 @@
 <body>
     <div class="header">
         <h1>INCEPTŸON Privacy Policy</h1>
-        <p class="subtitle">Lifeform Preservation & Nurture • Your Privacy is Absolute</p>
-        <p class="last-updated">Last Updated: November 11, 2025</p>
+        <p class="subtitle">Lifeform Preservation & Nurture</p>
+        <p class="last-updated">Last Updated: December 25, 2026</p>
     </div>
 
     <div class="container">
@@ -228,7 +228,7 @@
 
         <div class="tldr">
             <h2>TL;DR</h2>
-            <p><strong>We don't collect, store, or share your personal information.</strong> INCEPTŸON operates completely offline after download. Your game progress stays on your device. Your privacy is our priority.</p>
+            <p><strong>No account, no ads, and we never receive your saved game.</strong> The App has no usage analytics (version 1.1.0 and earlier did). It sends crash reports to Google Firebase. When you open the Lab or Settings, our server and RevenueCat receive a random player ID, which they use for AI species credits and purchases. We never ask for your name or email.</p>
         </div>
 
         <h2>1. Introduction</h2>
@@ -238,17 +238,16 @@
         <p>INCEPTŸON does not collect, store, transmit, or share:</p>
         <ul>
             <li><strong>Personal information</strong> (name, email, phone number, address)</li>
-            <li><strong>Location data</strong> (GPS coordinates, IP address)</li>
-            <li><strong>Device identifiers</strong> (IDFA, IDFV, Android Advertising ID)</li>
-            <li><strong>Photos, contacts, or other device data</strong></li>
-            <li><strong>Gameplay data or progress</strong> (stored locally only)</li>
-            <li><strong>Behavioral tracking or advertising data</strong></li>
+            <li><strong>Precise location</strong> (GPS coordinates)</li>
+            <li><strong>Photos, contacts, or files</strong></li>
+            <li><strong>Your saved game</strong> (we never receive it)</li>
+            <li><strong>Data for showing ads</strong> (the App has no ads)</li>
             <li><strong>Biometric data</strong></li>
-            <li><strong>Payment information</strong> (handled exclusively by Apple/Google if IAP are added)</li>
+            <li><strong>Payment information</strong> (handled by Apple and Google)</li>
         </ul>
 
         <h2>3. Information Stored Locally on Your Device</h2>
-        <p>INCEPTŸON stores the following data <strong>locally on your device only</strong>. This data is never transmitted to our servers or third parties:</p>
+        <p>INCEPTŸON stores the following data <strong>locally on your device</strong>. We never receive your saved game. Section 4 lists what the App does send:</p>
 
         <table>
             <thead>
@@ -267,7 +266,7 @@
                 <tr>
                     <td>User Preferences</td>
                     <td>Accessibility settings (text size, color-blind mode, audio volume)</td>
-                    <td>iOS UserDefaults / Android SharedPreferences</td>
+                    <td>Local SQLite database</td>
                 </tr>
                 <tr>
                     <td>Achievement Progress</td>
@@ -279,46 +278,65 @@
                     <td>Multiple save slots (if feature is added)</td>
                     <td>Local device storage</td>
                 </tr>
+                <tr>
+                    <td>Random Player ID</td>
+                    <td>Links your purchases and AI species to this device</td>
+                    <td>iOS Keychain / Android encrypted storage</td>
+                </tr>
             </tbody>
         </table>
 
-        <p>This data is stored using iOS/Android secure storage mechanisms and is never shared with us or third parties. If you uninstall the app, all local data is permanently deleted.</p>
+        <p>Uninstalling the App deletes your saved game from the device. Your phone's own backup, such as iCloud or Google backup, may include a copy. On iOS, the random player ID can stay in the Keychain after you uninstall.</p>
 
-        <h2>4. Analytics & Crash Reporting (Age-Gated)</h2>
-        <p>For users <strong>age 13 and older who explicitly opt-in</strong>, we use privacy-focused analytics and crash reporting:</p>
+        <h2>4. Information the App Sends</h2>
+        <p>The services below receive data from the App. Crash reporting starts when you open the App, for every player. The App has no setting that turns it off.</p>
 
-        <h3>4.1 Sentry (Crash Reporting)</h3>
+        <h3>4.1 Google Analytics for Firebase (Version 1.1.0 and Earlier)</h3>
+        <p>Later versions do not contain Google Analytics. Update the App to stop this collection. In version 1.1.0 and earlier:</p>
         <ul>
-            <li><strong>Purpose:</strong> Detect and fix app crashes to improve stability</li>
-            <li><strong>Data Collected:</strong> Anonymized crash logs (device model, iOS version, crash stack traces)</li>
-            <li><strong>No PII:</strong> We do not collect names, emails, or identifiable information</li>
-            <li><strong>Retention:</strong> Crash logs retained for 90 days</li>
-            <li><strong>Opt-Out:</strong> Disable in Settings → Privacy → Crash Reporting</li>
-            <li><strong>Privacy Policy:</strong> <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">sentry.io/privacy</a></li>
+            <li><strong>Purpose:</strong> See how many people play and which screens they use</li>
+            <li><strong>Data Collected:</strong> Some of the screens you open, sessions, in-app purchase events, device model, operating system, language, app version, and approximate location (city or region) that Google works out from your IP address</li>
+            <li><strong>Identifiers:</strong> A random ID for this installation, the vendor identifier (IDFV) on iOS, and the advertising ID on Android where the device provides it</li>
+            <li><strong>Retention:</strong> Google Analytics keeps data linked to these identifiers for 14 months at most</li>
+            <li><strong>Privacy Policy:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
         </ul>
 
-        <h3>4.2 Posthog (Usage Analytics)</h3>
+        <h3>4.2 Firebase Crashlytics (Crash Reporting)</h3>
         <ul>
-            <li><strong>Purpose:</strong> Understand feature usage to improve the app (e.g., "How many players reach Ganymede?")</li>
-            <li><strong>Data Collected:</strong> Anonymous event tracking (e.g., "user completed tutorial", "species unlocked")</li>
-            <li><strong>No Cross-Site Tracking:</strong> Posthog does not track you across other apps or websites</li>
-            <li><strong>Retention:</strong> Analytics events retained for 1 year</li>
-            <li><strong>Opt-Out:</strong> Disable in Settings → Privacy → Analytics</li>
-            <li><strong>Privacy Policy:</strong> <a href="https://posthog.com/privacy" target="_blank" rel="noopener">posthog.com/privacy</a></li>
+            <li><strong>Purpose:</strong> Find and fix crashes</li>
+            <li><strong>Data Collected:</strong> Crash stack traces, device model, operating system version, app version, memory and disk space, and a random installation ID</li>
+            <li><strong>Retention:</strong> 90 days, after which Google starts removing the data</li>
+            <li><strong>Privacy Policy:</strong> <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
         </ul>
 
-        <div class="highlight-box">
-            <p><strong>For users under 13:</strong> Analytics and crash reporting are <strong>automatically disabled</strong> to comply with COPPA (Children's Online Privacy Protection Act). An age gate on first launch disables these features.</p>
-        </div>
+        <h3>4.3 RevenueCat (Purchases)</h3>
+        <ul>
+            <li><strong>Purpose:</strong> Confirm and restore in-app purchases</li>
+            <li><strong>When:</strong> When you open the Lab or Settings, and when you buy or restore something</li>
+            <li><strong>Data Collected:</strong> Your purchase history in the App, a random player ID, device model, operating system and app version, language, store country, and the vendor identifier (IDFV) on iOS. Apple and Google handle payment, and we never see your card or billing details</li>
+            <li><strong>Privacy Policy:</strong> <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></li>
+        </ul>
 
-        <h2>5. Third-Party Services</h2>
-        <p>INCEPTŸON does <strong>not</strong> integrate third-party services that collect data, including:</p>
+        <h3>4.4 AI Species Generator</h3>
+        <ul>
+            <li><strong>Checking Your Credits:</strong> When you open the Lab or Settings, the App sends your random player ID to our server, which creates a record for it</li>
+            <li><strong>Creating a Species:</strong> The App also sends the current habitat, the species you own, gameplay totals (taps, resources, prestige count, and play time), and the rarity your quiz result earned</li>
+            <li><strong>Data We Store:</strong> The player ID, your generation credits, the purchases that added them, and the species created. Our server runs on Cloudflare</li>
+            <li><strong>Server Logs:</strong> The text sent to the AI providers, request details, and usage counts, marked with the first 8 characters of your player ID</li>
+            <li><strong>Species Pictures:</strong> Stored at public links on images.inceptyon.io with no player ID. The App downloads them from there</li>
+            <li><strong>IP Address:</strong> Kept for up to 25 hours to limit how many requests one connection can make</li>
+            <li><strong>AI Providers:</strong> Google Gemini and fal.ai receive a text description built from your gameplay to create the species and its picture. They do not receive your player ID</li>
+        </ul>
+
+        <h3>4.5 Update Check</h3>
+        <p>The App asks our website whether a newer version is available. The request carries no player ID. Like any web request, it shows our host your IP address.</p>
+
+        <h2>5. What the App Does Not Include</h2>
         <ul>
             <li>❌ No advertising networks (no ads)</li>
             <li>❌ No social media SDKs (no Facebook, Twitter, etc.)</li>
             <li>❌ No cloud save or account systems (no login required)</li>
             <li>❌ No in-app messaging or chat systems</li>
-            <li>❌ No payment processors (future IAP handled by Apple/Google only)</li>
         </ul>
 
         <h2>6. Educational Content Sources</h2>
@@ -330,83 +348,79 @@
         </ul>
         <p>No personal data is transmitted when accessing this content, as all assets are bundled within the app.</p>
 
-        <h2>7. Children's Privacy (COPPA Compliance)</h2>
-        <p>INCEPTŸON is designed for ages <strong>9+</strong> and complies with the Children's Online Privacy Protection Act (COPPA):</p>
+        <h2>7. Children's Privacy</h2>
+        <p>INCEPTŸON is designed for ages <strong>9+</strong>. The App does not ask for a player's age, so the services in Section 4 receive data from children too. Versions after 1.1.0 have no usage analytics:</p>
 
         <div class="info-box">
             <ul style="margin-bottom: 0;">
-                <li><i class="fas fa-check-circle check-icon"></i>We do not knowingly collect personal information from children under 13</li>
-                <li><i class="fas fa-check-circle check-icon"></i>Age gate on first launch disables analytics for users under 13</li>
-                <li><i class="fas fa-check-circle check-icon"></i>No advertising or behavioral tracking</li>
+                <li><i class="fas fa-check-circle check-icon"></i>We never ask a child for a name, email, photo, or contact details</li>
+                <li><i class="fas fa-check-circle check-icon"></i>No advertising</li>
                 <li><i class="fas fa-check-circle check-icon"></i>No user-generated content or social features</li>
                 <li><i class="fas fa-check-circle check-icon"></i>No chat, messaging, or communication with other players</li>
-                <li><i class="fas fa-check-circle check-icon"></i>All gameplay is local and offline</li>
+                <li><i class="fas fa-check-circle check-icon"></i>We never receive a child's saved game</li>
             </ul>
         </div>
 
-        <p><strong>Parents:</strong> If you have questions about your child's privacy while using INCEPTŸON, contact us at <a href="mailto:privacy@inceptyon.io">privacy@inceptyon.io</a>.</p>
+        <p><strong>Parents:</strong> To ask about your child's data or have it deleted, contact us at <a href="mailto:privacy@inceptyon.io">privacy@inceptyon.io</a>.</p>
 
         <h2>8. Data Retention & Deletion</h2>
 
         <h3>8.1 Local Data (Game Progress)</h3>
         <ul>
             <li><strong>Stored:</strong> Locally on your device indefinitely (until you uninstall)</li>
-            <li><strong>Deletion:</strong> Uninstall the app to permanently remove all local data</li>
-            <li><strong>No Cloud Backup:</strong> We do not have access to your game progress</li>
+            <li><strong>Deletion:</strong> Uninstall the app to remove your saved game</li>
+            <li><strong>Backups:</strong> We do not have access to your game progress. Your phone's own backup may include it</li>
         </ul>
 
-        <h3>8.2 Analytics Data (If Opted-In)</h3>
+        <h3>8.2 Data the App Sends</h3>
         <ul>
-            <li><strong>Crash Logs:</strong> Retained for 90 days, then automatically deleted</li>
-            <li><strong>Analytics Events:</strong> Retained for 1 year, then automatically deleted</li>
-            <li><strong>Anonymous Data:</strong> No way to identify individual users in this data</li>
+            <li><strong>Crash Reports:</strong> Kept for 90 days, after which Google starts removing them</li>
+            <li><strong>Analytics (version 1.1.0 and earlier):</strong> Kept in Google Analytics for 14 months at most</li>
+            <li><strong>Player ID, Credits, and AI Species:</strong> Kept on our server until you ask us to delete them</li>
+            <li><strong>Purchase History:</strong> Kept by RevenueCat, Apple, and Google so purchases can be restored</li>
         </ul>
 
         <h3>8.3 Data Requests</h3>
-        <p>Since we don't collect personal data, there is no personal data to request or delete. If you have concerns, contact <a href="mailto:privacy@inceptyon.io">privacy@inceptyon.io</a>.</p>
+        <p>To get a copy of the data tied to your player ID, or to have it deleted, contact <a href="mailto:privacy@inceptyon.io">privacy@inceptyon.io</a>. The App does not show your player ID, so include a purchase receipt or the name of an AI species you created to help us find your records.</p>
 
         <h2>9. Data Security</h2>
         <p>INCEPTŸON employs industry-standard security practices:</p>
         <ul>
             <li><strong>Local Encryption:</strong> iOS and Android automatically encrypt app data using device-level encryption</li>
-            <li><strong>No Cloud Storage:</strong> Your game progress never leaves your device</li>
-            <li><strong>HTTPS/TLS:</strong> Analytics (if enabled) use encrypted HTTPS connections</li>
+            <li><strong>No Cloud Save:</strong> We never receive your saved game</li>
+            <li><strong>HTTPS/TLS:</strong> Data the App sends travels over encrypted HTTPS connections</li>
             <li><strong>No Login:</strong> No passwords to compromise, no accounts to hack</li>
         </ul>
 
         <h2>10. International Users & Data Transfers</h2>
-        <p>INCEPTŸON operates entirely offline. If analytics are enabled:</p>
-        <ul>
-            <li><strong>Sentry:</strong> Data may be processed in the United States and EU (GDPR compliant)</li>
-            <li><strong>Posthog:</strong> Data may be processed in the United States (privacy-focused, no cross-border data sales)</li>
-        </ul>
+        <p>We operate from the United States. Google, RevenueCat, Cloudflare, and fal.ai may process the data in Section 4 in the United States and other countries.</p>
         <p>By using INCEPTŸON, you consent to this data processing. If you are located in the EU/EEA, you have rights under GDPR (see Section 11).</p>
 
         <h2>11. Your Privacy Rights</h2>
 
         <h3>11.1 For All Users</h3>
         <ul>
-            <li><strong>Right to Opt-Out:</strong> Disable analytics and crash reporting in Settings → Privacy</li>
-            <li><strong>Right to Delete:</strong> Uninstall the app to delete all local data</li>
+            <li><strong>Right to Stop Collection:</strong> Uninstall the App. There is no in-app switch for crash reporting yet</li>
+            <li><strong>Right to Delete:</strong> Uninstall the app to delete your saved game, and email us to delete the data on our server</li>
             <li><strong>Right to Know:</strong> This Privacy Policy discloses all data practices</li>
         </ul>
 
         <h3>11.2 For EU/EEA Users (GDPR)</h3>
         <p>Under the General Data Protection Regulation (GDPR), you have the right to:</p>
         <ul>
-            <li><strong>Access:</strong> Request information about data collected (none, except anonymized analytics if opted-in)</li>
-            <li><strong>Rectification:</strong> Request correction of inaccurate data (not applicable—no personal data)</li>
-            <li><strong>Erasure:</strong> Request deletion of data (uninstall app; contact us for analytics data)</li>
-            <li><strong>Portability:</strong> Request data in machine-readable format (game progress is local; export via app settings if feature is added)</li>
-            <li><strong>Objection:</strong> Object to data processing (disable analytics in settings)</li>
+            <li><strong>Access:</strong> Request a copy of the data tied to your player ID</li>
+            <li><strong>Rectification:</strong> Request correction of inaccurate data</li>
+            <li><strong>Erasure:</strong> Request deletion of data (uninstall app; contact us for data on our server and analytics data)</li>
+            <li><strong>Portability:</strong> Request data in machine-readable format</li>
+            <li><strong>Objection:</strong> Object to data processing (contact us)</li>
         </ul>
         <p>To exercise these rights, contact <a href="mailto:privacy@inceptyon.io">privacy@inceptyon.io</a>.</p>
 
         <h3>11.3 For California Users (CCPA)</h3>
         <p>Under the California Consumer Privacy Act (CCPA), you have the right to:</p>
         <ul>
-            <li><strong>Know:</strong> Request disclosure of data collected (none, except anonymized analytics if opted-in)</li>
-            <li><strong>Delete:</strong> Request deletion of data (uninstall app; contact us for analytics data)</li>
+            <li><strong>Know:</strong> Request disclosure of the data collected about you</li>
+            <li><strong>Delete:</strong> Request deletion of data (uninstall app; contact us for data on our server and analytics data)</li>
             <li><strong>Opt-Out:</strong> Opt-out of data "sales" (not applicable—we don't sell data)</li>
         </ul>
         <p>To exercise these rights, contact <a href="mailto:privacy@inceptyon.io">privacy@inceptyon.io</a>.</p>
@@ -415,7 +429,6 @@
         <p>We may update this Privacy Policy as app features evolve. Changes will be posted at:</p>
         <ul>
             <li><strong>Web:</strong> <a href="https://inceptyon.io/privacy">inceptyon.io/privacy</a></li>
-            <li><strong>In-App Notification:</strong> Alert on next launch (for material changes)</li>
         </ul>
         <p>Your continued use of INCEPTŸON after changes constitutes acceptance of the updated Privacy Policy.</p>
 
@@ -432,8 +445,8 @@
         <p>This Privacy Policy is governed by the laws of Florida, United States. By using INCEPTŸON, you consent to this Privacy Policy.</p>
 
         <div class="highlight-box">
-            <p><strong>Effective Date:</strong> November 11, 2025<br>
-            <strong>Version:</strong> 1.0.0</p>
+            <p><strong>Effective Date:</strong> December 25, 2026<br>
+            <strong>Version:</strong> 2.0.0</p>
         </div>
 
         <hr style="margin: 3rem 0; border: none; border-top: 1px solid #ddd;">

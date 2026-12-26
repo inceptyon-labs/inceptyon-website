@@ -16,18 +16,17 @@ All files have been created in the `public/` directory and will be accessible at
 **Purpose:** Required by Apple for App Store submission
 
 **Content:**
-- Complete COPPA-compliant privacy policy
-- Zero data collection statement
-- Age-gated analytics (Sentry, Posthog) for 13+ only
+- What the app stores on the device and what it sends
+- Services that receive data: Crashlytics, RevenueCat, the AI species server
 - GDPR/CCPA compliance sections
 - Data retention policies
 - Children's privacy protections
 - Contact information
 
 **Key Points:**
-- ✅ TLDR section: "We don't collect your data"
-- ✅ Detailed analytics opt-in explanation
-- ✅ COPPA compliance for under-13
+- ✅ TLDR section: no account, no ads, we never receive the saved game
+- ✅ Each service, what it receives and for how long
+- ✅ Children's section: no age gate, no analytics after version 1.1.0
 - ✅ Educational content sources (NASA/ESA)
 - ✅ Legal compliance (GDPR, CCPA)
 
