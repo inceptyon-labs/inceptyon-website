@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  future: { hoverOnlyWhenSupported: true },
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -7,42 +8,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#0E1218',
-        carbon: '#181C24',
-        graphite: '#363B45',
-        steel: '#6A727E',
-        slate: '#A6ACB6',
-        mist: '#C0C4CB',
-        halogen: '#E8EAEC',
-        bone: '#EBE6D7',
-        paper: '#F7F4EA',
-        filament: {
-          DEFAULT: '#E1925A',
-          hover: '#C97D48',
-        },
-        phosphor: '#7BC07A',
-        caution: '#C03A35',
+        // Gold and navy come from the Siren, Ithaca, Argo and Ephemeris icons.
+        sun: '#F5B83D',
+        navy: '#0F2440',
+        ink: '#14181F',
+        muted: '#4A5361',
+        mist: '#EDF1F5',
+        // One flat ground per featured app, taken from that app's own screens.
+        siren: '#0B5560',
+        argo: '#275C9E',
+        mise: '#AE5237',
+        space: '#05080D',
       },
       fontFamily: {
-        sans: ['Geist', 'Söhne', '-apple-system', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', '"Berkeley Mono"', 'ui-monospace', 'monospace'],
-        display: ['Geist', '"Söhne Breit"', '"NB Architekt"', 'sans-serif'],
+        sans: ['"Public Sans"', 'system-ui', 'sans-serif'],
       },
       fontWeight: {
-        display: '900',
-      },
-      letterSpacing: {
-        mono: '0.08em',
-        'mono-wide': '0.1em',
-        display: '-0.025em',
-        'display-tight': '-0.02em',
-      },
-      transitionTimingFunction: {
-        instrument: 'cubic-bezier(0.2, 0.0, 0.2, 1)',
-      },
-      transitionDuration: {
-        instrument: '320ms',
-        architectural: '600ms',
+        title: '630',
       },
     },
   },

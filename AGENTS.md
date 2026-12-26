@@ -10,7 +10,7 @@ This repository contains the **Inceptyon Labs LLC** marketing website — a mode
 
 ```bash
 npm install              # Install dependencies
-npm run dev             # Start dev server at http://localhost:5173
+npm run dev             # Start dev server at http://localhost:3000
 npm run build           # Build for production (outputs to dist/)
 npm run preview         # Preview production build
 ```
@@ -21,55 +21,34 @@ npm run preview         # Preview production build
 
 ### Single-Page Application Structure
 
-The website is a classic React SPA with a simple, flat component hierarchy:
+`src/App.jsx` composes the page and holds one piece of state: which app is selected. The selection is mirrored in the address (`/#siren`), so a link can open an app and it survives a trip to the store and back.
 
-- **App.jsx** (`src/App.jsx`) - Root component that composes all sections sequentially
-- **Components** (`src/components/`) - Self-contained section components:
-  - `AnimatedBackground.jsx` - Canvas-based animated gradient orbs with grid overlay
-  - `NavBar.jsx` - Sticky navigation with smooth scroll to sections
-  - `Hero.jsx` - Landing section with headline, CTA, scroll indicator
-  - `About.jsx` - Two-column layout with feature cards
-  - `Work.jsx` - Project showcase grid with status badges
-  - `Contact.jsx` - Email link and social media icons
-  - `Footer.jsx` - Copyright and legal links
-
-**Key Pattern**: Each component is a full-height section (`<section id="...">`). Navigation uses anchor links with smooth scrolling. No routing library needed.
+- `Header.jsx` - Name and links, folding into a native popover menu below 1024px
+- `Hero.jsx` - Headline, "Find an app" and "Get support", real app screens
+- `Featured.jsx` - Four large app panels. A swipe row on phones, a full-width wall from 1024px
+- `AllApps.jsx` + `AppDetails.jsx` - Every project as an icon in three groups. Details open under the row on phones and stay open below the wall from 1024px
+- `Support.jsx` - Support, privacy and terms links for every project that has them
+- `About.jsx`, `Footer.jsx` - Who we are, contact, copyright
+- `Screen.jsx` - App screenshot with its smaller copy in `srcset`
 
 ### Styling System
 
-**Tailwind Configuration** (`tailwind.config.js`):
-- Custom color palette: `navy-{900,800,700}`, `cyan-{400,500}`, `gray-{100,200,300}`
-- Custom fonts: Space Grotesk (headings), Inter (body)
-- Extended backdrop blur utilities
-
-**Global Styles** (`src/index.css`):
-- Tailwind base imports
-- Custom gradient classes (`.text-gradient`, `.bg-gradient`)
-- Font face declarations for Space Grotesk and Inter
+- Tailwind colours in `tailwind.config.js`: `sun` and `navy` for the studio, one flat ground per featured app (`siren`, `argo`, `mise`, `space`).
+- Public Sans, self-hosted at `public/home/fonts/` with its licence.
+- `src/index.css` holds the base styles, buttons, and the positions of the opening screenshots.
 
 ### Animation Strategy
 
-Uses **Framer Motion** exclusively for animations:
-- `useInView` hook triggers scroll-based animations (once only, with margin offset)
-- Stagger delays on lists (e.g., project cards use `delay={0.1 * index}`)
-- Hover states use `whileHover` (e.g., `{ y: -10 }` for card lift)
-- All animations are performance-optimized (GPU-accelerated transforms)
+Framer Motion, wrapped in `<MotionConfig reducedMotion="user">`. That setting covers transforms and layout only, so anything else (such as the height of the phone details) checks `useReducedMotion`.
 
 ### Content Management
 
-**Projects** are defined as a simple array in `Work.jsx:51-82`:
-```jsx
-const projects = [
-  { title: 'Name', tagline: 'Description', status: 'Coming Soon' | 'In Development' | 'Available' }
-]
-```
-
-Status badges auto-style based on status value (see `statusColors` in `Work.jsx:9-13`).
+`src/lib/projects.js` is the only source for project names, text, status, dates and links. `src/lib/labels.js` turns its codes into the words visitors read (`DEPLOYED` becomes "Released"). Copy never names or hints at a film, franchise or director.
 
 ### Build Configuration
 
 **Vite** (`vite.config.js`):
-- Dev server runs on port 5173 with auto-open
+- Dev server runs on port 3000 with auto-open
 - Uses `@vitejs/plugin-react` for Fast Refresh
 - Production builds to `dist/` with automatic optimization
 - Configured for SPA with proper asset handling
@@ -95,29 +74,19 @@ To deploy a fork:
 - **No linting configured** - Add ESLint if code quality checks needed
 - **No TypeScript** - Pure JavaScript with JSX
 - **No backend** - Static site only, no API routes
-- **Contact email**: `hello@inceptyon.io` (hardcoded in Contact.jsx)
-- **Social links**: GitHub/LinkedIn/X in Contact.jsx (update URLs there)
+- **Contact email and social links**: `About.jsx` (the email is also in `Header.jsx`, `Support.jsx` and `AppDetails.jsx`)
 - **Favicon**: Custom SVG in `public/favicon.svg`
 
 ## Making Changes
 
-### Adding New Projects
-Edit `src/components/Work.jsx`, add to `projects` array (line 51)
+### Adding a Project
+Add an entry to `src/lib/projects.js` with `kind`, `plain`, `group` and `icon` as well as the older fields. The headline count, the icon wall and the support list update themselves.
 
-### Changing Colors
-Edit `tailwind.config.js` color definitions, then components will inherit
+- `icon`: a 192px square WebP in `public/home/icons/`, with no rounded corners (CSS rounds it).
+- `screen` (optional): a 700px-wide WebP in `public/home/screens/` named `<name>-700.webp`, plus a 400px copy named `<name>-400.webp`. Crop out any store caption.
 
-### Updating Content
-- Hero text: `src/components/Hero.jsx`
-- About features: `src/components/About.jsx`
-- Contact info: `src/components/Contact.jsx`
-
-### Modifying Animations
-All animations use Framer Motion. Key props:
-- `initial` - Starting state
-- `animate` - End state (triggered by `isInView`)
-- `transition` - Duration, delay, easing
-- `whileHover` - Interactive state
+### Changing the Featured Apps
+Edit `src/components/Featured.jsx`. Each panel is laid out by hand; its text and links still come from `projects.js`.
 
 ## Package Versions
 
@@ -133,7 +102,7 @@ Run `npm outdated` to check for updates.
 
 `docs/architecture.json` is the Archify spec for the system overview
 (browser-side React page components, the visitor-to-Cloudflare Pages load path,
-the browser and Pages trust boundaries, Google Fonts and outbound links), with
+the browser and Pages trust boundaries, and outbound links), with
 file:line sources pinned to a commit. If a change adds, removes, or rewires a
 top-level component, external service, trust boundary, or the deploy shape,
 update the spec after committing it: re-pin `meta.repository.revision` to

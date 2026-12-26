@@ -41,9 +41,9 @@ Tagline: "Systems for impossible ideas."
 - `hello@inceptyon.io` is the studio address. `support@inceptyon.io` is app support, and the app support pages promise a reply from a real person, usually within a day or two.
 - The catalog lives in `src/lib/projects.js`. Entries are numbered oldest to newest and carry a status: CONCEPT, IN-DEVELOPMENT, DEPLOYED or ACTIVE.
 - **Catalog rule:** in-development work belongs in the catalog, not only released apps.
-- An entry's optional `support`, `privacy` and `terms` links in `src/lib/projects.js` build the footer's App Support list. A new app with a help page needs them set.
+- An entry's optional `support`, `privacy` and `terms` links in `src/lib/projects.js` build the home page's support section. A new app with a help page needs them set.
 - Privacy and support copy makes factual and legal statements about each app. Change it only to match what the app does.
-- Terminology: a catalog entry is a "dossier". The game's catalog name is "INCEPTYON: JOVIAN SYSTEM", to separate it from the studio. The public name is "FoodieMerge", although its repository is `foodymerge`.
+- Terminology: the home page says "app" or "project". The game's catalog name is "INCEPTYON: JOVIAN SYSTEM", to separate it from the studio. The public name is "FoodieMerge", although its repository is `foodymerge`.
 
 ## Brand Commitments
 
@@ -55,14 +55,14 @@ Fixed:
 
 Current, open to change:
 
-- `inceptyon-labs-brand-kit-v0.3.md` describes the voice, naming and visual system the studio site uses now. It is the reference for work that extends the site, but it is not binding on a redesign.
+- `inceptyon-labs-brand-kit-v0.3.md` describes the earlier "dossier" look. The home page no longer uses it; the share images from `scripts/generate-og.js` still do.
 
 ## Evidence on Hand
 
 - 18 catalog entries with descriptions, dates, status and links: `src/lib/projects.js`. A plain-language version: `public/llms.txt`.
 - Project logos: `public/project-*`. Studio image: `public/studio.png`. Logo explorations: `public/brand-concepts/`.
 - Live store listings and project sites linked from the catalog, and public repositories at github.com/inceptyon-labs.
-- Established 2024-03-12 (`src/lib/studio.js`).
+- Established 2024-03-12.
 - The repository has no testimonials, press coverage, user counts, ratings or revenue figures. Do not invent any.
 
 ## Product Principles
@@ -75,4 +75,4 @@ Current, open to change:
 ## Accessibility & Inclusion
 
 - No formal standard has been chosen (open decision).
-- Existing behavior to preserve: `prefers-reduced-motion` is honored and live clocks become static, keyboard focus is visible, and status is never shown by color alone.
+- Existing behavior to preserve: `prefers-reduced-motion` is honored, keyboard focus is visible, and status is never shown by color alone.

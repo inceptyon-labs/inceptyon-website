@@ -1,6 +1,10 @@
 // Canonical project catalog. Numbered chronologically — 01 is the oldest,
 // the highest number is the most recent. Time runs forward through the catalog.
 // Update established_on / latest_release as projects move through their lifecycle.
+//
+// The home page reads `kind` (two or three words under the icon), `plain` (one
+// or two sentences a stranger understands), `group` (phone | web | computer),
+// `icon` (192px square WebP) and the optional `screen`.
 
 const D = (y, m, d) => new Date(Date.UTC(y, m - 1, d))
 
@@ -15,6 +19,12 @@ export const PROJECTS = [
     signal: 'Taste, mapped.',
     description:
       'Unwyned builds a personal flavor topology from your sensory thresholds and uses it to recommend bottles you have not tried but are likely to love. iOS, Android, and web.',
+    group: 'phone',
+    kind: 'Wine picks',
+    plain:
+      'Scan a wine list and see which bottles fit your taste, best match first.',
+    icon: '/home/icons/unwyned.webp',
+    screen: { src: '/home/screens/unwyned-lineup-700.webp', width: 700, height: 1405, alt: 'Unwyned ranking wines from a scanned list by how well they match' },
     instances: ['iOS', 'ANDROID', 'WEB'],
     stack: ['FLUTTER', 'SUPABASE'],
     established_on: D(2024, 5, 1),
@@ -38,6 +48,11 @@ export const PROJECTS = [
     signal: 'Numbers, plotted patiently.',
     description:
       'Sequentyol is a public mathematics surface for exploring integer sequences and their structure — a slow instrument for reading patterns that live in the OEIS and beyond.',
+    group: 'web',
+    kind: 'Number sequences',
+    plain:
+      'A website for exploring integer sequences and the patterns inside them.',
+    icon: '/home/icons/sequentyol.webp',
     instances: ['WEB'],
     stack: ['NEXT.JS', 'POSTGRES'],
     established_on: D(2024, 7, 20),
@@ -59,6 +74,12 @@ export const PROJECTS = [
     signal: 'Tend the moons of an alien Jupiter.',
     description:
       'A meditative simulation of speculative ecosystems on the moons of an alien gas giant. Your job is observation and small interventions; the game is what the system does back.',
+    group: 'phone',
+    kind: 'Space science game',
+    plain:
+      'A calm game about strange life on the moons of a gas giant. You watch, step in a little, and see what happens.',
+    icon: '/home/icons/inceptyon.webp',
+    screen: { src: '/home/screens/moon-europa-640.webp', width: 640, height: 646, alt: 'Europa, one of the moons in INCEPTYON' },
     instances: ['iOS', 'ANDROID'],
     stack: ['FLUTTER'],
     established_on: D(2024, 10, 15),
@@ -82,6 +103,12 @@ export const PROJECTS = [
     signal: 'Quiet machines.',
     description:
       'A native macOS cleaner driven by YAML safety rules and explained on-device by an MLX model. Designed for users who would rather read why a file is being deleted than trust a button.',
+    group: 'computer',
+    kind: 'Mac cleaner',
+    plain:
+      'Finds what is filling up your Mac and shows the reason for every file it suggests, before you delete anything.',
+    icon: '/home/icons/gargantua.webp',
+    screen: { src: '/home/screens/gargantua-dashboard-1200.webp', width: 1200, height: 840, alt: 'Gargantua showing how much space it can free on a Mac' },
     instances: ['macOS'],
     stack: ['SWIFT', 'MLX', 'YAML'],
     established_on: D(2025, 1, 8),
@@ -103,6 +130,12 @@ export const PROJECTS = [
     signal: 'Kitchen-ready, before the kitchen.',
     description:
       'A grocery and meal planner that treats home cooking as a small operations problem. Lists, recipes, weekly plans, and local store deals — everything ready before the kitchen turns on.',
+    group: 'phone',
+    kind: 'Meal planning',
+    plain:
+      'Grocery lists, recipes, weekly meal plans and local store deals in one app.',
+    icon: '/home/icons/mise.webp',
+    screen: { src: '/home/screens/mise-list-700.webp', width: 700, height: 1559, alt: 'A Mise grocery list sorted by store aisle' },
     instances: ['iOS'],
     stack: ['SWIFT', 'SWIFTDATA'],
     established_on: D(2025, 3, 10),
@@ -126,6 +159,11 @@ export const PROJECTS = [
     signal: 'Run dungeons while you sleep.',
     description:
       'A Gigaverse dungeon-run controller. Automates progress through routines you would otherwise grind manually, with a dashboard for queues, runs, and outcomes.',
+    group: 'web',
+    kind: 'Game automation',
+    plain:
+      'Runs Gigaverse dungeons for you, with a dashboard for the queue, each run and the results.',
+    icon: '/home/icons/gigabrain.webp',
     instances: ['CLI', 'WEB'],
     stack: ['NEXT.JS', 'NODE', 'POSTGRES'],
     established_on: D(2025, 6, 10),
@@ -146,6 +184,11 @@ export const PROJECTS = [
     signal: 'The watch that doesn’t.',
     description:
       'A monitoring surface for autonomous agents and prediction-market trading bots. Operator-grade telemetry: positions, faults, drift, and the slow tells that show up before things break.',
+    group: 'computer',
+    kind: 'Agent monitoring',
+    plain:
+      'Watches AI agents and prediction-market trading bots, and shows the early signs that something is going wrong.',
+    icon: '/home/icons/insomnia.webp',
     instances: ['DASHBOARD'],
     stack: ['HONO', 'REACT', 'POSTGRES'],
     established_on: D(2025, 9, 5),
@@ -166,6 +209,11 @@ export const PROJECTS = [
     signal: 'Information, refracted.',
     description:
       'An always-on information dashboard for Raspberry Pi displays. Plugins compose what the room sees: weather, transit, calendar, agent status, anything addressable.',
+    group: 'computer',
+    kind: 'Wall dashboard',
+    plain:
+      'An always-on information screen for Raspberry Pi. Plugins add weather, transit, your calendar and more.',
+    icon: '/home/icons/lensing.webp',
     instances: ['RASPBERRY PI', 'WEB'],
     stack: ['SVELTEKIT', 'NODE'],
     established_on: D(2025, 11, 12),
@@ -186,6 +234,11 @@ export const PROJECTS = [
     signal: 'A field guide to nothing real.',
     description:
       'Generative bestiary for fictional ecosystems, with provenance recorded on-chain. Each entry is a small, named, non-real organism — the catalog is the artifact.',
+    group: 'web',
+    kind: 'Invented creatures',
+    plain:
+      'A generated field guide to creatures that do not exist, with every entry recorded on-chain.',
+    icon: '/home/icons/xenodex.webp',
     instances: ['WEB'],
     stack: ['NEXT.JS', 'WEB3'],
     established_on: D(2025, 12, 1),
@@ -207,6 +260,11 @@ export const PROJECTS = [
     signal: 'A league, scored and seeded.',
     description:
       'A full-stack golf league platform with fantasy scoring, draft mechanics, and weekly handicap tracking. Built on edge infrastructure so the season runs faster than the round.',
+    group: 'web',
+    kind: 'Golf league',
+    plain:
+      'Runs a golf league online, with fantasy scoring, drafts and weekly handicaps.',
+    icon: '/home/icons/gulfcoasthackers.webp',
     instances: ['WEB'],
     stack: ['REACT 19', 'HONO', 'CLOUDFLARE', 'NEON'],
     established_on: D(2025, 12, 23),
@@ -227,6 +285,11 @@ export const PROJECTS = [
     signal: 'Trust, but inspect.',
     description:
       'A health auditing suite for AI-agent codebases. Runs across dependencies, secrets, complexity, accessibility, observability, and SOLID adherence — produces a single auditable score.',
+    group: 'computer',
+    kind: 'Code health checks',
+    plain:
+      'Checks AI-agent codebases for leaked secrets, complexity, accessibility and more, then gives one score.',
+    icon: '/home/icons/tenet.webp',
     instances: ['DASHBOARD', 'CLAUDE CODE PLUGIN'],
     stack: ['NODE', 'REACT'],
     established_on: D(2026, 1, 14),
@@ -248,6 +311,11 @@ export const PROJECTS = [
     signal: 'Write the system, ship the system.',
     description:
       'A workflow that takes a vague idea and produces a tested, reviewed implementation an agent can ship. Brainstorm, plan, implement, review, merge — all of it auditable.',
+    group: 'computer',
+    kind: 'Claude Code workflow',
+    plain:
+      'A Claude Code plugin that takes an idea through planning, building, review and merge.',
+    icon: '/home/icons/pasiv.webp',
     instances: ['CLAUDE CODE PLUGIN'],
     stack: ['CLAUDE CODE'],
     established_on: D(2026, 2, 8),
@@ -268,6 +336,11 @@ export const PROJECTS = [
     signal: 'One profile, many projects.',
     description:
       'A cross-platform desktop manager for Claude Code: plugins, skills, slash commands, agents, hooks, MCP servers, and reusable profiles — all synchronized across projects.',
+    group: 'computer',
+    kind: 'Claude Code manager',
+    plain:
+      'A desktop app that keeps your Claude Code plugins, skills, commands and settings in sync across projects.',
+    icon: '/home/icons/tars.webp',
     instances: ['macOS', 'WIN', 'LINUX'],
     stack: ['TAURI', 'REACT'],
     established_on: D(2026, 3, 4),
@@ -289,6 +362,12 @@ export const PROJECTS = [
     signal: 'Tap, merge, rebuild the town.',
     description:
       'A cozy merge-2 game where players rebuild Plum Hollow by tapping generators, merging board items, fulfilling orders, and unlocking a small farm town. iOS and Android.',
+    group: 'phone',
+    kind: 'Cozy merge game',
+    plain:
+      'Merge food on a board, fill orders and rebuild the small farm town of Plum Hollow.',
+    icon: '/home/icons/foodymerge.webp',
+    screen: { src: '/home/screens/foodiemerge-board-700.webp', width: 700, height: 1522, alt: 'A FoodieMerge board with fruit, vegetables and an order for harvest stew' },
     instances: ['iOS', 'ANDROID'],
     stack: ['FLUTTER'],
     established_on: D(2026, 5, 16),
@@ -315,6 +394,12 @@ export const PROJECTS = [
     signal: 'Six puzzles, one night sky.',
     description:
       'Six original puzzles a night, the same six for everyone on that date. Solve one to light its star; the nights you play build monthly constellation charts. No account, and it plays offline.',
+    group: 'phone',
+    kind: 'Daily puzzles',
+    plain:
+      'Six new puzzles every night, the same six for everyone. No account needed, and it plays offline.',
+    icon: '/home/icons/ephemeris.webp',
+    screen: { src: '/home/screens/ephemeris-tonight-700.webp', width: 700, height: 1288, alt: 'Tonight’s six puzzles in Ephemeris under a chart of the sky' },
     instances: ['iOS'],
     stack: ['SWIFT', 'SWIFTDATA'],
     established_on: D(2026, 8, 1),
@@ -338,6 +423,11 @@ export const PROJECTS = [
     signal: 'The file, as it is.',
     description:
       'Plays the original file from your own Plex server whenever the device can, with Dolby Vision, Dolby Atmos, and every subtitle track. Several servers show as one library. No ads, no promoted shows, no tracking.',
+    group: 'phone',
+    kind: 'Plex player',
+    plain:
+      'Plays the original files from your own Plex server on Apple TV, iPhone and iPad. No ads and no tracking.',
+    icon: '/home/icons/ithaca.webp',
     instances: ['tvOS', 'iOS', 'iPadOS'],
     stack: ['SWIFT', 'VLCKIT', 'RUST'],
     established_on: D(2026, 10, 17),
@@ -362,6 +452,12 @@ export const PROJECTS = [
     signal: 'See what happened at the house.',
     description:
       'Every camera at a glance, alerts with a snapshot, live video with two-way talk, and playback of what happened. Built for a family first, so someone who has never opened Frigate can follow it.',
+    group: 'phone',
+    kind: 'Home cameras',
+    plain:
+      'See every camera at home, get alerts with a snapshot, and talk to whoever is at the door. Works with Frigate.',
+    icon: '/home/icons/argo.webp',
+    screen: { src: '/home/screens/argo-alerts-700.webp', width: 700, height: 1342, alt: 'Argo listing who and what the cameras saw today' },
     instances: ['iOS', 'iPadOS'],
     stack: ['SWIFT', 'CLOUDFLARE WORKERS'],
     established_on: D(2026, 10, 31),
@@ -385,6 +481,12 @@ export const PROJECTS = [
     signal: 'One server, the whole household.',
     description:
       'Plays, downloads, and syncs books from your own Audiobookshelf server. Request a book you don’t have, send one to someone in the house, and see what to listen to next.',
+    group: 'phone',
+    kind: 'Audiobooks',
+    plain:
+      'Plays and downloads audiobooks from your own Audiobookshelf server. Send a book to someone else in the house.',
+    icon: '/home/icons/siren.webp',
+    screen: { src: '/home/screens/siren-home-700.webp', width: 700, height: 1521, alt: 'Siren’s home screen with a half-finished audiobook ready to resume' },
     instances: ['iOS', 'iPadOS', 'watchOS'],
     stack: ['SWIFT', 'SWIFTDATA'],
     established_on: D(2026, 11, 24),

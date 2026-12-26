@@ -51,3 +51,6 @@ coverage/
 
 # Archify diagram output (local, regenerated on demand)
 .archify/
+
+# Taste skill output (local design tooling)
+.taste-skill/

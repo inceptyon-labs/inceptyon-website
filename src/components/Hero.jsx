@@ -1,134 +1,62 @@
 import { motion } from 'framer-motion'
-import Chronograph from './Chronograph'
-import { useNow } from '../hooks/useNow'
-import {
-  LAB_ESTABLISHED,
-  LAB_LOCATION,
-  daysSince,
-  formatYMD,
-} from '../lib/studio'
-import { PROJECT_TOTAL } from '../lib/projects'
+import Screen from './Screen'
+import { PROJECT_TOTAL, getProject } from '../lib/projects'
 
-const DOSSIER_TOTAL = PROJECT_TOTAL
+const WORKS = [
+  { slug: 'ephemeris', className: 'w-main', from: 48, sizes: '(min-width: 1024px) 25vw, 54vw', eager: true },
+  { slug: 'foodymerge', className: 'w-a', from: 72, sizes: '(min-width: 1024px) 19vw, 42vw', eager: true },
+  {
+    slug: 'mise',
+    className: 'w-b',
+    from: 64,
+    sizes: '(min-width: 1024px) 19vw, 42vw',
+    screen: { src: '/home/screens/mise-recipe-700.webp', width: 700, height: 1559, className: 'screen-mise' },
+  },
+  { slug: 'unwyned', className: 'w-c', from: -40, sizes: '14vw' },
+  { slug: 'gargantua', className: 'w-d', from: -28, sizes: '21vw', square: true },
+]
 
-const Hero = () => {
-  const now = useNow(1000)
-  const labAge = daysSince(LAB_ESTABLISHED, now)
-
-  const scrollToWork = () => {
-    const element = document.getElementById('work')
-    if (element) element.scrollIntoView({ behavior: 'smooth' })
-  }
-
-  return (
-    <section
-      id="hero"
-      className="relative min-h-screen px-6 pt-32 pb-24 md:px-12 md:pt-40 md:pb-32"
-    >
-      <div className="mx-auto max-w-[1400px]">
-        {/* L1 metadata strip — studio identity + lab age */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, ease: [0.2, 0, 0.2, 1] }}
-          className="mono-caps tabular flex flex-wrap gap-x-6 gap-y-2 border-b border-graphite pb-4 text-[11px] text-slate"
-        >
-          <span>INCEPTYON LABS</span>
-          <span aria-hidden="true" className="text-graphite">/</span>
-          <span>EST. {formatYMD(LAB_ESTABLISHED)}</span>
-          <span aria-hidden="true" className="text-graphite">/</span>
-          <span>{LAB_LOCATION}</span>
-          <span aria-hidden="true" className="text-graphite">/</span>
-          <span className="time-element">LAB AGE: {labAge}D</span>
-        </motion.div>
-
-        <div className="grid items-start gap-16 pt-16 md:grid-cols-[1.4fr_0.6fr] md:gap-24 md:pt-24">
-          <div>
-            {/* Display 1 — Black weight, Halogen */}
-            <motion.h1
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.2, 0, 0.2, 1] }}
-              className="display max-w-[13ch] text-[clamp(3.25rem,10vw,6.5rem)] leading-[0.92] md:max-w-[18ch]"
-              style={{ fontWeight: 900 }}
-            >
-              Systems for impossible ideas.
-            </motion.h1>
-
-            {/* Positioning */}
-            <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15, ease: [0.2, 0, 0.2, 1] }}
-              className="prose-body mt-10 max-w-[60ch] text-base leading-[1.6] text-slate md:text-lg md:leading-[1.65]"
-            >
-              Inceptyon Labs is an independent software studio building apps,
-              games, agents, dashboards, and experimental tools across consumer
-              software, infrastructure, and generative systems.
-            </motion.p>
-
-            <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.25, ease: [0.2, 0, 0.2, 1] }}
-              className="prose-body mt-4 max-w-[60ch] text-base leading-[1.6] text-slate md:text-lg md:leading-[1.65]"
-            >
-              Each project is treated as a system. Each system is cataloged
-              as a dossier.
-            </motion.p>
-
-            {/* Bordered Filament CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.35, ease: [0.2, 0, 0.2, 1] }}
-              className="mt-12"
-            >
-              <button
-                onClick={scrollToWork}
-                className="btn-filament btn-bracket text-[11px]"
-              >
-                INSPECT DOSSIERS
-              </button>
-            </motion.div>
-          </div>
-
-          {/* Time block — the clock IS the hero image */}
-          <motion.aside
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.4, ease: [0.2, 0, 0.2, 1] }}
-            className="border-l border-graphite pl-8 md:pl-12"
-            aria-label="Studio operational telemetry"
-          >
-            <p className="mono-caps tabular text-[10px] text-steel">
-              OPERATIONAL TELEMETRY
-            </p>
-            <div className="mt-6">
-              <Chronograph
-                variant="block"
-                status="LAB OPERATIONAL"
-                className="text-[13px] md:text-[14px]"
-              />
-            </div>
-
-            <div className="mt-8 border-t border-graphite pt-6">
-              <p className="mono-caps tabular text-[10px] text-steel">
-                CATALOG
-              </p>
-              <p className="mono-telemetry tabular mt-3 text-[28px] leading-none text-bone">
-                {String(DOSSIER_TOTAL).padStart(2, '0')}
-                <span className="text-steel"> / {String(DOSSIER_TOTAL).padStart(2, '0')}</span>
-              </p>
-              <p className="mono-caps tabular mt-3 text-[10px] text-slate">
-                ACTIVE DOSSIERS
-              </p>
-            </div>
-          </motion.aside>
-        </div>
+const Hero = ({ onOpenApp }) => (
+  <section aria-labelledby="hero-title" className="opening relative overflow-hidden bg-sun text-navy lg:flex lg:flex-col lg:justify-end">
+    <div className="side relative z-[1] pt-7 lg:max-w-[60vw] lg:pb-[3.6vw] lg:pt-0">
+      <h1 id="hero-title" className="text-[min(11.4vw,5.5rem)] lg:text-[clamp(3.75rem,6.1vw,7.5rem)]">
+        <span className="block">{PROJECT_TOTAL} apps, games</span>
+        <span className="block">and tools so far</span>
+      </h1>
+      <p className="mt-4 max-w-[33rem] text-[1.125rem] leading-normal lg:mt-6 lg:text-[clamp(1.125rem,1.4vw,1.625rem)]">
+        Inceptyon Labs is a small software studio in Tampa, Florida. We make things for wine lists,
+        home cameras, audiobooks and daily puzzles.
+      </p>
+      <div className="mt-6 flex flex-wrap gap-3 lg:mt-7">
+        <a href="#apps" className="btn bg-navy text-white hover:bg-black">
+          Find an app
+        </a>
+        <a href="#support" className="btn border-2 border-navy hover:bg-navy hover:text-white">
+          Get support
+        </a>
       </div>
-    </section>
-  )
-}
+    </div>
+
+    <div className="works">
+      {WORKS.map(({ slug, className, from, sizes, screen, eager, square }) => {
+        const project = getProject(slug)
+        return (
+          <motion.a
+            key={slug}
+            href={`#${slug}`}
+            onClick={(event) => onOpenApp(event, slug)}
+            aria-label={`${project.title}: ${project.kind.toLowerCase()}`}
+            className={className}
+            initial={{ y: from }}
+            animate={{ y: 0 }}
+            transition={{ type: 'spring', stiffness: 90, damping: 18 }}
+          >
+            <Screen {...(screen ?? project.screen)} alt="" sizes={sizes} eager={eager} square={square} />
+          </motion.a>
+        )
+      })}
+    </div>
+  </section>
+)
 
 export default Hero
