@@ -33,8 +33,21 @@ const Footer = () => {
     .sort((a, b) => Number(b.code) - Number(a.code))
     .slice(0, 6)
     .map((p) => ({
-      label: p.subtitle ? `${p.title}: ${p.subtitle}` : p.title,
+      label: p.title,
       href: p.primary_link,
+    }))
+
+  // Every app with its own help page, alphabetical so visitors can scan for a name.
+  const supportedApps = PROJECTS
+    .filter((p) => p.support)
+    .sort((a, b) => a.title.localeCompare(b.title))
+    .map((p) => ({
+      title: p.title,
+      pages: [
+        { label: 'Support', href: p.support },
+        { label: 'Privacy', href: p.privacy },
+        { label: 'Terms', href: p.terms },
+      ].filter((page) => page.href),
     }))
 
   const columns = [
@@ -43,19 +56,15 @@ const Footer = () => {
       items: featuredDossiers,
     },
     {
+      heading: 'APP SUPPORT',
+      apps: supportedApps,
+    },
+    {
       heading: 'LAB',
       items: [
         { label: 'About', href: '#about' },
         { label: 'Coordinates', href: '#contact' },
         { label: 'GitHub', href: 'https://github.com/inceptyon-labs' },
-      ],
-    },
-    {
-      heading: 'LEGAL',
-      items: [
-        { label: 'Privacy', href: '/privacy.html' },
-        { label: 'Terms', href: '/terms.html' },
-        { label: 'Support', href: '/support.html' },
       ],
     },
   ]
@@ -93,14 +102,33 @@ const Footer = () => {
         </div>
 
         {/* Columns */}
-        <div className="mt-16 grid gap-10 md:grid-cols-3 md:gap-16">
+        <div className="mt-16 grid gap-10 md:grid-cols-2 md:gap-16 lg:grid-cols-[1fr_1.4fr_0.8fr]">
           {columns.map((col) => (
             <div key={col.heading}>
               <p className="mono-caps tabular border-b border-graphite pb-3 text-[10px] text-steel">
                 {col.heading}
               </p>
               <ul className="mt-4 space-y-2.5">
-                {col.items.map((item) => (
+                {col.apps?.map((app) => (
+                  <li key={app.title} className="grid grid-cols-[1fr_auto] gap-x-6 text-sm leading-6">
+                    <span className="text-bone">{app.title}</span>
+                    <span className="grid grid-cols-[3.25rem_3.25rem_2.75rem] gap-x-4">
+                      {app.pages.map((page) => (
+                        <a
+                          key={page.label}
+                          href={page.href}
+                          target={page.href.startsWith('http') ? '_blank' : undefined}
+                          rel={page.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                          aria-label={`${app.title} ${page.label.toLowerCase()}`}
+                          className="text-slate transition-colors duration-instrument ease-instrument hover:text-bone"
+                        >
+                          {page.label}
+                        </a>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+                {col.items?.map((item) => (
                   <li key={item.label}>
                     <a
                       href={item.href}

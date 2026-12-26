@@ -455,6 +455,121 @@ const FoodieMerge = () => (
   </Frame>
 )
 
+const Ephemeris = () => (
+  <Frame label="Ephemeris — nightly star chart">
+    {/* altitude arcs above the horizon */}
+    {[52, 86, 120].map((r) => (
+      <path key={r} d={`M ${160 - r} 164 A ${r} ${r} 0 0 1 ${160 + r} 164`} fill="none" stroke={STROKE} strokeWidth="0.6" />
+    ))}
+    <line x1="24" y1="164" x2="296" y2="164" stroke={STROKE} strokeWidth="1" />
+    {/* hour ticks on the outer arc */}
+    {Array.from({ length: 13 }).map((_, i) => {
+      const a = Math.PI - (i * Math.PI) / 12
+      const len = i % 3 === 0 ? 10 : 5
+      return (
+        <line
+          key={i}
+          x1={160 + 120 * Math.cos(a)}
+          y1={164 - 120 * Math.sin(a)}
+          x2={160 + (120 + len) * Math.cos(a)}
+          y2={164 - (120 + len) * Math.sin(a)}
+          stroke={STROKE}
+          strokeWidth="0.8"
+        />
+      )
+    })}
+    {/* the nightly six — five solved, one being solved */}
+    <polyline points="92,132 118,96 156,112 188,72" fill="none" stroke={TICK} strokeWidth="0.6" />
+    <polyline points="156,112 204,126" fill="none" stroke={TICK} strokeWidth="0.6" />
+    <line x1="188" y1="72" x2="226" y2="92" stroke={ACCENT} strokeWidth="0.8" strokeDasharray="2 2" />
+    {[[92, 132], [118, 96], [156, 112], [188, 72], [204, 126]].map(([x, y]) => (
+      <circle key={`${x}-${y}`} cx={x} cy={y} r="2.5" fill={TICK} />
+    ))}
+    <circle cx="226" cy="92" r="3.5" fill={ACCENT} />
+  </Frame>
+)
+
+const Ithaca = () => (
+  <Frame label="Ithaca — direct play path">
+    {/* server: stacked drives */}
+    {[66, 86, 106].map((y) => (
+      <g key={y}>
+        <rect x="30" y={y} width="52" height="16" fill="none" stroke={STROKE} strokeWidth="1" />
+        <circle cx="74" cy={y + 8} r="1.5" fill={STROKE} />
+      </g>
+    ))}
+    {/* screen, with the picture's aspect frame inside */}
+    <rect x="172" y="52" width="120" height="68" fill="none" stroke={TICK} strokeWidth="1" />
+    <rect x="172" y="60.5" width="120" height="51" fill="none" stroke={STROKE} strokeWidth="0.8" />
+    <line x1="232" y1="120" x2="232" y2="134" stroke={STROKE} strokeWidth="1" />
+    <line x1="208" y1="134" x2="256" y2="134" stroke={STROKE} strokeWidth="1" />
+    {/* direct path: file to screen */}
+    <line x1="82" y1="94" x2="166" y2="94" stroke={ACCENT} strokeWidth="1" />
+    <polygon points="172,94 165,90 165,98" fill={ACCENT} />
+    <circle cx="82" cy="94" r="2.5" fill={ACCENT} />
+    {/* conversion path, held in reserve */}
+    <path d="M 56 122 L 56 164 L 114 164" fill="none" stroke={STROKE} strokeWidth="0.7" strokeDasharray="3 3" />
+    <rect x="114" y="155" width="28" height="18" fill="none" stroke={STROKE} strokeWidth="0.8" />
+    <path d="M 142 164 L 232 164 L 232 140" fill="none" stroke={STROKE} strokeWidth="0.7" strokeDasharray="3 3" />
+  </Frame>
+)
+
+const Argo = () => (
+  <Frame label="Argo — camera coverage plan">
+    {/* lot line and house plan */}
+    <rect x="28" y="24" width="264" height="152" fill="none" stroke={STROKE} strokeWidth="0.6" strokeDasharray="3 3" />
+    <path d="M 112 70 L 208 70 L 208 130 L 176 130 L 176 142 L 112 142 Z" fill="none" stroke={TICK} strokeWidth="1" />
+    <line x1="152" y1="70" x2="152" y2="142" stroke={STROKE} strokeWidth="0.7" />
+    <line x1="152" y1="106" x2="208" y2="106" stroke={STROKE} strokeWidth="0.7" />
+    {/* fields of view */}
+    <path d="M 112 70 L 44 62 A 68 68 0 0 1 92 30 Z" fill="none" stroke={STROKE} strokeWidth="0.8" />
+    <path d="M 208 70 L 228 30 A 68 68 0 0 1 276 62 Z" fill="none" stroke={STROKE} strokeWidth="0.8" />
+    <path d="M 112 142 L 78 170 A 68 68 0 0 1 44 134 Z" fill="none" stroke={STROKE} strokeWidth="0.8" />
+    <path d="M 208 130 L 276 116 A 68 68 0 0 1 252 170 Z" fill={ACCENT} fillOpacity="0.08" stroke={ACCENT} strokeWidth="0.8" />
+    {[[112, 70], [208, 70], [112, 142]].map(([x, y]) => (
+      <circle key={`${x}-${y}`} cx={x} cy={y} r="2.5" fill={STROKE} />
+    ))}
+    <circle cx="208" cy="130" r="2.5" fill={ACCENT} />
+    {/* detection */}
+    <rect x="244" y="130" width="14" height="20" fill="none" stroke={ACCENT} strokeWidth="1" />
+  </Frame>
+)
+
+const Siren = () => (
+  <Frame label="Siren — listening positions on one server">
+    {/* one book, three listeners, each at their own place */}
+    {[
+      { y: 50, at: 0.72 },
+      { y: 100, at: 0.38, accent: true },
+      { y: 150, at: 0.16 },
+    ].map(({ y, at, accent }) => (
+      <g key={y}>
+        {Array.from({ length: 61 }).map((_, i) => {
+          const t = i / 60
+          const h = 4 + 11 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.23))
+          return (
+            <line
+              key={i}
+              x1={40 + t * 240}
+              y1={y - h}
+              x2={40 + t * 240}
+              y2={y + h}
+              stroke={t <= at && accent ? ACCENT : STROKE}
+              strokeWidth={t <= at ? 1.4 : 0.6}
+            />
+          )
+        })}
+        <line x1={40 + at * 240} y1={y - 20} x2={40 + at * 240} y2={y + 20} stroke={accent ? ACCENT : TICK} strokeWidth="1" />
+      </g>
+    ))}
+    {/* chapter marks shared by all three */}
+    {[40, 100, 148, 212, 280].map((x) => (
+      <line key={x} x1={x} y1="182" x2={x} y2="188" stroke={TICK} strokeWidth="0.8" />
+    ))}
+    <line x1="40" y1="182" x2="280" y2="182" stroke={STROKE} strokeWidth="0.6" />
+  </Frame>
+)
+
 const SCHEMATICS = {
   unwyned: Unwyned,
   sequentyol: Sequentyol,
@@ -470,6 +585,10 @@ const SCHEMATICS = {
   pasiv: PASIV,
   tars: TARS,
   foodymerge: FoodieMerge,
+  ephemeris: Ephemeris,
+  ithaca: Ithaca,
+  argo: Argo,
+  siren: Siren,
 }
 
 export default function DossierSchematic({ slug }) {

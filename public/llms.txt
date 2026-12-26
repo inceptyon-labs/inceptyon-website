@@ -27,6 +27,10 @@
 - **PASIV:** a Claude Code plugin that takes an idea through brainstorm, plan, implement, review, and merge. https://github.com/inceptyon-labs/PASIV
 - **TARS:** a cross-platform desktop manager for Claude Code plugins, skills, commands, agents, hooks, MCP servers, and profiles. https://github.com/inceptyon-labs/TARS
 - **FoodieMerge:** a cozy merge-2 mobile game set in the farm town of Plum Hollow. iOS, Android. https://foodiemerge.com
+- **Ephemeris:** a daily puzzle game with six original puzzles a night that light a star chart. iOS. https://apps.apple.com/us/app/ephemeris-daily-star-puzzles/id6797104170
+- **Ithaca (Ithaca for Plex):** a Plex app that plays the original file from your own server. Apple TV, iPhone, iPad. Open source. https://apps.apple.com/us/app/ithaca-for-plex/id6837716351
+- **Argo (Argo for Frigate):** a home camera app for Frigate NVR, with alerts, live video, and playback. iPhone, iPad. https://apps.apple.com/us/app/argo-for-frigate/id6837063318
+- **Siren (Siren Audiobooks):** an audiobook player for a household that shares an Audiobookshelf server. iPhone, iPad, Apple Watch. Open source. https://apps.apple.com/us/app/siren-audiobooks/id6838914918
 
 ## Pages
 
