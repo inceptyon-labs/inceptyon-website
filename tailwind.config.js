@@ -19,6 +19,7 @@ export default {
         argo: '#275C9E',
         mise: '#AE5237',
         space: '#05080D',
+        sator: '#393384',
       },
       fontFamily: {
         sans: ['"Public Sans"', 'system-ui', 'sans-serif'],

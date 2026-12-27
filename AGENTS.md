@@ -25,21 +25,26 @@ npm run preview         # Preview production build
 
 - `Header.jsx` - Name and links, folding into a native popover menu below 1024px
 - `Hero.jsx` - Headline, "Find an app" and "Get support", real app screens
-- `Featured.jsx` - Four large app panels. A swipe row on phones, a full-width wall from 1024px
+- `Featured.jsx` - Five large app panels. A swipe row on phones, a full-width wall from 1024px
 - `AllApps.jsx` + `AppDetails.jsx` - Every project as an icon in three groups. Details open under the row on phones and stay open below the wall from 1024px
 - `Support.jsx` - Support, privacy and terms links for every project that has them
 - `About.jsx`, `Footer.jsx` - Who we are, contact, copyright
 - `Screen.jsx` - App screenshot with its smaller copy in `srcset`
+- `OpeningScreen.jsx` - A `Screen` that opens from its app icon, used in the opening and in the desktop details
 
 ### Styling System
 
-- Tailwind colours in `tailwind.config.js`: `sun` and `navy` for the studio, one flat ground per featured app (`siren`, `argo`, `mise`, `space`).
+- Tailwind colours in `tailwind.config.js`: `sun` and `navy` for the studio, one flat ground per featured app (`siren`, `argo`, `mise`, `sator`, `space`).
 - Public Sans, self-hosted at `public/home/fonts/` with its licence.
 - `src/index.css` holds the base styles, buttons, and the positions of the opening screenshots.
 
 ### Animation Strategy
 
 Framer Motion, wrapped in `<MotionConfig reducedMotion="user">`. That setting covers transforms and layout only, so anything else (such as the height of the phone details) checks `useReducedMotion`.
+
+- Opening screenshots grow out of their app icons once each image has loaded. A missing image leaves the icon in place. The `wide` and `narrow` widths in `Hero.jsx` must match `index.css`.
+- Each featured panel plays once when 35% of it is visible (60% for Sator, whose moving app sits lower). Argo's live view starts at the Front Door picture in the camera grid, measured on load, so new Argo screenshots need new shares in `Cameras`. In Sator's panel one app moves from page 2 to page 1: `sator-pages-*` is the screenshot without that app and `sator-tile-69` is the app, so replace both together.
+- In the opening and the featured panels, text and buttons do not animate, so nothing waits to be read or tapped.
 
 ### Content Management
 

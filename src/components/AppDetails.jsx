@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import Screen from './Screen'
+import OpeningScreen from './OpeningScreen'
 import { STATUS, formatDate, helpLinks, linkLabel, platforms } from '../lib/labels'
 
 const LONG = { Support: 'Get support', Privacy: 'Privacy policy', Terms: 'Terms' }
@@ -30,21 +30,23 @@ const AppDetails = ({ project, wide = false, onClose }) => {
         <div className="p-5 lg:py-8 lg:pl-9 lg:pr-0">
           <h3 className="pr-12 text-[1.75rem] lg:text-[2.5rem]">{project.title}</h3>
           <p className="mt-2.5 max-w-[30rem] leading-normal lg:text-[1.1875rem]">{project.plain}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {project.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`btn !px-3 !text-base lg:!px-6 lg:!text-[1.0625rem] ${
-                  link.href === project.primary_link
-                    ? 'bg-navy text-white hover:bg-black'
-                    : 'border-2 border-navy text-navy hover:bg-navy hover:text-white'
-                }`}
-              >
-                {linkLabel(link)}
-              </a>
-            ))}
-          </div>
+          {project.links.length > 0 && (
+            <div className="mt-5 flex flex-wrap gap-2">
+              {project.links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={`btn !px-3 !text-base lg:!px-6 lg:!text-[1.0625rem] ${
+                    link.href === project.primary_link
+                      ? 'bg-navy text-white hover:bg-black'
+                      : 'border-2 border-navy text-navy hover:bg-navy hover:text-white'
+                  }`}
+                >
+                  {linkLabel(link)}
+                </a>
+              ))}
+            </div>
+          )}
           <div className="mt-3 flex flex-wrap gap-x-6">
             {help.map((link) => (
               <a key={link.href} href={link.href} className="link">
@@ -72,7 +74,14 @@ const AppDetails = ({ project, wide = false, onClose }) => {
           <div className="relative">
             {project.screen ? (
               <div className="absolute inset-x-0 top-8 pr-9">
-                <Screen {...project.screen} sizes="24vw" square={project.screen.height < project.screen.width * 1.2} />
+                <OpeningScreen
+                  {...project.screen}
+                  sizes="24vw"
+                  square={project.screen.height < project.screen.width * 1.2}
+                  icon={project.icon}
+                  iconSize={0.45}
+                  fromTop
+                />
               </div>
             ) : (
               <img

@@ -22,6 +22,8 @@ const showApp = (slug) => {
 
 function App() {
   const [selected, setSelected] = useState(slugFromHash)
+  // Goes up each time an app is opened from outside its section, which needs a scroll to it.
+  const [visit, setVisit] = useState(selected ? 1 : 0)
 
   // Keeps the chosen app in the address, so it survives a trip to the store and back.
   const select = useCallback((slug) => {
@@ -32,7 +34,7 @@ function App() {
   const openApp = useCallback((event, slug) => {
     event.preventDefault()
     select(slug)
-    showApp(slug)
+    setVisit((n) => n + 1)
     document.getElementById(slug)?.focus({ preventScroll: true })
   }, [select])
 
@@ -41,12 +43,15 @@ function App() {
       const slug = slugFromHash()
       if (!slug) return
       setSelected(slug)
-      showApp(slug)
+      setVisit((n) => n + 1)
     }
-    onHash()
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
+
+  useEffect(() => {
+    if (visit) showApp(selected)
+  }, [visit])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -54,7 +59,7 @@ function App() {
       <main>
         <Hero onOpenApp={openApp} />
         <Featured />
-        <AllApps selected={selected} onSelect={select} />
+        <AllApps selected={selected} visit={visit} onSelect={select} />
         <Support />
         <About />
       </main>

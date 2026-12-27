@@ -150,32 +150,6 @@ export const PROJECTS = [
   },
   {
     code: '06',
-    slug: 'gigabrain',
-    title: 'GigaBrain',
-    subtitle: 'GIGAVERSE CONTROLLER',
-    domain: 'GAME AUTOMATION',
-    status: 'ACTIVE',
-    classification: 'Game automation control.',
-    signal: 'Run dungeons while you sleep.',
-    description:
-      'A Gigaverse dungeon-run controller. Automates progress through routines you would otherwise grind manually, with a dashboard for queues, runs, and outcomes.',
-    group: 'web',
-    kind: 'Game automation',
-    plain:
-      'Runs Gigaverse dungeons for you, with a dashboard for the queue, each run and the results.',
-    icon: '/home/icons/gigabrain.webp',
-    instances: ['CLI', 'WEB'],
-    stack: ['NEXT.JS', 'NODE', 'POSTGRES'],
-    established_on: D(2025, 6, 10),
-    latest_release: D(2026, 4, 18),
-    logo: '/project-gigabrain.png',
-    links: [
-      { label: 'WEBSITE', href: 'https://gigabrain-eosin.vercel.app/' },
-    ],
-    primary_link: 'https://gigabrain-eosin.vercel.app/',
-  },
-  {
-    code: '07',
     slug: 'insomnia',
     title: 'Insomnia',
     domain: 'AGENT MONITORING',
@@ -184,7 +158,7 @@ export const PROJECTS = [
     signal: 'The watch that doesn’t.',
     description:
       'A monitoring surface for autonomous agents and prediction-market trading bots. Operator-grade telemetry: positions, faults, drift, and the slow tells that show up before things break.',
-    group: 'computer',
+    group: 'web',
     kind: 'Agent monitoring',
     plain:
       'Watches AI agents and prediction-market trading bots, and shows the early signs that something is going wrong.',
@@ -200,7 +174,7 @@ export const PROJECTS = [
     primary_link: 'https://github.com/inceptyon-labs/insomnia',
   },
   {
-    code: '08',
+    code: '07',
     slug: 'lensing',
     title: 'Lensing',
     domain: 'AMBIENT DISPLAY',
@@ -225,7 +199,7 @@ export const PROJECTS = [
     primary_link: 'https://github.com/inceptyon-labs/lensing',
   },
   {
-    code: '09',
+    code: '08',
     slug: 'xenodex',
     title: 'Xenodex',
     domain: 'GENERATIVE LORE',
@@ -250,7 +224,7 @@ export const PROJECTS = [
     primary_link: 'https://github.com/inceptyon-labs/xenodex',
   },
   {
-    code: '10',
+    code: '09',
     slug: 'gulfcoasthackers',
     title: 'Gulf Coast Hackers',
     subtitle: 'GCHL',
@@ -276,7 +250,7 @@ export const PROJECTS = [
     primary_link: 'https://gulfcoasthackers.com',
   },
   {
-    code: '11',
+    code: '10',
     slug: 'tenet',
     title: 'Tenet',
     domain: 'AGENT AUDITING',
@@ -302,7 +276,7 @@ export const PROJECTS = [
     primary_link: 'https://github.com/inceptyon-labs/tenet-dashboard',
   },
   {
-    code: '12',
+    code: '11',
     slug: 'pasiv',
     title: 'PASIV',
     domain: 'AGENT TOOLING',
@@ -327,7 +301,7 @@ export const PROJECTS = [
     primary_link: 'https://github.com/inceptyon-labs/PASIV',
   },
   {
-    code: '13',
+    code: '12',
     slug: 'tars',
     title: 'TARS',
     domain: 'AGENT CONFIG',
@@ -352,7 +326,7 @@ export const PROJECTS = [
     primary_link: 'https://github.com/inceptyon-labs/TARS',
   },
   {
-    code: '14',
+    code: '13',
     slug: 'foodymerge',
     title: 'FoodieMerge',
     subtitle: 'PLUM HOLLOW',
@@ -384,7 +358,7 @@ export const PROJECTS = [
     terms: 'https://foodiemerge.com/terms',
   },
   {
-    code: '15',
+    code: '14',
     slug: 'ephemeris',
     title: 'Ephemeris',
     subtitle: 'DAILY STAR PUZZLES',
@@ -413,7 +387,7 @@ export const PROJECTS = [
     privacy: '/ephemeris/privacy.html',
   },
   {
-    code: '16',
+    code: '15',
     slug: 'ithaca',
     title: 'Ithaca',
     subtitle: 'FOR PLEX',
@@ -442,7 +416,7 @@ export const PROJECTS = [
     privacy: '/ithaca/privacy.html',
   },
   {
-    code: '17',
+    code: '16',
     slug: 'argo',
     title: 'Argo',
     subtitle: 'FOR FRIGATE',
@@ -471,7 +445,7 @@ export const PROJECTS = [
     privacy: '/argo/privacy.html',
   },
   {
-    code: '18',
+    code: '17',
     slug: 'siren',
     title: 'Siren',
     subtitle: 'AUDIOBOOKS',
@@ -499,6 +473,35 @@ export const PROJECTS = [
     primary_link: 'https://apps.apple.com/us/app/siren-audiobooks/id6838914918',
     support: '/siren/support.html',
     privacy: '/siren/privacy.html',
+  },
+  {
+    code: '18',
+    slug: 'sator',
+    title: 'Sator',
+    domain: 'HOME SCREENS',
+    status: 'DEPLOYED',
+    classification: 'A Home Screen editor for iPhone and iPad.',
+    signal: 'Every app in its place.',
+    description:
+      'A Mac menu bar app that reads and arranges the Home Screen of an iPhone or iPad, over USB or Wi-Fi. Move apps, folders and widgets, see every change before it reaches the device, and go back to any earlier layout.',
+    group: 'computer',
+    kind: 'App organizer',
+    plain:
+      'Rearrange your iPhone or iPad Home Screen from your Mac, and see every change before it is made. Open source, and free if you build it yourself.',
+    icon: '/home/icons/sator.webp',
+    screen: { src: '/home/screens/sator-editor-1200.webp', width: 1200, height: 723, alt: 'Sator editing three pages of an iPhone Home Screen side by side on a Mac' },
+    instances: ['macOS'],
+    stack: ['SWIFT', 'SWIFTDATA', 'RUST'],
+    established_on: D(2026, 12, 11),
+    latest_release: D(2026, 12, 27),
+    logo: '/project-sator.png',
+    links: [
+      { label: 'WEBSITE', href: 'https://sator.inceptyon.io' },
+      { label: 'GITHUB', href: 'https://github.com/inceptyon-labs/sator' },
+    ],
+    primary_link: 'https://sator.inceptyon.io',
+    support: 'https://sator.inceptyon.io/support/',
+    privacy: 'https://sator.inceptyon.io/privacy/',
   },
 ]
 

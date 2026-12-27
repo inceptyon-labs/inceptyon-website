@@ -18,7 +18,6 @@
 - **INCEPTYON (Jovian System):** a speculative-biology simulation game set on the moons of an alien gas giant. iOS, Android. https://apps.apple.com/us/app/incept%C3%BFon/id6753733758 ([game page](https://inceptyon.io/inceptyon))
 - **Gargantua:** a native macOS cleaner for developers where every file traces to a public safety rule. Open source. https://gargantua.inceptyon.io
 - **Mise:** a grocery and meal planner: lists, recipes, weekly plans, and local store deals. iOS. https://apps.apple.com/us/app/mise-from-list-to-table/id6761640072
-- **GigaBrain:** a Gigaverse dungeon-run controller with a dashboard for queues, runs, and outcomes. https://gigabrain-eosin.vercel.app/
 - **Insomnia:** a monitoring dashboard for autonomous agents and prediction-market trading bots. https://github.com/inceptyon-labs/insomnia
 - **Lensing:** a plugin-driven, always-on information dashboard for Raspberry Pi displays. https://github.com/inceptyon-labs/lensing
 - **Xenodex:** a generative bestiary of fictional organisms with on-chain provenance (concept). https://github.com/inceptyon-labs/xenodex
@@ -31,6 +30,7 @@
 - **Ithaca (Ithaca for Plex):** a Plex app that plays the original file from your own server. Apple TV, iPhone, iPad. Open source. https://apps.apple.com/us/app/ithaca-for-plex/id6837716351
 - **Argo (Argo for Frigate):** a home camera app for Frigate NVR, with alerts, live video, and playback. iPhone, iPad. https://apps.apple.com/us/app/argo-for-frigate/id6837063318
 - **Siren (Siren Audiobooks):** an audiobook player for a household that shares an Audiobookshelf server. iPhone, iPad, Apple Watch. Open source. https://apps.apple.com/us/app/siren-audiobooks/id6838914918
+- **Sator:** a Mac menu bar app that arranges the Home Screen of an iPhone or iPad over USB or Wi-Fi. Open source. https://sator.inceptyon.io
 
 ## Pages
 

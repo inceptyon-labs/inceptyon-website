@@ -7,6 +7,8 @@ import { useMediaQuery } from '../hooks/useMediaQuery'
 
 const newestFirst = [...PROJECTS].sort((a, b) => b.established_on - a.established_on)
 
+const newestReleased = newestFirst.find((p) => !UNFINISHED.has(p.status))
+
 const GROUPS = [
   { id: 'phone', title: 'Phone, tablet and TV' },
   { id: 'web', title: 'Web' },
@@ -32,7 +34,7 @@ const AppIcon = ({ project, open, wide, onClick }) => (
       {open && (
         <motion.span
           layoutId="chosen"
-          className="absolute inset-0 rounded-xl bg-sun"
+          className="absolute inset-0 -z-10 rounded-xl bg-sun"
           transition={{ type: 'spring', stiffness: 420, damping: 38 }}
         />
       )}
@@ -52,7 +54,7 @@ const AppIcon = ({ project, open, wide, onClick }) => (
         {project.kind}
       </span>
       {UNFINISHED.has(project.status) && (
-        <span className="relative mt-1.5 whitespace-nowrap rounded bg-ink px-1.5 py-1 text-[0.8125rem] font-semibold leading-none text-white">
+        <span className="relative mt-1.5 whitespace-nowrap rounded bg-ink px-1.5 py-1 text-[0.8125rem] font-semibold leading-none text-white lg:max-xl:px-1 lg:max-xl:text-[0.75rem]">
           {STATUS[project.status]}
         </span>
       )}
@@ -60,13 +62,13 @@ const AppIcon = ({ project, open, wide, onClick }) => (
   </li>
 )
 
-const AllApps = ({ selected, onSelect }) => {
+const AllApps = ({ selected, visit, onSelect }) => {
   const wide = useMediaQuery('(min-width: 1024px)')
   const chosenByTap = useRef(false)
   const still = useReducedMotion()
 
   // Wide screens have room for the details at all times, so one app is always open there.
-  const current = selected ?? (wide ? newestFirst[0].slug : null)
+  const current = selected ?? (wide ? newestReleased.slug : null)
   const project = current && getProject(current)
 
   const toggle = (slug) => {
@@ -82,6 +84,7 @@ const AllApps = ({ selected, onSelect }) => {
   // Bring the details into view if they open below the fold.
   useEffect(() => {
     if (!selected || !chosenByTap.current) return undefined
+    chosenByTap.current = false
     const timer = setTimeout(() => document.getElementById(`${selected}-details`)?.scrollIntoView({ block: 'nearest' }), 280)
     return () => clearTimeout(timer)
   }, [selected, wide])
@@ -99,7 +102,7 @@ const AllApps = ({ selected, onSelect }) => {
       </div>
 
       <div
-        className="side mt-8 grid gap-y-8 lg:mt-6 lg:grid-cols-[4fr_2fr_3fr] lg:gap-x-[2.4vw]"
+        className="side isolate mt-8 grid gap-y-8 lg:mt-6 lg:grid-cols-[4fr_2fr_3fr] lg:gap-x-[2.4vw]"
         onKeyDown={(event) => event.key === 'Escape' && !wide && selected && close()}
       >
         {GROUPS.map((group) => (
@@ -112,7 +115,8 @@ const AllApps = ({ selected, onSelect }) => {
               {group.projects.map((p) => (
                 <Fragment key={p.slug}>
                   <AppIcon project={p} open={p.slug === current} wide={wide} onClick={() => toggle(p.slug)} />
-                  <AnimatePresence initial={false}>
+                  {/* A new key skips the height animation: Motion resets the scroll while it measures, which would cancel the scroll to the app. */}
+                  <AnimatePresence key={visit} initial={false}>
                     {!wide && p.slug === selected && (
                       <motion.li
                         className="col-span-full overflow-hidden"

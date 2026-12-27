@@ -84,6 +84,9 @@
   position: absolute;
 }
 .works img {
+  transition: box-shadow 300ms ease-out;
+}
+.works [data-open] img {
   box-shadow: 0 1.2vw 2.6vw rgb(60 34 0 / 0.28);
 }
 
