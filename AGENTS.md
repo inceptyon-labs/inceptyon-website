@@ -85,7 +85,7 @@ To deploy a fork:
 - **No TypeScript** - Pure JavaScript with JSX
 - **No backend** - Static site only, no API routes
 - **Contact email and social links**: `About.jsx` (the email is also in `Header.jsx`, `Support.jsx` and `AppDetails.jsx`)
-- **Favicon**: Custom SVG in `public/favicon.svg`
+- **Logo**: `public/favicon.svg` is the only source. The header shows it, and `scripts/generate-og.js` draws it into the preview images, `public/apple-touch-icon.png` and `public/inceptyon-labs.png` (search engines)
 
 ## Making Changes
 

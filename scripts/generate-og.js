@@ -2,11 +2,12 @@
 // Draws the pictures shown when a link to the site is shared: one for the home
 // page (public/og-studio.png) and one per project (public/og/{slug}.png).
 // Text, icons and screenshots come from src/lib/projects.js, colours from
-// tailwind.config.js. Runs before every production build.
+// tailwind.config.js, the logo from public/favicon.svg. Also draws the logo as PNG for
+// iPhone home screens and search engines. Runs before every production build.
 
 import { Resvg } from '@resvg/resvg-js'
 import sharp from 'sharp'
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 import tailwind from '../tailwind.config.js'
@@ -79,6 +80,18 @@ const SHADOW = '<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"
 const screen = ({ src, width, height }, box) =>
   picture(src, { ...box, height: (box.width * height) / width, radius: box.radius ?? box.width * 0.085 })
 
+const LOGO = readFileSync(`${PUBLIC}/favicon.svg`, 'utf8')
+
+// The logo and the studio's name on one line. Gold and navy swap places on dark grounds.
+const studio = ({ y, size, fill }) => {
+  const side = size * 1.45
+  const swap = { [COLORS.navy]: COLORS.sun, [COLORS.sun]: COLORS.navy }
+  const logo = fill === COLORS.navy ? LOGO : LOGO.replace(/#[0-9A-F]{6}/g, (c) => swap[c])
+  return `
+    ${logo.replace('<svg', `<svg x="${EDGE}" y="${y - size * 0.36 - side / 2}" width="${side}" height="${side}"`)}
+    ${text('Inceptyon Labs', { x: EDGE + side + size * 0.4, y, size, weight: 700, fill })}`
+}
+
 // The home page opening, without the parts too small to read in a preview.
 const home = async () => {
   const works = await Promise.all([
@@ -103,7 +116,7 @@ const home = async () => {
     </defs>
     <rect width="${W}" height="${H}" fill="url(#dusk)"/>
     ${works.join('')}
-    ${text('Inceptyon Labs', { x: EDGE, y: 92, size: 36, weight: 700, fill: COLORS.navy })}
+    ${studio({ y: 92, size: 36, fill: COLORS.navy })}
     ${paragraph(['Useful apps,', 'and a few', 'strange ones'], { ...title, y: 206, leading: 100 })}`)
 }
 
@@ -147,7 +160,7 @@ const card = async (project) => {
     ${(await Promise.all(pictures)).join('')}
     ${paragraph(name, { ...title, y: nameTop, leading })}
     ${paragraph(lines, { ...body, y: bodyTop, leading: size * 1.33 })}
-    ${text('Inceptyon Labs', { x: EDGE, y: 574, size: 28, weight: 700, fill: ink })}`)
+    ${studio({ y: 574, size: 28, fill: ink })}`)
 }
 
 const save = async (drawing, name) => {
@@ -157,5 +170,12 @@ const save = async (drawing, name) => {
 }
 
 mkdirSync(`${PUBLIC}/og`, { recursive: true })
+// iOS rounds the corners itself, so its icon fills the square.
+for (const [name, size, radius] of [['apple-touch-icon', 180, 0], ['inceptyon-labs', 512, 14.4]]) {
+  await sharp(Buffer.from(LOGO.replace('rx="14.4"', `rx="${radius}"`)), { density: 72 * 8 })
+    .resize(size)
+    .png()
+    .toFile(`${PUBLIC}/${name}.png`)
+}
 await save(home(), 'og-studio.png')
 for (const project of PROJECTS) await save(card(project), `og/${project.slug}.png`)
