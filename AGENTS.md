@@ -51,6 +51,10 @@ Framer Motion, wrapped in `<MotionConfig reducedMotion="user">`. That setting co
 
 `src/lib/projects.js` is the only source for project names, text, status, dates and links. `src/lib/labels.js` turns its codes into the words visitors read (`DEPLOYED` becomes "Released"). Copy never names or hints at a film, franchise or director.
 
+### Link Preview Images
+
+`scripts/generate-og.js` draws `public/og-studio.png` (the home page) and `public/og/<slug>.png` (one per project) from `projects.js` and the Tailwind colours. `npm run build` runs it first; `npm run og` runs it alone. It draws SVG with resvg, which cannot read WebP or WOFF2, so `sharp` converts the pictures and `scripts/fonts/` holds TTF cuts of Public Sans. No page links to the per-project images yet.
+
 ### Build Configuration
 
 **Vite** (`vite.config.js`):
@@ -86,7 +90,7 @@ To deploy a fork:
 ## Making Changes
 
 ### Adding a Project
-Add an entry to `src/lib/projects.js` with `kind`, `plain`, `group` and `icon` as well as the older fields. The Dock, the icon wall and the support list update themselves.
+Add an entry to `src/lib/projects.js` with `kind`, `plain`, `group` and `icon` as well as the older fields. The Dock, the icon wall, the support list and the preview images update themselves.
 
 - `icon`: a 192px square WebP in `public/home/icons/`, with no rounded corners (CSS rounds it).
 - `screen` (optional): a 700px-wide WebP in `public/home/screens/` named `<name>-700.webp`, plus a 400px copy named `<name>-400.webp`. Crop out any store caption.
