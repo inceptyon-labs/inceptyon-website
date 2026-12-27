@@ -126,7 +126,7 @@ const card = async (project) => {
     ? [
         picture(project.icon, icon),
         moon
-          ? picture(shot.src, { x: 690, y: 90, width: 620, height: 626, shadow: false })
+          ? picture('/home/screens/moon-europa-640.webp', { x: 690, y: 90, width: 620, height: 626, shadow: false })
           : shot.width > shot.height
             ? screen(shot, { x: 730, y: 120, width: 640, radius: 18 })
             : screen(shot, { x: 770, y: 72, width: 350 }),

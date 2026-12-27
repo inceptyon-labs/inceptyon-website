@@ -3,14 +3,47 @@ import OpeningScreen from './OpeningScreen'
 import Screen from './Screen'
 import { STATUS, formatDate, helpLinks, linkLabel, platforms } from '../lib/labels'
 
+const LONG = { Support: 'Get support', Privacy: 'Privacy policy', Terms: 'Terms' }
+
+const isLandscape = (screen) => screen.width > screen.height
+
 const FRAME = 'rounded-lg shadow-[0_0_0_1px_rgb(20_24_31/0.12)]'
 
-const LONG = { Support: 'Get support', Privacy: 'Privacy policy', Terms: 'Terms' }
+const look = (project, screen) =>
+  isLandscape(screen)
+    ? { square: true, className: FRAME }
+    : { className: project.slug === 'mise' ? 'screen-mise' : '' }
+
+// Whole screens side by side, all as tall as --shot, or smaller if they would not fit.
+const Screens = ({ project }) => {
+  const { screen, more = [], icon } = project
+  if (!screen) {
+    return <img src={icon} alt="" width="192" height="192" className="m-auto h-48 w-48 rounded-[22.5%]" />
+  }
+  return [screen, ...more].map((item, i) => {
+    const shared = { ...item, ...look(project, item), sizes: isLandscape(item) ? '44vw' : '13vw' }
+    return (
+      <div key={item.src} className="min-w-0" style={{ flexBasis: `calc(var(--shot) * ${item.width / item.height})` }}>
+        {i === 0 ? (
+          <OpeningScreen {...shared} icon={icon} iconSize={0.45} fromTop />
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, x: -28 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ type: 'spring', visualDuration: 0.45, bounce: 0.1, delay: 0.12 + i * 0.08 }}
+          >
+            <Screen {...shared} />
+          </motion.div>
+        )}
+      </div>
+    )
+  })
+}
 
 const AppDetails = ({ project, wide = false, onClose }) => {
   const help = helpLinks(project)
   const { screen } = project
-  const landscape = screen && screen.width > screen.height * 1.1
+  const beside = screen && !isLandscape(screen)
   const facts = [
     ['Status', STATUS[project.status]],
     ['Works on', platforms(project)],
@@ -30,11 +63,11 @@ const AppDetails = ({ project, wide = false, onClose }) => {
         initial={{ y: 10 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.22, ease: 'easeOut' }}
-        className="grid lg:min-h-[20.5rem] lg:grid-cols-[1.35fr_1fr_1fr] lg:gap-x-[4vw]"
+        className="p-5 pb-6 [--shot:clamp(20rem,min(27vw,46svh),36rem)] lg:grid lg:min-h-[calc(var(--shot)+4rem)] lg:grid-cols-2 lg:gap-x-[3vw] lg:px-9 lg:py-8"
       >
-        <div className="p-5 lg:py-8 lg:pl-9 lg:pr-0">
+        <div className="flex flex-col">
           <h3 className="pr-12 text-[1.75rem] lg:text-[2.5rem]">{project.title}</h3>
-          <p className="mt-2.5 max-w-[30rem] leading-normal lg:text-[1.1875rem]">{project.plain}</p>
+          <p className="mt-2.5 max-w-[34rem] leading-normal lg:text-[1.1875rem]">{project.plain}</p>
           {project.links.length > 0 && (
             <div className="mt-5 flex flex-wrap gap-2">
               {project.links.map((link) => (
@@ -64,57 +97,34 @@ const AppDetails = ({ project, wide = false, onClose }) => {
               </a>
             )}
           </div>
-        </div>
 
-        {!wide && landscape && (
-          <div className="px-5 pb-5">
-            <Screen {...screen} sizes="92vw" square className={FRAME} />
-          </div>
-        )}
-
-        <div className="relative px-5 pb-6 lg:px-0 lg:py-8">
-          <dl
-            className={`grid content-start gap-4 lg:grid-cols-1 lg:gap-y-3 ${
-              !screen || landscape ? 'grid-cols-2' : 'max-lg:w-1/2'
-            }`}
-          >
-            {facts.map(([term, value]) => (
-              <div key={term}>
-                <dt className="text-[0.9375rem] text-muted">{term}</dt>
-                <dd className="font-semibold leading-snug">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          {!wide && screen && !landscape && (
-            <div className="absolute right-5 top-1 w-[43%] max-w-[15rem]">
-              <Screen {...screen} sizes="43vw" square={screen.height < screen.width * 1.2} />
+          {!wide && screen && !beside && (
+            <div className="mt-5">
+              <Screen {...screen} {...look(project, screen)} sizes="92vw" />
             </div>
           )}
+
+          <div className={`mt-5 lg:mt-auto lg:pt-6 ${!wide && beside ? 'grid grid-cols-2 items-start gap-4' : ''}`}>
+            <dl className={`grid content-start gap-4 xl:grid-cols-4 ${!wide && beside ? '' : 'grid-cols-2'}`}>
+              {facts.map(([term, value]) => (
+                <div key={term}>
+                  <dt className="text-[0.9375rem] text-muted">{term}</dt>
+                  <dd className="font-semibold leading-snug">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            {!wide && beside && (
+              <div className="w-full max-w-[15rem] justify-self-end">
+                <Screen {...screen} {...look(project, screen)} sizes="43vw" />
+              </div>
+            )}
+          </div>
+          {project.credit && <p className="mt-4 text-[0.875rem] text-muted">{project.credit}</p>}
         </div>
 
         {wide && (
-          <div className="relative">
-            {screen ? (
-              <div className="absolute inset-x-0 top-8 pr-9">
-                <OpeningScreen
-                  {...screen}
-                  sizes="24vw"
-                  square={screen.height < screen.width * 1.2}
-                  icon={project.icon}
-                  iconSize={0.45}
-                  fromTop
-                  className={landscape ? FRAME : ''}
-                />
-              </div>
-            ) : (
-              <img
-                src={project.icon}
-                alt=""
-                width="192"
-                height="192"
-                className="absolute right-9 top-8 h-48 w-48 rounded-[22.5%]"
-              />
-            )}
+          <div className="flex items-center justify-end gap-3 xl:gap-4">
+            <Screens project={project} />
           </div>
         )}
       </motion.div>

@@ -26,7 +26,7 @@ npm run preview         # Preview production build
 - `Header.jsx` - Name and links, folding into a native popover menu below 1024px
 - `Hero.jsx` - Headline, "Find an app" and "Get support", five app screens and a moon, and a Dock with every project icon
 - `Featured.jsx` - Five large app panels. A swipe row on phones, a full-width wall from 1024px
-- `AllApps.jsx` + `AppDetails.jsx` - Every project as an icon in three groups. Details open under the row on phones and stay open below the wall from 1024px. Both show the app's `screen` if it has one
+- `AllApps.jsx` + `AppDetails.jsx` - Every project as an icon in three groups. Details open under the row on phones and stay open below the wall from 1024px. From 1024px the right half holds the app's `screen` and its `more` screens, whole and at one height (`--shot`). Phones show only `screen`
 - `Support.jsx` - Support, privacy and terms links for every project that has them
 - `About.jsx`, `Footer.jsx` - Who we are, contact, copyright
 - `Screen.jsx` - App screenshot with its smaller copy in `srcset`
@@ -94,6 +94,8 @@ Add an entry to `src/lib/projects.js` with `kind`, `plain`, `group` and `icon` a
 
 - `icon`: a 192px square WebP in `public/home/icons/`, with no rounded corners (CSS rounds it).
 - `screen` (optional): a 700px-wide WebP in `public/home/screens/` named `<name>-700.webp`, plus a 400px copy named `<name>-400.webp`. Landscape ones are 1200px and 700px wide. Crop out any store caption. Use sample data: no real mail, names, addresses or home folder paths.
+- `more` (optional): two more screens in the same format. Phone apps have three in all, so they fill the panel.
+- `credit` (optional): a line under the details for artwork in the screens that is not ours.
 - `status: 'COMING-SOON'`: for a project nobody can get yet. It needs no links and sorts to the end of its group.
 
 ### Changing the Featured Apps

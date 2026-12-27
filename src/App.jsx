@@ -14,10 +14,18 @@ const slugFromHash = () => {
   return getProject(slug) ? slug : null
 }
 
-// Wide screens show the whole section at once. Phones go straight to the app.
+// Phones go straight to the app. Wide screens show the section from its heading, or from
+// lower down if the details would not fit in the window.
 const showApp = (slug) => {
-  const wide = window.matchMedia('(min-width: 1024px)').matches
-  document.getElementById(wide ? 'apps' : slug)?.scrollIntoView()
+  if (!window.matchMedia('(min-width: 1024px)').matches) {
+    document.getElementById(slug)?.scrollIntoView()
+    return
+  }
+  const section = document.getElementById('apps')
+  const details = document.getElementById(`${slug}-details`)
+  const height = details.getBoundingClientRect().bottom - section.getBoundingClientRect().top
+  if (height > window.innerHeight) details.scrollIntoView({ block: 'end' })
+  else section.scrollIntoView()
 }
 
 function App() {

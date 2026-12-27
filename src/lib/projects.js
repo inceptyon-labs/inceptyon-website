@@ -4,7 +4,8 @@
 //
 // The home page reads `kind` (two or three words under the icon), `plain` (one
 // or two sentences a stranger understands), `group` (phone | web | computer),
-// `icon` (192px square WebP) and the optional `screen`.
+// `icon` (192px square WebP), the optional `screen`, `more` screens to stand next
+// to it on a computer, and `credit` for anything in them that is not ours.
 
 const D = (y, m, d) => new Date(Date.UTC(y, m - 1, d))
 
@@ -25,6 +26,10 @@ export const PROJECTS = [
       'Scan a wine list and see which bottles fit your taste, best match first.',
     icon: '/home/icons/unwyned.webp',
     screen: { src: '/home/screens/unwyned-lineup-700.webp', width: 700, height: 1405, alt: 'Unwyned ranking wines from a scanned list by how well they match' },
+    more: [
+      { src: '/home/screens/unwyned-scan-700.webp', width: 700, height: 1405, alt: 'Unwyned scanning a printed wine list' },
+      { src: '/home/screens/unwyned-wine-700.webp', width: 700, height: 1405, alt: 'Unwyned explaining why one wine is an 89% match' },
+    ],
     instances: ['iOS', 'ANDROID', 'WEB'],
     stack: ['FLUTTER', 'SUPABASE'],
     established_on: D(2024, 5, 1),
@@ -80,7 +85,11 @@ export const PROJECTS = [
     plain:
       'A calm game about strange life on the moons of a gas giant. You watch, step in a little, and see what happens.',
     icon: '/home/icons/inceptyon.webp',
-    screen: { src: '/home/screens/moon-europa-640.webp', width: 640, height: 646, alt: 'Europa, one of the moons in INCEPTYON' },
+    screen: { src: '/home/screens/inceptyon-map-700.webp', width: 700, height: 1521, alt: 'The INCEPTYON map: a gas giant and four moons, with Europa chosen' },
+    more: [
+      { src: '/home/screens/inceptyon-ocean-700.webp', width: 700, height: 1521, alt: 'Creatures at different depths in Europa’s ocean' },
+      { src: '/home/screens/inceptyon-species-700.webp', width: 700, height: 1521, alt: 'A newly discovered species, the Circuit Barnacle' },
+    ],
     instances: ['iOS', 'ANDROID'],
     stack: ['FLUTTER'],
     established_on: D(2024, 10, 15),
@@ -137,6 +146,10 @@ export const PROJECTS = [
       'Grocery lists, recipes, weekly meal plans and local store deals in one app.',
     icon: '/home/icons/mise.webp',
     screen: { src: '/home/screens/mise-list-700.webp', width: 700, height: 1559, alt: 'A Mise grocery list sorted by store aisle' },
+    more: [
+      { src: '/home/screens/mise-recipe-700.webp', width: 700, height: 1559, alt: 'A chicken and orzo recipe in Mise' },
+      { src: '/home/screens/mise-plan-700.webp', width: 700, height: 1559, alt: 'A week of planned meals in Mise' },
+    ],
     instances: ['iOS'],
     stack: ['SWIFT', 'SWIFTDATA'],
     established_on: D(2025, 3, 10),
@@ -191,7 +204,11 @@ export const PROJECTS = [
     plain:
       'Runs a golf league online, with fantasy scoring, drafts and weekly handicaps.',
     icon: '/home/icons/gulfcoasthackers.webp',
-    screen: { src: '/home/screens/gulfcoasthackers-events-700.webp', width: 700, height: 1400, alt: 'The next golf event on the Gulf Coast Hackers schedule' },
+    screen: { src: '/home/screens/gulfcoasthackers-events-700.webp', width: 700, height: 1515, alt: 'The next golf event on the Gulf Coast Hackers schedule' },
+    more: [
+      { src: '/home/screens/gulfcoasthackers-weather-700.webp', width: 700, height: 1515, alt: 'Weather radar around the golf course' },
+      { src: '/home/screens/gulfcoasthackers-rules-700.webp', width: 700, height: 1515, alt: 'The league rules' },
+    ],
     instances: ['WEB'],
     stack: ['REACT 19', 'HONO', 'CLOUDFLARE', 'NEON'],
     established_on: D(2025, 12, 23),
@@ -297,6 +314,10 @@ export const PROJECTS = [
       'Merge food on a board, fill orders and rebuild the small farm town of Plum Hollow.',
     icon: '/home/icons/foodymerge.webp',
     screen: { src: '/home/screens/foodiemerge-board-700.webp', width: 700, height: 1522, alt: 'A FoodieMerge board with fruit, vegetables and an order for harvest stew' },
+    more: [
+      { src: '/home/screens/foodiemerge-shop-700.webp', width: 700, height: 1517, alt: 'The shop in FoodieMerge' },
+      { src: '/home/screens/foodiemerge-town-700.webp', width: 700, height: 1517, alt: 'The town in FoodieMerge, with places still to unlock' },
+    ],
     instances: ['iOS', 'ANDROID'],
     stack: ['FLUTTER'],
     established_on: D(2026, 5, 16),
@@ -351,6 +372,10 @@ export const PROJECTS = [
       'Six new puzzles every night, the same six for everyone. No account needed, and it plays offline.',
     icon: '/home/icons/ephemeris.webp',
     screen: { src: '/home/screens/ephemeris-tonight-700.webp', width: 700, height: 1288, alt: 'Tonight’s six puzzles in Ephemeris under a chart of the sky' },
+    more: [
+      { src: '/home/screens/ephemeris-slingshot-700.webp', width: 700, height: 1288, alt: 'A number puzzle in Ephemeris' },
+      { src: '/home/screens/ephemeris-prism-700.webp', width: 700, height: 1288, alt: 'A mirror puzzle in Ephemeris' },
+    ],
     instances: ['iOS'],
     stack: ['SWIFT', 'SWIFTDATA'],
     established_on: D(2026, 8, 1),
@@ -379,6 +404,10 @@ export const PROJECTS = [
       'See the water temperature, run the pump, heater and spa, and set the schedule from a phone or a wall screen. For pools that use AqualinkD.',
     icon: '/home/icons/miller.webp',
     screen: { src: '/home/screens/miller-pool-700.webp', width: 700, height: 1515, alt: 'Miller heating a pool to 88 degrees, with switches for the pump, heater, light and spa' },
+    more: [
+      { src: '/home/screens/miller-schedule-700.webp', width: 700, height: 1515, alt: 'The pump schedule in Miller' },
+      { src: '/home/screens/miller-spa-700.webp', width: 700, height: 1515, alt: 'Miller heating the spa' },
+    ],
     instances: ['WEB', 'RASPBERRY PI'],
     stack: ['REACT', 'VITE'],
     established_on: D(2026, 10, 11),
@@ -401,6 +430,12 @@ export const PROJECTS = [
     plain:
       'Plays the original files from your own Plex server on Apple TV, iPhone and iPad. No ads and no tracking.',
     icon: '/home/icons/ithaca.webp',
+    screen: { src: '/home/screens/ithaca-show-700.webp', width: 700, height: 1521, alt: 'A cartoon series in Ithaca, ready to play' },
+    more: [
+      { src: '/home/screens/ithaca-pick-700.webp', width: 700, height: 1521, alt: 'Ithaca suggesting three short animations' },
+      { src: '/home/screens/ithaca-downloads-700.webp', width: 700, height: 1521, alt: 'Downloaded films in Ithaca' },
+    ],
+    credit: 'Films shown © Blender Foundation, CC BY.',
     instances: ['tvOS', 'iOS', 'iPadOS'],
     stack: ['SWIFT', 'VLCKIT', 'RUST'],
     established_on: D(2026, 10, 17),
@@ -430,7 +465,11 @@ export const PROJECTS = [
     plain:
       'See every camera at home, get alerts with a snapshot, and talk to whoever is at the door. Works with Frigate.',
     icon: '/home/icons/argo.webp',
-    screen: { src: '/home/screens/argo-alerts-700.webp', width: 700, height: 1342, alt: 'Argo listing who and what the cameras saw today' },
+    screen: { src: '/home/screens/argo-home-700.webp', width: 700, height: 1521, alt: 'Argo saying someone is at the front door, above six camera pictures' },
+    more: [
+      { src: '/home/screens/argo-alerts-full-700.webp', width: 700, height: 1521, alt: 'A list of the day’s alerts in Argo' },
+      { src: '/home/screens/argo-live-full-700.webp', width: 700, height: 1521, alt: 'Live video from the front door in Argo' },
+    ],
     instances: ['iOS', 'iPadOS'],
     stack: ['SWIFT', 'CLOUDFLARE WORKERS'],
     established_on: D(2026, 10, 31),
@@ -460,6 +499,10 @@ export const PROJECTS = [
       'Plays and downloads audiobooks from your own Audiobookshelf server. Send a book to someone else in the house.',
     icon: '/home/icons/siren.webp',
     screen: { src: '/home/screens/siren-home-700.webp', width: 700, height: 1521, alt: 'Siren’s home screen with a half-finished audiobook ready to resume' },
+    more: [
+      { src: '/home/screens/siren-library-700.webp', width: 700, height: 1521, alt: 'The audiobook library in Siren' },
+      { src: '/home/screens/siren-map-700.webp', width: 700, height: 1521, alt: 'Siren playing a book, with a map from the story as the picture' },
+    ],
     instances: ['iOS', 'iPadOS', 'watchOS'],
     stack: ['SWIFT', 'SWIFTDATA'],
     established_on: D(2026, 11, 24),
