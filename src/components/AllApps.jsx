@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import AppDetails from './AppDetails'
-import { PROJECTS, PROJECT_TOTAL, getProject } from '../lib/projects'
+import { PROJECTS, getProject } from '../lib/projects'
 import { STATUS, UNFINISHED } from '../lib/labels'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 
@@ -96,7 +96,7 @@ const AllApps = ({ selected, visit, onSelect }) => {
           Find your app
         </h2>
         <p className="mt-3 max-w-[38rem] text-muted lg:mt-2 lg:max-w-none">
-          All {PROJECT_TOTAL} are here. Choose one to see what it does, where to get it and how to get help.{' '}
+          They’re all here. Choose one to see what it does, where to get it and how to get help.{' '}
           Unfinished ones are marked.
         </p>
       </div>

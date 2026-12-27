@@ -505,8 +505,6 @@ export const PROJECTS = [
   },
 ]
 
-export const PROJECT_TOTAL = PROJECTS.length
-
 export function getProject(slug) {
   return PROJECTS.find((p) => p.slug === slug)
 }

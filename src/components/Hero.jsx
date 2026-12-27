@@ -1,37 +1,109 @@
+import { useLayoutEffect, useRef } from 'react'
+import { motion, useMotionValue, useReducedMotion } from 'framer-motion'
 import OpeningScreen from './OpeningScreen'
 import { useMediaQuery } from '../hooks/useMediaQuery'
-import { PROJECT_TOTAL, getProject } from '../lib/projects'
+import { PROJECTS, getProject } from '../lib/projects'
 
 // `wide` and `narrow` are the widths set in index.css, in vw.
 const WORKS = [
-  { slug: 'ephemeris', className: 'w-main', wide: 24.5, narrow: 54, eager: true },
-  { slug: 'foodymerge', className: 'w-a', wide: 19, narrow: 42, eager: true },
   {
     slug: 'mise',
-    className: 'w-b',
-    wide: 19,
-    screen: { src: '/home/screens/mise-recipe-700.webp', width: 700, height: 1559, className: 'screen-mise' },
+    className: 'w-1',
+    wide: 11,
+    narrow: 24,
+    screen: { src: '/home/screens/mise-list-700.webp', width: 700, height: 1559, className: 'screen-mise' },
   },
-  { slug: 'unwyned', className: 'w-c', wide: 14 },
-  { slug: 'gargantua', className: 'w-d', wide: 21, square: true },
+  {
+    slug: 'argo',
+    className: 'w-2',
+    wide: 13.5,
+    screen: { src: '/home/screens/argo-alerts-700.webp', width: 700, height: 1342 },
+  },
+  { slug: 'unwyned', className: 'w-3', wide: 15.5 },
+  {
+    slug: 'siren',
+    className: 'w-4',
+    wide: 18.5,
+    narrow: 31,
+    screen: { src: '/home/screens/siren-home-700.webp', width: 700, height: 1521 },
+  },
+  { slug: 'ephemeris', className: 'w-5', wide: 25, narrow: 46 },
 ]
 
-const ICON = { wide: 7.4, narrow: 21 }
+const DOCK_ICON = { wide: 4.1, narrow: 14 }
+
+// Each icon sits roughly under its own screen. Projects that are not listed go at the end.
+const DOCK_ORDER = {
+  wide: ['mise', 'foodymerge', 'ithaca', 'argo', 'gulfcoasthackers', 'sator', 'unwyned', 'gargantua', 'sequentyol', 'tars', 'siren', 'pasiv', 'tenet', 'insomnia', 'lensing', 'ephemeris', 'inceptyon', 'xenodex'],
+  narrow: ['mise', 'siren', 'argo', 'ephemeris', 'foodymerge', 'ithaca', 'inceptyon', 'unwyned', 'sator', 'gargantua', 'sequentyol', 'gulfcoasthackers', 'tars', 'pasiv', 'tenet', 'insomnia', 'lensing', 'xenodex'],
+}
+
+const inDockOrder = (order) => {
+  const place = (project) => order.indexOf(project.slug) + 1 || order.length + 1
+  return [...PROJECTS].sort((a, b) => place(a) - place(b))
+}
+
+// A screenshot that comes up out of its own icon in the Dock.
+const DockScreen = ({ work, isWide, delay }) => {
+  const { slug, wide, narrow = wide, screen } = work
+  const project = getProject(slug)
+  const still = useReducedMotion()
+  const box = useRef(null)
+  const x = useMotionValue(0)
+  const y = useMotionValue(0)
+
+  useLayoutEffect(() => {
+    const icon = document.getElementById(`dock-${slug}`)
+    if (still || !icon || !box.current.offsetWidth) return
+    const from = icon.getBoundingClientRect()
+    const to = box.current.getBoundingClientRect()
+    x.set(from.left + from.width / 2 - (to.left + to.width / 2))
+    y.set(from.top - to.top)
+  }, [still, slug, x, y])
+
+  return (
+    <span ref={box} className="block">
+      <OpeningScreen
+        {...(screen ?? project.screen)}
+        alt=""
+        sizes={`(min-width: 1024px) ${wide}vw, ${narrow}vw`}
+        eager
+        icon={project.icon}
+        iconSize={isWide ? DOCK_ICON.wide / wide : DOCK_ICON.narrow / narrow}
+        fromTop
+        x={x}
+        y={y}
+        delay={delay}
+      />
+    </span>
+  )
+}
 
 const Hero = ({ onOpenApp }) => {
   const isWide = useMediaQuery('(min-width: 1024px)')
+  const still = useReducedMotion()
+
+  const appLink = (slug) => {
+    const project = getProject(slug)
+    return {
+      href: `#${slug}`,
+      onClick: (event) => onOpenApp(event, slug),
+      'aria-label': `${project.title}: ${project.kind.toLowerCase()}`,
+    }
+  }
+
   return (
-    <section aria-labelledby="hero-title" className="opening relative overflow-hidden bg-sun text-navy lg:flex lg:flex-col lg:justify-end">
-      <div className="side relative z-[1] pt-7 lg:max-w-[60vw] lg:pb-[3.6vw] lg:pt-0">
-        <h1 id="hero-title" className="text-[min(11.4vw,5.5rem)] lg:text-[clamp(3.75rem,6.1vw,7.5rem)]">
-          <span className="block">{PROJECT_TOTAL} apps, games</span>
-          <span className="block">and tools so far</span>
+    <section aria-labelledby="hero-title" className="opening relative isolate overflow-hidden text-navy">
+      <div className="side pointer-events-none relative z-[1] pt-[5.25rem] lg:pt-[calc(8.4*var(--u))] [&_a]:pointer-events-auto">
+        <h1 id="hero-title" className="text-[min(11.6vw,5.5rem)] lg:text-[calc(5.7*var(--u))]">
+          <span className="block">Useful apps,</span>
+          <span className="block">and a few strange ones</span>
         </h1>
-        <p className="mt-4 max-w-[33rem] text-[1.125rem] leading-normal lg:mt-6 lg:text-[clamp(1.125rem,1.4vw,1.625rem)]">
-          Inceptyon Labs is a small software studio in Tampa, Florida. We make things for wine lists,
-          home cameras, audiobooks and daily puzzles.
+        <p className="mt-4 max-w-[31rem] text-pretty text-[1.125rem] leading-normal lg:mt-[calc(1.4*var(--u))] lg:max-w-[max(calc(41*var(--u)),31rem)] lg:text-[max(1.0625rem,calc(1.4*var(--u)))]">
+          Inceptyon Labs is a small software studio in Tampa, Florida. Some of our apps help with dinner or
+          the front door. One is about life on the moons of a gas giant.
         </p>
-        <div className="mt-6 flex flex-wrap gap-3 lg:mt-7">
+        <div className="mt-6 flex flex-wrap gap-3 lg:mt-[calc(1.7*var(--u))]">
           <a href="#apps" className="btn bg-navy text-white hover:bg-black">
             Find an app
           </a>
@@ -42,30 +114,37 @@ const Hero = ({ onOpenApp }) => {
       </div>
 
       <div className="works">
-        {WORKS.map(({ slug, className, wide, narrow = wide, screen, eager, square }, i) => {
-          const project = getProject(slug)
-          return (
-            <a
-              key={slug}
-              href={`#${slug}`}
-              onClick={(event) => onOpenApp(event, slug)}
-              aria-label={`${project.title}: ${project.kind.toLowerCase()}`}
-              className={className}
-            >
-              <OpeningScreen
-                {...(screen ?? project.screen)}
-                alt=""
-                sizes={`(min-width: 1024px) ${wide}vw, ${narrow}vw`}
-                eager={eager}
-                square={square}
-                icon={project.icon}
-                iconSize={isWide ? ICON.wide / wide : ICON.narrow / narrow}
-                delay={0.3 + i * 0.11}
-              />
-            </a>
-          )
-        })}
+        <a {...appLink('inceptyon')} className="moon">
+          <motion.img
+            src="/home/screens/moon-europa-640.webp"
+            alt=""
+            width="640"
+            height="646"
+            className="block h-auto w-full"
+            initial={still ? false : { y: '160%' }}
+            animate={{ y: 0 }}
+            transition={{ type: 'spring', visualDuration: 1.3, bounce: 0, delay: 0.4 }}
+          />
+        </a>
+        {WORKS.map((work, i) => (
+          <a key={work.slug} {...appLink(work.slug)} className={work.className}>
+            <DockScreen key={isWide} work={work} isWide={isWide} delay={0.35 + i * 0.12} />
+          </a>
+        ))}
       </div>
+
+      <nav aria-label="Every app" className="dock">
+        <ul>
+          {inDockOrder(isWide ? DOCK_ORDER.wide : DOCK_ORDER.narrow).map((project) => (
+            <li key={project.slug}>
+              <a {...appLink(project.slug)} id={`dock-${project.slug}`} aria-label={project.title}>
+                <img src={project.icon} alt="" width="192" height="192" />
+                <span aria-hidden="true">{project.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
   )
 }

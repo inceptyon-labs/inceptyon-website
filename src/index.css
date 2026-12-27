@@ -77,50 +77,137 @@
   }
 }
 
-/* ───────── Opening: several real apps pinned around open space ───────── */
+/* ───────── Opening: from useful to strange, with every app in the Dock ───────── */
 
+/* --u is 1% of the width, or less in a short window, so the opening never outgrows the first screen. */
+.opening {
+  --u: max(9.8px, min(1vw, 100svh / 60));
+  overflow: clip; /* Unlike hidden, this cannot scroll when a Dock icon takes focus. */
+}
+.works {
+  overflow: clip;
+}
 .works > a {
-  display: block;
   position: absolute;
+  display: block;
 }
-.works img {
-  transition: box-shadow 300ms ease-out;
+
+.dock {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 10px;
+  bottom: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 26px;
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(18px) saturate(1.5);
 }
-.works [data-open] img {
-  box-shadow: 0 1.2vw 2.6vw rgb(60 34 0 / 0.28);
+.dock::-webkit-scrollbar { display: none; }
+.dock ul {
+  display: flex;
+  gap: 3.2vw;
+  width: max-content;
+  padding: 11px 12px;
 }
+.dock a {
+  position: relative;
+  display: block;
+  width: 14vw;
+  max-width: 72px;
+  border-radius: 22.5%;
+}
+.dock img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22.5%;
+  box-shadow: 0 0 0 1px rgb(20 24 31 / 0.08);
+}
+.dock span { display: none; }
 
 @media (max-width: 1023px) {
+  .opening {
+    padding-bottom: 3rem;
+    background: linear-gradient(180deg, #f5b83d 0%, #f5b83d 52%, #ec8f4b 66%, #8d4a6a 80%, #1d2c57 94%, #0f2440 100%);
+  }
   .works {
     position: relative;
-    height: 97vw;
-    margin-top: 2.25rem;
-    overflow: hidden;
+    height: 78vw;
+    margin: 1.5rem 0 1.25rem;
+    color: #fff; /* focus rings */
   }
-  .works > .w-main { left: var(--side); top: 0; width: 54vw; }
-  .works > .w-a { left: calc(var(--side) + 58vw); top: 0; width: 42vw; }
-  .works > :is(.w-b, .w-c, .w-d) { display: none; }
+  .works > .moon { left: 50vw; top: 0; width: 54vw; }
+  .works > .w-1 { left: 5vw; top: 45vw; width: 24vw; }
+  .works > .w-4 { left: 32vw; top: 34vw; width: 31vw; }
+  .works > .w-5 { left: 66vw; top: 21vw; width: 46vw; }
+  .works > :is(.w-2, .w-3) { display: none; }
 }
 
 @media (min-width: 1024px) {
   .opening {
-    min-height: clamp(640px, 60vw, 1080px);
+    min-height: calc(60 * var(--u));
+    background: linear-gradient(100deg, #f5b83d 0%, #f5b83d 42%, #ec8f4b 57%, #964866 70%, #38305f 82%, #0f2440 94%);
   }
+  /* The screens end behind the Dock. */
   .works {
     position: absolute;
-    inset: 0;
-    overflow: hidden;
+    inset: 0 0 calc(5 * var(--u));
   }
-  .works > .w-main { left: 58.5vw; bottom: 3.6vw; width: 24.5vw; }
-  .works > .w-a { left: 85.5vw; top: -11vw; width: 19vw; }
-  .works > .w-b { left: 85.5vw; top: 32.6vw; width: 19vw; }
-  .works > .w-c { left: 42vw; top: -8.5vw; width: 14vw; }
-  .works > .w-d { left: 18.5vw; top: 4.9vw; width: 21vw; }
+  .works > a {
+    right: calc(var(--side) + var(--right) * var(--u));
+    top: calc(var(--top) * var(--u));
+    width: calc(var(--width) * var(--u));
+  }
+  .works > .moon { --right: -0.9; --top: 7.4; --width: 28; }
+  .works > .w-1 { --right: 81.3; --top: 42.5; --width: 11; }
+  .works > .w-2 { --right: 65.6; --top: 40; --width: 13.5; }
+  .works > .w-3 { --right: 47.9; --top: 37; --width: 15.5; }
+  .works > .w-4 { --right: 27.2; --top: 30; --width: 18.5; }
+  .works > .w-5 { --right: 0; --top: 19; --width: 25; }
+  .works > :is(.moon, .w-5) { color: #fff; /* focus rings */ }
+
+  .dock {
+    inset-inline: var(--side);
+    bottom: calc(2 * var(--u));
+    overflow: visible;
+    border-radius: calc(1.9 * var(--u));
+  }
+  .dock ul {
+    justify-content: space-between;
+    gap: 0;
+    width: auto;
+    padding: var(--u) calc(1.1 * var(--u));
+  }
+  .dock a {
+    width: calc(4.1 * var(--u));
+    max-width: none;
+  }
+  .dock span {
+    position: absolute;
+    bottom: calc(100% + 1.5 * var(--u));
+    left: 50%;
+    translate: -50% 0;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #0f2440;
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .dock a:is(:hover, :focus-visible) span { display: block; }
+  .dock li:first-child span { left: 0; translate: none; }
+  .dock li:last-child span { right: 0; left: auto; translate: none; }
 }
 
-/* The small window would touch the name on narrow laptops. */
-@media (min-width: 1024px) and (max-width: 1179px) {
-  .works > .w-d { display: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dock img {
+    transform-origin: 50% 100%;
+    transition: transform 160ms ease-out;
+  }
+  .dock a:hover img { transform: scale(1.22); }
 }
 
 /* ───────── Featured: a swipe row on phones, a wall on desktop ───────── */

@@ -10,7 +10,7 @@ const Header = () => {
   const menu = useRef(null)
 
   return (
-    <header className="side relative z-10 flex flex-wrap items-center justify-between bg-sun pt-3 text-navy lg:absolute lg:left-0 lg:top-0 lg:block lg:bg-transparent lg:pt-[3.2vw]">
+    <header className="side absolute inset-x-0 top-0 z-10 flex flex-wrap items-center justify-between pt-3 text-navy lg:pt-[min(2.4vw,4svh)]">
       <a
         href="/"
         className="inline-flex min-h-[44px] items-center text-[1.375rem] font-bold leading-none lg:min-h-[32px] lg:text-[clamp(1.375rem,1.6vw,2rem)]"
@@ -19,7 +19,7 @@ const Header = () => {
       </a>
 
       <nav aria-label="Main" className="hidden lg:block">
-        <ul className="mt-3">
+        <ul className="flex gap-5 text-white xl:gap-8">
           {LINKS.map((link) => (
             <li key={link.href}>
               <a

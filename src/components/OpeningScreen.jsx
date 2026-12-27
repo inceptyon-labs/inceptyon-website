@@ -4,8 +4,9 @@ import Screen from './Screen'
 
 // A screenshot that opens from its app icon, the way an app opens on a phone.
 // It stays an icon until the screenshot has loaded. `iconSize` is the icon's
-// width as a share of the screenshot's width.
-const OpeningScreen = ({ icon, iconSize, delay = 0, fromTop = false, ...screen }) => {
+// width as a share of the screenshot's width. `x` and `y` are motion values that
+// hold where the icon starts, if that is not where the screenshot ends up.
+const OpeningScreen = ({ icon, iconSize, delay = 0, fromTop = false, x, y, ...screen }) => {
   const still = useReducedMotion()
   const [loaded, setLoaded] = useState(false)
   const [opened, setOpened] = useState(false)
@@ -22,12 +23,12 @@ const OpeningScreen = ({ icon, iconSize, delay = 0, fromTop = false, ...screen }
   return (
     <motion.span
       className="block"
-      style={{ transformOrigin: fromTop ? '50% 0%' : '50% 50%' }}
+      style={{ x, y, transformOrigin: fromTop ? '50% 0%' : '50% 50%' }}
       initial={still ? false : 'icon'}
       animate={state}
       variants={{
         icon: { scale: (iconSize * 100) / across },
-        open: { scale: 1, transition: { type: 'spring', visualDuration: 0.55, bounce: 0.16, delay } },
+        open: { scale: 1, ...(x && { x: 0, y: 0 }), transition: { type: 'spring', visualDuration: x ? 0.7 : 0.55, bounce: 0.16, delay } },
       }}
     >
       <motion.span

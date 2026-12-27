@@ -24,7 +24,7 @@ npm run preview         # Preview production build
 `src/App.jsx` composes the page and holds one piece of state: which app is selected. The selection is mirrored in the address (`/#siren`), so a link can open an app and it survives a trip to the store and back.
 
 - `Header.jsx` - Name and links, folding into a native popover menu below 1024px
-- `Hero.jsx` - Headline, "Find an app" and "Get support", real app screens
+- `Hero.jsx` - Headline, "Find an app" and "Get support", five app screens and a moon, and a Dock with every project icon
 - `Featured.jsx` - Five large app panels. A swipe row on phones, a full-width wall from 1024px
 - `AllApps.jsx` + `AppDetails.jsx` - Every project as an icon in three groups. Details open under the row on phones and stay open below the wall from 1024px
 - `Support.jsx` - Support, privacy and terms links for every project that has them
@@ -36,13 +36,14 @@ npm run preview         # Preview production build
 
 - Tailwind colours in `tailwind.config.js`: `sun` and `navy` for the studio, one flat ground per featured app (`siren`, `argo`, `mise`, `sator`, `space`).
 - Public Sans, self-hosted at `public/home/fonts/` with its licence.
-- `src/index.css` holds the base styles, buttons, and the positions of the opening screenshots.
+- `src/index.css` holds the base styles, buttons, and the opening: its background, the screenshot positions and the Dock. There `--u` is 1% of the width, or less in a short window.
 
 ### Animation Strategy
 
 Framer Motion, wrapped in `<MotionConfig reducedMotion="user">`. That setting covers transforms and layout only, so anything else (such as the height of the phone details) checks `useReducedMotion`.
 
-- Opening screenshots grow out of their app icons once each image has loaded. A missing image leaves the icon in place. The `wide` and `narrow` widths in `Hero.jsx` must match `index.css`.
+- Opening screenshots rise out of their own Dock icons once each image has loaded. A missing image leaves the icon in place. The `wide`, `narrow` and `DOCK_ICON` widths in `Hero.jsx` must match `index.css`. `DOCK_ORDER` keeps each icon under its screen; new projects go at the end until they are listed.
+- Animating `height: auto` makes Framer Motion reset the page scroll while it measures. That cancels any smooth scroll in progress, so `AllApps` skips the phone height animation when an app is opened from outside its section (`visit`).
 - Each featured panel plays once when 35% of it is visible (60% for Sator, whose moving app sits lower). Argo's live view starts at the Front Door picture in the camera grid, measured on load, so new Argo screenshots need new shares in `Cameras`. In Sator's panel one app moves from page 2 to page 1: `sator-pages-*` is the screenshot without that app and `sator-tile-69` is the app, so replace both together.
 - In the opening and the featured panels, text and buttons do not animate, so nothing waits to be read or tapped.
 
@@ -85,7 +86,7 @@ To deploy a fork:
 ## Making Changes
 
 ### Adding a Project
-Add an entry to `src/lib/projects.js` with `kind`, `plain`, `group` and `icon` as well as the older fields. The headline count, the icon wall and the support list update themselves.
+Add an entry to `src/lib/projects.js` with `kind`, `plain`, `group` and `icon` as well as the older fields. The Dock, the icon wall and the support list update themselves.
 
 - `icon`: a 192px square WebP in `public/home/icons/`, with no rounded corners (CSS rounds it).
 - `screen` (optional): a 700px-wide WebP in `public/home/screens/` named `<name>-700.webp`, plus a 400px copy named `<name>-400.webp`. Crop out any store caption.
