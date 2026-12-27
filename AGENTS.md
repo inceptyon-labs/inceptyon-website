@@ -32,7 +32,7 @@ npm run preview         # Preview production build
 - `AllApps.jsx` + `AppDetails.jsx` - Every project as an icon in three groups. Details open under the row on phones and stay open below the wall from 1024px. From 1024px the right half holds the app's `screen` and its `more` screens, whole and at one height (`--shot`). Phones show only `screen`
 - `Support.jsx` - Support, privacy and terms links for every project that has them
 - `About.jsx`, `Footer.jsx` - Who we are, contact, copyright
-- `AppPage.jsx` - Layout for the app pages and guides (see "App pages and guides")
+- `AppPage.jsx` - Layout for the app pages and guides, and `SirenPage.jsx` for Siren's (see "App pages and guides")
 - `Screen.jsx` - App screenshot with its smaller copy in `srcset`
 - `OpeningScreen.jsx` - A `Screen` that opens from its app icon, used in the opening and in the desktop details
 
@@ -59,8 +59,9 @@ Links between our own pages have no `.html`: Cloudflare Pages redirects those ad
 
 ### App pages and guides
 
-Each file in `src/pages/` is one page, such as `/argo` or `/argo/frigate-notifications-iphone`. The prerender step writes it as plain HTML with no client JavaScript, and `vite.config.js` serves the same page in development. A project with a page has `page:` in `projects.js`, which adds the "About" links. `/inceptyon` is a static file in `public/`.
+Each file in `src/pages/` is one page, such as `/argo` or `/argo/frigate-notifications-iphone`. The prerender step writes it as plain HTML with no React in the browser, and `vite.config.js` serves the same page in development. A project with a page has `page:` in `projects.js`, which adds the "About" links. `/inceptyon` is a static file in `public/`.
 
+- A page can bring its own layout with `Layout`, and preload extra fonts with `fonts`. `/siren` does: `src/components/SirenPage.jsx`, with its styles (`siren.css`) and one small script (`siren-cover.js`) written into the page, so no other page loads them. Metadata, structured data and the sitemap work the same. Its pictures are in `public/home/siren/`, made from `docs/app-store/panels` in the Siren repo (AVIF in the listed widths, one WebP for older browsers). The opening and the ending are the same scene in pencil and in color, cropped alike: if a crop changes, change its widths and `--p` in `siren.css` too. The Trim Silence chart (`SPEECH`) is measured from the LibriVox recording with the app's own rules, so measure it again if those rules change. The stats and Connections screens come from the Debug build's screenshot mode with sample data.
 - `kind: 'app'` has `facts`, `sections` and `questions`. `kind: 'guide'` has an `updated` date. `slug` is the project it belongs to.
 - Check every statement against the released version of the app, not `main`. When an app changes its price, requirements or data use, update its page and its support and privacy pages together.
 - `src/lib/schema.js` builds the structured data. No ratings or reviews unless they are real and shown on the page.

@@ -18,14 +18,14 @@ const LINKS = [
   { label: 'About', href: '/#about' },
 ]
 
-const Top = () => (
+export const Top = () => (
   <header className="side flex flex-wrap items-center justify-between gap-x-6 pt-3 lg:pt-6">
     <a href="/" className="inline-flex min-h-[44px] items-center gap-[0.42em] whitespace-nowrap text-[1.25rem] font-bold leading-none lg:text-[1.5rem]">
       <img src="/favicon.svg" alt="" width="64" height="64" className="h-[1.55em] w-[1.55em]" />
       Inceptyon Labs
     </a>
     <nav aria-label="Main">
-      <ul className="flex gap-5 xl:gap-8">
+      <ul className="flex flex-wrap gap-x-5 xl:gap-x-8">
         {LINKS.map((link) => (
           <li key={link.href}>
             <a href={link.href} className="inline-flex min-h-[44px] items-center font-medium underline-offset-4 hover:underline">
@@ -192,19 +192,25 @@ const Notes = ({ page, project }) => (
   </div>
 )
 
+export const Footer = () => (
+  <footer className="side flex flex-wrap items-center justify-between gap-x-8 gap-y-1 bg-navy py-6 text-white">
+    <p>© {new Date().getFullYear()} Inceptyon Labs LLC</p>
+    <nav aria-label="Footer" className="flex flex-wrap gap-x-6">
+      <a href="/" className="link !font-normal">Home</a>
+      <a href="/#apps" className="link !font-normal">All apps</a>
+      <a href="mailto:hello@inceptyon.io" className="link !font-normal">Email us</a>
+    </nav>
+  </footer>
+)
+
+// A page file can bring its own layout, as Siren does.
 const AppPage = ({ page, guides }) => {
   const project = getProject(page.slug)
+  if (page.Layout) return <page.Layout page={page} project={project} />
   return (
     <>
       {page.kind === 'app' ? <App page={page} project={project} guides={guides} /> : <Guide page={page} project={project} />}
-      <footer className="side flex flex-wrap items-center justify-between gap-x-8 gap-y-1 bg-navy py-6 text-white">
-        <p>© {new Date().getFullYear()} Inceptyon Labs LLC</p>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-6">
-          <a href="/" className="link !font-normal">Home</a>
-          <a href="/#apps" className="link !font-normal">All apps</a>
-          <a href="mailto:hello@inceptyon.io" className="link !font-normal">Email us</a>
-        </nav>
-      </footer>
+      <Footer />
     </>
   )
 }

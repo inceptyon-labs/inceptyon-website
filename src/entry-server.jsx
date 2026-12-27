@@ -41,7 +41,7 @@ export const renderPage = (page, styles) => {
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/home/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin />
+    ${['/home/fonts/public-sans.woff2', ...(page.fonts ?? [])].map((href) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin />`).join('\n    ')}
     ${styles}
     ${jsonLd(pageSchema(page))}
   </head>
