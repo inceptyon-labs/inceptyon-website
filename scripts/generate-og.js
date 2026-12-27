@@ -113,7 +113,15 @@ const card = async (project) => {
   const shot = project.screen
   const moon = project.slug === 'inceptyon'
 
-  const icon = { x: EDGE, y: EDGE, width: 120, height: 120, radius: 27 }
+  // A name on two lines is smaller, and so is its icon, so they do not meet.
+  const bold = { x: EDGE, weight: 700, fill: ink }
+  const long = wrap(project.title, 640, { ...bold, size: 104 }).length > 1
+  const title = { ...bold, size: long ? 88 : 104 }
+  const name = wrap(project.title, long ? 520 : 640, title)
+  const leading = title.size * 0.96
+  const side = long ? 96 : 120
+
+  const icon = { x: EDGE, y: EDGE, width: side, height: side, radius: side * 0.225 }
   const pictures = shot
     ? [
         picture(project.icon, icon),
@@ -125,8 +133,6 @@ const card = async (project) => {
       ]
     : [picture(project.icon, { x: 816, y: 165, width: 300, height: 300, radius: 68 })]
 
-  const title = { x: EDGE, size: 104, weight: 700, fill: ink }
-  const name = wrap(project.title, 640, title)
   const [sentence] = project.plain.match(/^.*?[.!?](?=\s|$)/) ?? [project.plain]
   const size = wrap(sentence, 600, { size: 36 }).length > 3 ? 32 : 36
   const body = { x: EDGE, size, fill: ink }
@@ -134,12 +140,12 @@ const card = async (project) => {
 
   // The studio name sits at the bottom, with the words stacked just above it.
   const bodyTop = 500 - (lines.length - 1) * size * 1.33
-  const nameTop = bodyTop - 72 - (name.length - 1) * 100
+  const nameTop = bodyTop - 72 - (name.length - 1) * leading
   return svg(`
     <defs>${SHADOW}</defs>
     <rect width="${W}" height="${H}" fill="${ground}"/>
     ${(await Promise.all(pictures)).join('')}
-    ${paragraph(name, { ...title, y: nameTop, leading: 100 })}
+    ${paragraph(name, { ...title, y: nameTop, leading })}
     ${paragraph(lines, { ...body, y: bodyTop, leading: size * 1.33 })}
     ${text('Inceptyon Labs', { x: EDGE, y: 574, size: 28, weight: 700, fill: ink })}`)
 }

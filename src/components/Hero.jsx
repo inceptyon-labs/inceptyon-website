@@ -30,12 +30,12 @@ const WORKS = [
   { slug: 'ephemeris', className: 'w-5', wide: 25, narrow: 46 },
 ]
 
-const DOCK_ICON = { wide: 4.1, narrow: 14 }
+const DOCK_ICON = { wide: 3.8, narrow: 14 }
 
 // Each icon sits roughly under its own screen. Projects that are not listed go at the end.
 const DOCK_ORDER = {
-  wide: ['mise', 'foodymerge', 'ithaca', 'argo', 'gulfcoasthackers', 'sator', 'unwyned', 'gargantua', 'sequentyol', 'siren', 'tars', 'pasiv', 'tenet', 'ephemeris', 'inceptyon', 'lensing'],
-  narrow: ['mise', 'siren', 'argo', 'ephemeris', 'foodymerge', 'ithaca', 'inceptyon', 'unwyned', 'sator', 'gargantua', 'sequentyol', 'gulfcoasthackers', 'tars', 'pasiv', 'tenet', 'lensing'],
+  wide: ['mise', 'foodymerge', 'ithaca', 'argo', 'gulfcoasthackers', 'sator', 'miller', 'unwyned', 'gargantua', 'sequentyol', 'newman', 'siren', 'tars', 'pasiv', 'tenet', 'lensing', 'ephemeris', 'inceptyon', 'redline'],
+  narrow: ['mise', 'siren', 'argo', 'ephemeris', 'foodymerge', 'ithaca', 'inceptyon', 'unwyned', 'sator', 'gargantua', 'sequentyol', 'gulfcoasthackers', 'tars', 'pasiv', 'tenet', 'lensing', 'newman', 'miller', 'redline'],
 }
 
 const inDockOrder = (order) => {

@@ -29,6 +29,9 @@
 - **Argo (Argo for Frigate):** a home camera app for Frigate NVR, with alerts, live video, and playback. iPhone, iPad. https://apps.apple.com/us/app/argo-for-frigate/id6837063318
 - **Siren (Siren Audiobooks):** an audiobook player for a household that shares an Audiobookshelf server. iPhone, iPad, Apple Watch. Open source. https://apps.apple.com/us/app/siren-audiobooks/id6838914918
 - **Sator:** a Mac menu bar app that arranges the Home Screen of an iPhone or iPad over USB or Wi-Fi. Open source. https://sator.inceptyon.io
+- **Newman:** a keyboard-driven mail client that keeps the whole mailbox on your computer. Mac, Windows, Linux. Coming soon.
+- **Miller:** pool and spa controls for AqualinkD, for a phone or a wall screen. Web, Raspberry Pi. Coming soon.
+- **Redline:** a grammar checker for any Mac app, using a model that runs on the Mac. Based on Meboki, an open-source app. Coming soon.
 
 ## Pages
 

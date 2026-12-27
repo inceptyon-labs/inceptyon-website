@@ -1,11 +1,16 @@
 import { motion } from 'framer-motion'
 import OpeningScreen from './OpeningScreen'
+import Screen from './Screen'
 import { STATUS, formatDate, helpLinks, linkLabel, platforms } from '../lib/labels'
+
+const FRAME = 'rounded-lg shadow-[0_0_0_1px_rgb(20_24_31/0.12)]'
 
 const LONG = { Support: 'Get support', Privacy: 'Privacy policy', Terms: 'Terms' }
 
 const AppDetails = ({ project, wide = false, onClose }) => {
   const help = helpLinks(project)
+  const { screen } = project
+  const landscape = screen && screen.width > screen.height * 1.1
   const facts = [
     ['Status', STATUS[project.status]],
     ['Works on', platforms(project)],
@@ -61,26 +66,44 @@ const AppDetails = ({ project, wide = false, onClose }) => {
           </div>
         </div>
 
-        <dl className="grid grid-cols-2 content-start gap-x-4 gap-y-4 px-5 pb-6 lg:grid-cols-1 lg:gap-y-3 lg:px-0 lg:py-8">
-          {facts.map(([term, value]) => (
-            <div key={term}>
-              <dt className="text-[0.9375rem] text-muted">{term}</dt>
-              <dd className="font-semibold leading-snug">{value}</dd>
+        {!wide && landscape && (
+          <div className="px-5 pb-5">
+            <Screen {...screen} sizes="92vw" square className={FRAME} />
+          </div>
+        )}
+
+        <div className="relative px-5 pb-6 lg:px-0 lg:py-8">
+          <dl
+            className={`grid content-start gap-4 lg:grid-cols-1 lg:gap-y-3 ${
+              !screen || landscape ? 'grid-cols-2' : 'max-lg:w-1/2'
+            }`}
+          >
+            {facts.map(([term, value]) => (
+              <div key={term}>
+                <dt className="text-[0.9375rem] text-muted">{term}</dt>
+                <dd className="font-semibold leading-snug">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {!wide && screen && !landscape && (
+            <div className="absolute right-5 top-1 w-[43%] max-w-[15rem]">
+              <Screen {...screen} sizes="43vw" square={screen.height < screen.width * 1.2} />
             </div>
-          ))}
-        </dl>
+          )}
+        </div>
 
         {wide && (
           <div className="relative">
-            {project.screen ? (
+            {screen ? (
               <div className="absolute inset-x-0 top-8 pr-9">
                 <OpeningScreen
-                  {...project.screen}
+                  {...screen}
                   sizes="24vw"
-                  square={project.screen.height < project.screen.width * 1.2}
+                  square={screen.height < screen.width * 1.2}
                   icon={project.icon}
                   iconSize={0.45}
                   fromTop
+                  className={landscape ? FRAME : ''}
                 />
               </div>
             ) : (

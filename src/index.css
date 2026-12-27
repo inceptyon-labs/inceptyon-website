@@ -180,7 +180,7 @@
     padding: var(--u) calc(1.1 * var(--u));
   }
   .dock a {
-    width: calc(4.1 * var(--u));
+    width: calc(3.8 * var(--u));
     max-width: none;
   }
   .dock span {

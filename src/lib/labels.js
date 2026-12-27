@@ -5,9 +5,10 @@ export const STATUS = {
   ACTIVE: 'Active',
   'IN-DEVELOPMENT': 'In development',
   CONCEPT: 'Concept',
+  'COMING-SOON': 'Coming soon',
 }
 
-export const UNFINISHED = new Set(['IN-DEVELOPMENT', 'CONCEPT'])
+export const UNFINISHED = new Set(['IN-DEVELOPMENT', 'CONCEPT', 'COMING-SOON'])
 
 const PLATFORM = {
   iOS: 'iPhone',

@@ -5,7 +5,12 @@ import { PROJECTS, getProject } from '../lib/projects'
 import { STATUS, UNFINISHED } from '../lib/labels'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 
-const newestFirst = [...PROJECTS].sort((a, b) => b.established_on - a.established_on)
+const isComing = (project) => project.status === 'COMING-SOON'
+
+// Newest first, with the ones nobody can get yet at the end.
+const newestFirst = [...PROJECTS].sort(
+  (a, b) => isComing(a) - isComing(b) || b.established_on - a.established_on,
+)
 
 const newestReleased = newestFirst.find((p) => !UNFINISHED.has(p.status))
 
@@ -17,8 +22,8 @@ const GROUPS = [
 
 const LG_COLUMNS = {
   phone: 'lg:grid-cols-4',
-  web: 'lg:grid-cols-1',
-  computer: 'lg:grid-cols-3',
+  web: 'lg:grid-cols-2',
+  computer: 'lg:grid-cols-4',
 }
 
 const AppIcon = ({ project, open, wide, onClick }) => (
@@ -47,10 +52,10 @@ const AppIcon = ({ project, open, wide, onClick }) => (
         decoding="async"
         className="relative h-[72px] w-[72px] rounded-[22.5%] shadow-[0_0_0_1px_rgb(20_24_31/0.1)] transition-transform duration-200 motion-safe:group-hover:-translate-y-1 lg:h-[clamp(68px,5.2vw,112px)] lg:w-[clamp(68px,5.2vw,112px)]"
       />
-      <span className="relative mt-2.5 text-[0.9375rem] font-semibold max-[359px]:text-[0.8125rem] leading-tight lg:text-[clamp(0.9375rem,1.18vw,1.25rem)]">
+      <span className="relative mt-2.5 text-[0.9375rem] font-semibold max-[359px]:text-[0.8125rem] leading-tight lg:text-[clamp(0.875rem,1.18vw,1.25rem)]">
         {project.title}
       </span>
-      <span className={`relative mt-1 text-[0.875rem] leading-tight ${open ? 'text-ink' : 'text-muted'}`}>
+      <span className={`relative mt-1 text-[0.875rem] leading-tight lg:max-xl:text-[0.8125rem] ${open ? 'text-ink' : 'text-muted'}`}>
         {project.kind}
       </span>
       {UNFINISHED.has(project.status) && (
@@ -102,7 +107,7 @@ const AllApps = ({ selected, visit, onSelect }) => {
       </div>
 
       <div
-        className="side isolate mt-8 grid gap-y-8 lg:mt-6 lg:grid-cols-[4fr_1fr_3fr] lg:gap-x-[2.4vw]"
+        className="side isolate mt-8 grid gap-y-8 lg:mt-6 lg:grid-cols-[4fr_2fr_4fr] lg:gap-x-[1.6vw]"
         onKeyDown={(event) => event.key === 'Escape' && !wide && selected && close()}
       >
         {GROUPS.map((group) => (

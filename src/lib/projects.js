@@ -53,6 +53,7 @@ export const PROJECTS = [
     plain:
       'A website for exploring integer sequences and the patterns inside them.',
     icon: '/home/icons/sequentyol.webp',
+    screen: { src: '/home/screens/sequentyol-collatz-1200.webp', width: 1200, height: 634, alt: 'The Collatz sequence from 27 drawn as a winding path of dots' },
     instances: ['WEB'],
     stack: ['NEXT.JS', 'POSTGRES'],
     established_on: D(2024, 7, 20),
@@ -163,6 +164,7 @@ export const PROJECTS = [
     plain:
       'An always-on information screen for Raspberry Pi. Plugins add weather, transit, your calendar and more.',
     icon: '/home/icons/lensing.webp',
+    screen: { src: '/home/screens/lensing-wall-1200.webp', width: 1200, height: 677, alt: 'Lensing showing weather, a calendar, home devices, pollen and news on one screen' },
     instances: ['RASPBERRY PI', 'WEB'],
     stack: ['SVELTEKIT', 'NODE'],
     established_on: D(2025, 11, 12),
@@ -189,6 +191,7 @@ export const PROJECTS = [
     plain:
       'Runs a golf league online, with fantasy scoring, drafts and weekly handicaps.',
     icon: '/home/icons/gulfcoasthackers.webp',
+    screen: { src: '/home/screens/gulfcoasthackers-events-700.webp', width: 700, height: 1400, alt: 'The next golf event on the Gulf Coast Hackers schedule' },
     instances: ['WEB'],
     stack: ['REACT 19', 'HONO', 'CLOUDFLARE', 'NEON'],
     established_on: D(2025, 12, 23),
@@ -214,6 +217,7 @@ export const PROJECTS = [
     plain:
       'Checks AI-agent codebases for leaked secrets, complexity, accessibility and more, then gives one score.',
     icon: '/home/icons/tenet.webp',
+    screen: { src: '/home/screens/tenet-report-1200.webp', width: 1200, height: 841, alt: 'Tenet showing a code health score of 86 and the checks behind it' },
     instances: ['DASHBOARD', 'CLAUDE CODE PLUGIN'],
     stack: ['NODE', 'REACT'],
     established_on: D(2026, 1, 14),
@@ -265,6 +269,7 @@ export const PROJECTS = [
     plain:
       'A desktop app that keeps your Claude Code plugins, skills, commands and settings in sync across projects.',
     icon: '/home/icons/tars.webp',
+    screen: { src: '/home/screens/tars-plugins-1200.webp', width: 1200, height: 802, alt: 'TARS listing the Claude Code plugins installed on a computer' },
     instances: ['macOS', 'WIN', 'LINUX'],
     stack: ['TAURI', 'REACT'],
     established_on: D(2026, 3, 4),
@@ -309,6 +314,28 @@ export const PROJECTS = [
   },
   {
     code: '12',
+    slug: 'newman',
+    title: 'Newman',
+    domain: 'CORRESPONDENCE',
+    status: 'COMING-SOON',
+    classification: 'A keyboard-driven mail client.',
+    signal: 'Email that keeps up with you.',
+    description:
+      'A fast, keyboard-driven mail client for Mac, Windows and Linux. The whole mailbox lives on your computer, so mail opens at once and search works offline.',
+    group: 'computer',
+    kind: 'Email app',
+    plain:
+      'Fast, keyboard-driven email that keeps your whole mailbox on your computer. Works with Gmail, Outlook and any IMAP account.',
+    icon: '/home/icons/newman.webp',
+    screen: { src: '/home/screens/newman-inbox-1200.webp', width: 1200, height: 750, alt: 'A Newman inbox with sample mail, grouped by day' },
+    instances: ['macOS', 'WIN', 'LINUX'],
+    stack: ['TAURI', 'RUST', 'REACT'],
+    established_on: D(2026, 7, 16),
+    latest_release: D(2026, 12, 25),
+    links: [],
+  },
+  {
+    code: '13',
     slug: 'ephemeris',
     title: 'Ephemeris',
     subtitle: 'DAILY STAR PUZZLES',
@@ -337,7 +364,29 @@ export const PROJECTS = [
     privacy: '/ephemeris/privacy.html',
   },
   {
-    code: '13',
+    code: '14',
+    slug: 'miller',
+    title: 'Miller',
+    domain: 'POOL CONTROL',
+    status: 'COMING-SOON',
+    classification: 'A pool panel for AqualinkD.',
+    signal: 'The whole pool on one screen.',
+    description:
+      'A front end for AqualinkD pool controllers. Shows pool, spa and air temperature, switches the pump, heater, lights and spa, and edits the schedule from a wall panel or a phone.',
+    group: 'web',
+    kind: 'Pool controls',
+    plain:
+      'See the water temperature, run the pump, heater and spa, and set the schedule from a phone or a wall screen. For pools that use AqualinkD.',
+    icon: '/home/icons/miller.webp',
+    screen: { src: '/home/screens/miller-pool-700.webp', width: 700, height: 1515, alt: 'Miller heating a pool to 88 degrees, with switches for the pump, heater, light and spa' },
+    instances: ['WEB', 'RASPBERRY PI'],
+    stack: ['REACT', 'VITE'],
+    established_on: D(2026, 10, 11),
+    latest_release: D(2026, 12, 27),
+    links: [],
+  },
+  {
+    code: '15',
     slug: 'ithaca',
     title: 'Ithaca',
     subtitle: 'FOR PLEX',
@@ -366,7 +415,7 @@ export const PROJECTS = [
     privacy: '/ithaca/privacy.html',
   },
   {
-    code: '14',
+    code: '16',
     slug: 'argo',
     title: 'Argo',
     subtitle: 'FOR FRIGATE',
@@ -395,7 +444,7 @@ export const PROJECTS = [
     privacy: '/argo/privacy.html',
   },
   {
-    code: '15',
+    code: '17',
     slug: 'siren',
     title: 'Siren',
     subtitle: 'AUDIOBOOKS',
@@ -425,7 +474,7 @@ export const PROJECTS = [
     privacy: '/siren/privacy.html',
   },
   {
-    code: '16',
+    code: '18',
     slug: 'sator',
     title: 'Sator',
     domain: 'HOME SCREENS',
@@ -452,6 +501,27 @@ export const PROJECTS = [
     primary_link: 'https://sator.inceptyon.io',
     support: 'https://sator.inceptyon.io/support/',
     privacy: 'https://sator.inceptyon.io/privacy/',
+  },
+  {
+    code: '19',
+    slug: 'redline',
+    title: 'Redline',
+    domain: 'PROOFREADING',
+    status: 'COMING-SOON',
+    classification: 'A private writing checker for Mac.',
+    signal: 'Corrections that stay on your Mac.',
+    description:
+      'A grammar checker for any Mac app, using a model that runs on the Mac. Fixes mistakes, rewrites for tone and drafts short messages. Based on Meboki, an open-source app (GPL-3.0).',
+    group: 'computer',
+    kind: 'Grammar checker',
+    plain:
+      'Fixes your writing in any Mac app, and can rewrite or draft text. The AI model runs on your Mac. Based on Meboki, an open-source app.',
+    icon: '/home/icons/redline.webp',
+    instances: ['macOS'],
+    stack: ['SWIFT', 'LLAMA.CPP'],
+    established_on: D(2026, 12, 24),
+    latest_release: D(2026, 12, 26),
+    links: [],
   },
 ]
 
