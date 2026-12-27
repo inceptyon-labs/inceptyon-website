@@ -11,7 +11,8 @@ This repository contains the **Inceptyon Labs LLC** marketing website — a mode
 ```bash
 npm install              # Install dependencies
 npm run dev             # Start dev server at http://localhost:3000
-npm run build           # Build for production (outputs to dist/)
+npm run build           # Draw the preview images, then build:vite
+npm run build:vite      # Vite build, then prerender (outputs to dist/)
 npm run preview         # Preview production build
 ```
 
@@ -23,12 +24,15 @@ npm run preview         # Preview production build
 
 `src/App.jsx` composes the page and holds one piece of state: which app is selected. The selection is mirrored in the address (`/#siren`), so a link can open an app and it survives a trip to the store and back.
 
+`scripts/prerender.js` runs after the Vite build. It renders the home page into `dist/index.html`, and `main.jsx` hydrates it. The first render must match that HTML: it is the phone layout, with no app selected and motion on. Anything that depends on the window, the address or reduced motion waits for an effect, or for `useMediaQuery`. A mismatch shows as React error 418 in the console.
+
 - `Header.jsx` - Name and links, folding into a native popover menu below 1024px
 - `Hero.jsx` - Headline, "Find an app" and "Get support", five app screens and a moon, and a Dock with every project icon
 - `Featured.jsx` - Five large app panels. A swipe row on phones, a full-width wall from 1024px
 - `AllApps.jsx` + `AppDetails.jsx` - Every project as an icon in three groups. Details open under the row on phones and stay open below the wall from 1024px. From 1024px the right half holds the app's `screen` and its `more` screens, whole and at one height (`--shot`). Phones show only `screen`
 - `Support.jsx` - Support, privacy and terms links for every project that has them
 - `About.jsx`, `Footer.jsx` - Who we are, contact, copyright
+- `AppPage.jsx` - Layout for the app pages and guides (see "App pages and guides")
 - `Screen.jsx` - App screenshot with its smaller copy in `srcset`
 - `OpeningScreen.jsx` - A `Screen` that opens from its app icon, used in the opening and in the desktop details
 
@@ -51,9 +55,25 @@ Framer Motion, wrapped in `<MotionConfig reducedMotion="user">`. That setting co
 
 `src/lib/projects.js` is the only source for project names, text, status, dates and links. `src/lib/labels.js` turns its codes into the words visitors read (`DEPLOYED` becomes "Released"). Copy never names or hints at a film, franchise or director.
 
+Links between our own pages have no `.html`: Cloudflare Pages redirects those addresses.
+
+### App pages and guides
+
+Each file in `src/pages/` is one page, such as `/argo` or `/argo/frigate-notifications-iphone`. The prerender step writes it as plain HTML with no client JavaScript, and `vite.config.js` serves the same page in development. A project with a page has `page:` in `projects.js`, which adds the "About" links. `/inceptyon` is a static file in `public/`.
+
+- `kind: 'app'` has `facts`, `sections` and `questions`. `kind: 'guide'` has an `updated` date. `slug` is the project it belongs to.
+- Check every statement against the released version of the app, not `main`. When an app changes its price, requirements or data use, update its page and its support and privacy pages together.
+- `src/lib/schema.js` builds the structured data. No ratings or reviews unless they are real and shown on the page.
+- `dist/sitemap.xml` and `dist/llms.txt` are generated. A new page appears in the sitemap by itself.
+- `public/_headers` sets the security and cache headers, and `public/404.html` makes unknown addresses return 404.
+
+### Support, privacy and terms pages
+
+Hand-written HTML in `public/`, each with its own styles. `docs/legal-pages.md` describes the INCEPTYON ones. The INCEPTYON pages take their icons from `public/home/ui.svg` (Font Awesome, CC BY 4.0) and their font from `public/home/fonts/`.
+
 ### Link Preview Images
 
-`scripts/generate-og.js` draws `public/og-studio.png` (the home page) and `public/og/<slug>.png` (one per project) from `projects.js` and the Tailwind colours. `npm run build` runs it first; `npm run og` runs it alone. It draws SVG with resvg, which cannot read WebP or WOFF2, so `sharp` converts the pictures and `scripts/fonts/` holds TTF cuts of Public Sans. No page links to the per-project images yet.
+`scripts/generate-og.js` draws `public/og-studio.png` (the home page) and `public/og/<slug>.png` (one per project) from `projects.js` and the Tailwind colours. `npm run build` runs it first; `npm run og` runs it alone. It draws SVG with resvg, which cannot read WebP or WOFF2, so `sharp` converts the pictures and `scripts/fonts/` holds TTF cuts of Public Sans. The app pages and the support and privacy pages use the per-project images.
 
 ### Build Configuration
 
@@ -95,6 +115,8 @@ Add an entry to `src/lib/projects.js` with `kind`, `plain`, `group` and `icon` a
 - `icon`: a 192px square WebP in `public/home/icons/`, with no rounded corners (CSS rounds it).
 - `screen` (optional): a 700px-wide WebP in `public/home/screens/` named `<name>-700.webp`, plus a 400px copy named `<name>-400.webp`. Landscape ones are 1200px and 700px wide. Crop out any store caption. Use sample data: no real mail, names, addresses or home folder paths.
 - `more` (optional): two more screens in the same format. Phone apps have three in all, so they fill the panel.
+- `page` (optional): the address of its page in `src/pages/`.
+- `game: true`: for games, so search engines get the right type.
 - `credit` (optional): a line under the details for artwork in the screens that is not ours.
 - `status: 'COMING-SOON'`: for a project nobody can get yet. It needs no links and sorts to the end of its group.
 

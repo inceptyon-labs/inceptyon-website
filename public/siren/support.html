@@ -3,10 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support — Siren by Inceptyon Labs</title>
-    <meta name="description" content="Support for Siren, the Audiobookshelf app for iPhone, iPad and Apple Watch.">
+    <title>Siren Audiobooks support: Audiobookshelf app for iPhone</title>
+    <meta name="description" content="Help with Siren Audiobooks, the Audiobookshelf app for iPhone, iPad and Apple Watch: what you need, OpenID Connect sign-in, Siren Pro and privacy.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://inceptyon.io/siren/support.html" />
+    <link rel="canonical" href="https://inceptyon.io/siren/support">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Inceptyon Labs">
+    <meta property="og:url" content="https://inceptyon.io/siren/support">
+    <meta property="og:title" content="Siren Audiobooks support: Audiobookshelf app for iPhone">
+    <meta property="og:description" content="Help with Siren Audiobooks, the Audiobookshelf app for iPhone, iPad and Apple Watch: what you need, OpenID Connect sign-in, Siren Pro and privacy.">
+    <meta property="og:image" content="https://inceptyon.io/og/siren.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         :root {
             --ink: #08090b;
@@ -45,13 +56,20 @@
             border-radius: 6px; padding: 1.25rem 1.5rem; margin: 1.5rem 0;
         }
         footer { margin-top: 4rem; text-align: center; font-size: 0.85rem; color: var(--muted); }
+        .top-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; margin-top: 0.75rem; }
+        .top-links a { padding: 0.6rem 0; }
     </style>
 </head>
 <body>
-    <div class="wrap">
+    <main class="wrap">
         <header>
             <div class="kicker">Siren Audiobooks</div>
             <h1>Support</h1>
+            <nav class="top-links" aria-label="Siren">
+                <a href="/siren">About Siren</a>
+                <a href="https://apps.apple.com/us/app/siren-audiobooks/id6838914918">App Store</a>
+                <a href="/siren/privacy">Privacy Policy</a>
+            </nav>
         </header>
 
         <div class="plate">
@@ -64,11 +82,12 @@
         <h2>Signing in with OpenID Connect</h2>
         <p>If your server uses single sign-on, add <strong>siren://oauth</strong> to <strong>Allowed Mobile Redirect URIs</strong> under Settings → Authentication on the server, then sign in from Siren.</p>
 
-        <h2>Siren Pro and restoring a purchase</h2>
-        <p>Siren Pro unlocks the household features: sending a book, profiles, book requests, recommendations, and server admin and invites. It's a one-time purchase, with no subscription, and Family Sharing covers everyone at home. On a new device, or after reinstalling, open <strong>Home → profile circle → Siren Pro</strong> and tap <strong>Restore Purchases</strong>.</p>
+        <h2>What does Siren cost, and how do I restore a purchase?</h2>
+        <p>Siren is free to download, and playing and downloading your books is free.</p>
+        <p>Siren Pro unlocks the household features: sending a book (from an admin account on the server), profiles, book requests, recommendations, and server admin and invites. It's a one-time purchase, with no subscription, and Family Sharing covers everyone at home. On a new device, or after reinstalling, open <strong>Home → profile circle → Siren Pro</strong> and tap <strong>Restore Purchases</strong>.</p>
 
         <h2>Is my listening sent anywhere?</h2>
-        <p>Not to us. Siren talks to your Audiobookshelf server, to Audible's catalog for ratings, and to ReadMeABook or Athena if you connect them. Nothing goes to Inceptyon Labs. Details in the <a href="privacy.html">privacy policy</a>.</p>
+        <p>Not to us. Siren talks to your Audiobookshelf server, to Audible's catalog for ratings, and to ReadMeABook or Athena if you connect them. Nothing goes to Inceptyon Labs. Details in the <a href="/siren/privacy">privacy policy</a>.</p>
 
         <h2>Is Siren open source?</h2>
         <p>Yes. The code is at <a href="https://github.com/inceptyon-labs/siren">github.com/inceptyon-labs/siren</a>, under the MPL-2.0 and the AGPL-3.0. The Siren name and icon are not covered by those licenses.</p>
@@ -80,8 +99,8 @@
 
         <footer>
             Inceptyon Labs LLC · Tampa, Florida<br>
-            <a href="https://inceptyon.io">inceptyon.io</a> · <a href="privacy.html">Privacy Policy</a>
+            <a href="https://inceptyon.io">inceptyon.io</a> · <a href="/siren/privacy">Privacy Policy</a>
         </footer>
-    </div>
+    </main>
 </body>
 </html>

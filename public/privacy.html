@@ -6,17 +6,36 @@
     <title>Privacy Policy — INCEPTŸON by Inceptyon Labs</title>
     <meta name="description" content="INCEPTŸON Privacy Policy. What the app stores on your device, what it sends, and who receives it.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://inceptyon.io/privacy.html" />
+    <link rel="canonical" href="https://inceptyon.io/privacy">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Inceptyon Labs">
+    <meta property="og:url" content="https://inceptyon.io/privacy">
+    <meta property="og:title" content="Privacy Policy — INCEPTŸON by Inceptyon Labs">
+    <meta property="og:description" content="INCEPTŸON Privacy Policy. What the app stores on your device, what it sends, and who receives it.">
+    <meta property="og:image" content="https://inceptyon.io/og/inceptyon.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preload" href="/home/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
 
     <style>
+        @font-face {
+            font-family: 'Public Sans';
+            font-weight: 100 900;
+            font-display: swap;
+            src: url('/home/fonts/public-sans.woff2') format('woff2');
+        }
+
+        .i {
+            width: 1em;
+            height: 1em;
+            fill: currentColor;
+            vertical-align: -0.125em;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -24,7 +43,7 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: 'Public Sans', system-ui, sans-serif;
             line-height: 1.6;
             color: #1a1a1a;
             background: #ffffff;
@@ -40,7 +59,7 @@
         }
 
         .header h1 {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Public Sans', system-ui, sans-serif;
             font-size: 2.5rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
@@ -75,7 +94,7 @@
         }
 
         .tldr h2 {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Public Sans', system-ui, sans-serif;
             color: #002A54;
             font-size: 1.3rem;
             margin-bottom: 0.75rem;
@@ -88,7 +107,7 @@
         }
 
         h2 {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Public Sans', system-ui, sans-serif;
             color: #002A54;
             font-size: 1.8rem;
             margin-top: 2.5rem;
@@ -97,7 +116,7 @@
         }
 
         h3 {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Public Sans', system-ui, sans-serif;
             color: #001B36;
             font-size: 1.3rem;
             margin-top: 2rem;
@@ -158,7 +177,7 @@
             background: #002A54;
             color: white;
             font-weight: 600;
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Public Sans', system-ui, sans-serif;
         }
 
         tr:hover {
@@ -181,7 +200,7 @@
         }
 
         .footer a:hover {
-            color: #00C2A8;
+            color: #00755F;
             text-decoration: underline;
         }
 
@@ -194,7 +213,7 @@
         }
 
         .back-link:hover {
-            color: #00C2A8;
+            color: #00755F;
         }
 
         @media (max-width: 768px) {
@@ -223,7 +242,7 @@
         <p class="last-updated">Last Updated: December 25, 2026</p>
     </div>
 
-    <div class="container">
+    <main class="container">
         <a href="/" class="back-link">← Back to Inceptyon Labs</a>
 
         <div class="tldr">
@@ -353,11 +372,11 @@
 
         <div class="info-box">
             <ul style="margin-bottom: 0;">
-                <li><i class="fas fa-check-circle check-icon"></i>We never ask a child for a name, email, photo, or contact details</li>
-                <li><i class="fas fa-check-circle check-icon"></i>No advertising</li>
-                <li><i class="fas fa-check-circle check-icon"></i>No user-generated content or social features</li>
-                <li><i class="fas fa-check-circle check-icon"></i>No chat, messaging, or communication with other players</li>
-                <li><i class="fas fa-check-circle check-icon"></i>We never receive a child's saved game</li>
+                <li><svg class="i check-icon" aria-hidden="true"><use href="/home/ui.svg#check-circle"></use></svg>We never ask a child for a name, email, photo, or contact details</li>
+                <li><svg class="i check-icon" aria-hidden="true"><use href="/home/ui.svg#check-circle"></use></svg>No advertising</li>
+                <li><svg class="i check-icon" aria-hidden="true"><use href="/home/ui.svg#check-circle"></use></svg>No user-generated content or social features</li>
+                <li><svg class="i check-icon" aria-hidden="true"><use href="/home/ui.svg#check-circle"></use></svg>No chat, messaging, or communication with other players</li>
+                <li><svg class="i check-icon" aria-hidden="true"><use href="/home/ui.svg#check-circle"></use></svg>We never receive a child's saved game</li>
             </ul>
         </div>
 
@@ -455,13 +474,13 @@
             © 2025 Inceptyon Labs LLC. All Rights Reserved.<br>
             INCEPTŸON and the LPN Directive are trademarks of Inceptyon Labs LLC.
         </p>
-    </div>
+    </main>
 
     <div class="footer">
         <a href="/">Home</a>
-        <a href="/support.html">Support</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/inceptyon.html">About INCEPTŸON</a>
+        <a href="/support">Support</a>
+        <a href="/terms">Terms</a>
+        <a href="/inceptyon">About INCEPTŸON</a>
     </div>
 </body>
 </html>

@@ -44,6 +44,7 @@ export const primaryLink = (project) =>
   project.links.find((link) => link.href === project.primary_link) ?? project.links[0]
 
 const HELP = [
+  ['page', 'About'],
   ['support', 'Support'],
   ['privacy', 'Privacy'],
   ['terms', 'Terms'],

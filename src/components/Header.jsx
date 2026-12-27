@@ -13,7 +13,7 @@ const Header = () => {
     <header className="side absolute inset-x-0 top-0 z-10 flex flex-wrap items-center justify-between pt-3 text-navy lg:pt-[min(2.4vw,4svh)]">
       <a
         href="/"
-        className="inline-flex min-h-[44px] items-center gap-[0.42em] text-[1.375rem] font-bold leading-none lg:min-h-[32px] lg:text-[clamp(1.375rem,1.6vw,2rem)]"
+        className="inline-flex min-h-[44px] items-center gap-[0.42em] whitespace-nowrap text-[1.375rem] font-bold leading-none max-[359px]:text-[1.1875rem] lg:min-h-[32px] lg:text-[clamp(1.375rem,1.6vw,2rem)]"
       >
         <img src="/favicon.svg" alt="" width="64" height="64" className="h-[1.55em] w-[1.55em]" />
         Inceptyon Labs

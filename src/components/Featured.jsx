@@ -34,13 +34,18 @@ const Words = ({ slug, className = '' }) => {
       <p className="mt-3 max-w-[27rem] text-[1.125rem] leading-normal lg:text-[clamp(1.125rem,1.35vw,1.5rem)]">
         {project.plain}
       </p>
-      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
         <a href={link.href} aria-label={`${linkLabel(link)}: ${project.title}`} className="btn bg-white text-ink hover:bg-sun">
           {linkLabel(link)}
         </a>
         {project.support && (
           <a href={project.support} aria-label={`Get support for ${project.title}`} className="link">
             Get support
+          </a>
+        )}
+        {project.page && (
+          <a href={project.page} className="link">
+            About {project.title}
           </a>
         )}
       </div>
@@ -142,10 +147,10 @@ const HomeScreens = () => (
 
 // The small moons come out from behind Io.
 const MOONS = [
-  { name: 'io', height: 646, className: 'z-[1] left-[-14%] top-[2%] w-[62%] lg:left-[36%] lg:top-[-16%] lg:w-[34vw]' },
-  { name: 'europa', away: { x: '-160%', y: '0%', scale: 0.4 }, height: 646, className: 'left-[54%] top-[0%] w-[34%] lg:left-[69%] lg:top-[9%] lg:w-[14vw]' },
-  { name: 'ganymede', away: { x: '-120%', y: '-78%', scale: 0.4 }, height: 646, className: 'left-[50%] top-[44%] w-[64%] lg:left-[78%] lg:top-[40%] lg:w-[29vw]' },
-  { name: 'callisto', away: { x: '-95%', y: '-255%', scale: 0.4 }, height: 651, className: 'left-[14%] top-[72%] w-[26%] lg:left-[62%] lg:top-[66%] lg:w-[9vw]' },
+  { name: 'io', sizes: '(min-width: 1024px) 34vw, 52vw', height: 646, className: 'z-[1] left-[-14%] top-[2%] w-[62%] lg:left-[36%] lg:top-[-16%] lg:w-[34vw]' },
+  { name: 'europa', sizes: '(min-width: 1024px) 14vw, 29vw', away: { x: '-160%', y: '0%', scale: 0.4 }, height: 646, className: 'left-[54%] top-[0%] w-[34%] lg:left-[69%] lg:top-[9%] lg:w-[14vw]' },
+  { name: 'ganymede', sizes: '(min-width: 1024px) 29vw, 54vw', away: { x: '-120%', y: '-78%', scale: 0.4 }, height: 646, className: 'left-[50%] top-[44%] w-[64%] lg:left-[78%] lg:top-[40%] lg:w-[29vw]' },
+  { name: 'callisto', sizes: '(min-width: 1024px) 9vw, 22vw', away: { x: '-95%', y: '-255%', scale: 0.4 }, height: 651, className: 'left-[14%] top-[72%] w-[26%] lg:left-[62%] lg:top-[66%] lg:w-[9vw]' },
 ]
 
 const Featured = () => (
@@ -218,7 +223,7 @@ const Featured = () => (
               key={moon.name}
               src={`${HOME}/moon-${moon.name}-640.webp`}
               srcSet={`${HOME}/moon-${moon.name}-300.webp 300w, ${HOME}/moon-${moon.name}-640.webp 640w`}
-              sizes="(min-width: 1024px) 34vw, 54vw"
+              sizes={moon.sizes}
               width="640"
               height={moon.height}
               alt=""

@@ -1,5 +1,6 @@
 const LINKS = [
   { label: 'hello@inceptyon.io', href: 'mailto:hello@inceptyon.io' },
+  { label: 'Our apps on the App Store', href: 'https://apps.apple.com/us/developer/inceptyon-labs-llc/id1844744303' },
   { label: 'inceptyon-labs on GitHub', href: 'https://github.com/inceptyon-labs' },
   { label: '@inceptyonlabs on X', href: 'https://x.com/inceptyonlabs' },
 ]

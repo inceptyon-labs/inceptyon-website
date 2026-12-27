@@ -66,6 +66,41 @@
     @apply inline-flex min-h-[44px] items-center font-semibold underline decoration-2 underline-offset-[5px] hover:decoration-[3px];
   }
 
+  /* Text written in src/pages, which carries no classes of its own. */
+  .page-text {
+    @apply text-[1.0625rem] lg:text-[1.125rem];
+  }
+  .page-text :is(p, ul, ol, table) + :is(p, ul, ol, table) {
+    @apply mt-4;
+  }
+  .page-text h3 {
+    @apply mb-1.5 text-[1.25rem];
+  }
+  .page-text h3:not(:first-child) {
+    @apply mt-7;
+  }
+  .page-text ul {
+    @apply list-disc pl-5;
+  }
+  .page-text ol {
+    @apply list-decimal pl-6;
+  }
+  .page-text li + li {
+    @apply mt-2;
+  }
+  .page-text a {
+    @apply font-semibold underline decoration-2 underline-offset-4 [overflow-wrap:anywhere] hover:decoration-[3px];
+  }
+  .page-text code {
+    @apply rounded bg-mist px-1.5 py-0.5 text-[0.9em] [overflow-wrap:anywhere];
+  }
+  .page-text table {
+    @apply block w-full overflow-x-auto border-collapse text-left text-[1rem] leading-normal;
+  }
+  .page-text :is(th, td) {
+    @apply min-w-[7.5rem] border-b border-ink/15 py-2.5 pr-5 align-top;
+  }
+
   .screen {
     @apply block h-auto w-full;
     border-radius: 8.5% / 4%;
@@ -110,6 +145,7 @@
   width: max-content;
   padding: 11px 12px;
 }
+.dock li { order: var(--narrow); }
 .dock a {
   position: relative;
   display: block;
@@ -141,7 +177,6 @@
   .works > .w-1 { left: 5vw; top: 45vw; width: 24vw; }
   .works > .w-4 { left: 32vw; top: 34vw; width: 31vw; }
   .works > .w-5 { left: 66vw; top: 21vw; width: 46vw; }
-  .works > :is(.w-2, .w-3) { display: none; }
 }
 
 @media (min-width: 1024px) {
@@ -179,6 +214,7 @@
     width: auto;
     padding: var(--u) calc(1.1 * var(--u));
   }
+  .dock li { order: var(--wide); }
   .dock a {
     width: calc(3.8 * var(--u));
     max-width: none;

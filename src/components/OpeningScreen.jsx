@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import Screen from './Screen'
 
@@ -10,7 +10,17 @@ const OpeningScreen = ({ icon, iconSize, delay = 0, fromTop = false, x, y, ...sc
   const still = useReducedMotion()
   const [loaded, setLoaded] = useState(false)
   const [opened, setOpened] = useState(false)
-  const open = still || opened
+  const box = useRef(null)
+
+  // The screenshot in the prerendered page can finish loading before React is listening.
+  useEffect(() => {
+    if (box.current.querySelector('img').naturalWidth) setLoaded(true)
+  }, [])
+
+  // The first render keeps the icon even for reduced motion, to match the prerendered page.
+  useEffect(() => {
+    if (still) setOpened(true)
+  }, [still])
 
   const side = Math.min(screen.width, screen.height)
   const across = (side / screen.width) * 100
@@ -22,6 +32,7 @@ const OpeningScreen = ({ icon, iconSize, delay = 0, fromTop = false, x, y, ...sc
 
   return (
     <motion.span
+      ref={box}
       className="block"
       style={{ x, y, transformOrigin: fromTop ? '50% 0%' : '50% 50%' }}
       initial={still ? false : 'icon'}
@@ -33,7 +44,7 @@ const OpeningScreen = ({ icon, iconSize, delay = 0, fromTop = false, x, y, ...sc
     >
       <motion.span
         className="relative block"
-        data-open={open || undefined}
+        data-open={opened || undefined}
         variants={{
           icon: { clipPath: `inset(${top}% ${left}% ${100 - down - top}% ${left}% round ${corner})` },
           open: {
@@ -45,7 +56,7 @@ const OpeningScreen = ({ icon, iconSize, delay = 0, fromTop = false, x, y, ...sc
         onAnimationComplete={(name) => name === 'open' && setOpened(true)}
       >
         <Screen {...screen} onLoad={() => setLoaded(true)} />
-        {!open && (
+        {!opened && (
           <motion.img
             src={icon}
             alt=""

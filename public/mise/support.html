@@ -3,10 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support — Mise by Inceptyon Labs</title>
-    <meta name="description" content="Mise Support. Get help with your grocery lists, recipes, and meal planning.">
+    <title>Mise support: grocery lists, recipes and meal plans</title>
+    <meta name="description" content="Help with Mise, the grocery and meal planning app: making lists, importing recipes, sharing with your household, iCloud sync and weekly store deals.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://inceptyon.io/mise/support.html" />
+    <link rel="canonical" href="https://inceptyon.io/mise/support">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Inceptyon Labs">
+    <meta property="og:url" content="https://inceptyon.io/mise/support">
+    <meta property="og:title" content="Mise support: grocery lists, recipes and meal plans">
+    <meta property="og:description" content="Help with Mise, the grocery and meal planning app: making lists, importing recipes, sharing with your household, iCloud sync and weekly store deals.">
+    <meta property="og:image" content="https://inceptyon.io/og/mise.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +29,8 @@
             --parchment-deep: #efe9df;
             --ink: #2c2418;
             --ink-soft: #5c4f3e;
-            --ink-muted: #8a7d6d;
+            --ink-muted: #6b6054;
+            --on-dark-muted: #b3a793;
             --terracotta: #b8593b;
             --terracotta-deep: #943f26;
             --terracotta-glow: #d4764e;
@@ -138,7 +150,7 @@
             font-family: 'Newsreader', serif;
             font-style: italic;
             font-size: 1.15rem;
-            color: var(--ink-muted);
+            color: var(--on-dark-muted);
         }
 
         /* --- nav back --- */
@@ -147,14 +159,14 @@
             align-items: center;
             gap: 0.4rem;
             margin-bottom: 2.5rem;
-            color: var(--terracotta);
+            color: var(--terracotta-deep);
             text-decoration: none;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.78rem;
             letter-spacing: 0.04em;
             transition: color 0.2s;
         }
-        .back-link:hover { color: var(--sage); }
+        .back-link:hover { color: var(--ink); }
         .back-link svg {
             width: 16px;
             height: 16px;
@@ -243,7 +255,7 @@
         .contact-response {
             margin-top: 1.25rem;
             font-size: 0.88rem;
-            color: var(--ink-muted);
+            color: var(--on-dark-muted);
             font-style: italic;
         }
 
@@ -436,7 +448,7 @@
         strong { color: var(--ink); font-weight: 500; }
 
         a {
-            color: var(--terracotta);
+            color: var(--terracotta-deep);
             text-decoration-color: rgba(184,89,59,0.3);
             text-underline-offset: 3px;
             transition: text-decoration-color 0.2s;
@@ -516,7 +528,7 @@
         }
 
         .footer a {
-            color: var(--ink-muted);
+            color: var(--on-dark-muted);
             text-decoration: none;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.72rem;
@@ -539,6 +551,9 @@
             .sys-req { padding: 1.5rem; }
             .footer { gap: 1.5rem; }
         }
+
+        .top-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 2rem; }
+        .top-links .back-link { margin-bottom: 0; padding: 0.7rem 0; }
     </style>
 </head>
 <body>
@@ -552,11 +567,16 @@
         </div>
     </div>
 
-    <div class="container">
-        <a href="/" class="back-link">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>
-            Inceptyon Labs
-        </a>
+    <main class="container">
+        <nav class="top-links" aria-label="Mise">
+            <a href="/" class="back-link">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>
+                Inceptyon Labs
+            </a>
+            <a href="/mise" class="back-link">About Mise</a>
+            <a href="https://apps.apple.com/us/app/mise-from-list-to-table/id6761640072" class="back-link">App Store</a>
+            <a href="/mise/privacy" class="back-link">Privacy</a>
+        </nav>
 
         <div class="contact-card">
             <span class="contact-card-label">Get in touch</span>
@@ -647,7 +667,7 @@
                     <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
                 </summary>
                 <div class="faq-answer">
-                    <p>Mise works offline for all core features. Internet is needed for iCloud sync, household sharing, recipe imports from URLs, and weekly store deals.</p>
+                    <p>Mise works offline for all core features. Internet is needed for iCloud sync, household sharing, recipe searches, importing recipes from websites or photos, sorting items Mise has not seen before, and weekly store deals.</p>
                 </div>
             </details>
 
@@ -676,7 +696,7 @@
                     <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
                 </summary>
                 <div class="faq-answer">
-                    <p>Go to the <strong>Deals</strong> tab and enter your zip code. Mise will show weekly deals from stores near you. You can follow specific stores to filter the deals you see.</p>
+                    <p>Enter your zip code in <strong>Settings</strong> and choose the stores you want to follow. Their weekly deals then appear in the <strong>Deals</strong> tab.</p>
                 </div>
             </details>
 
@@ -736,7 +756,7 @@
                     </dl>
                     <dl class="sys-item">
                         <dt>macOS</dt>
-                        <dd>14.0 (Sonoma) or later</dd>
+                        <dd>15.0 (Sequoia) or later</dd>
                     </dl>
                     <dl class="sys-item">
                         <dt>iCloud</dt>
@@ -754,12 +774,12 @@
             &copy; 2026 Inceptyon Labs LLC. All Rights Reserved.<br>
             Mise is a product of Inceptyon Labs LLC.
         </div>
-    </div>
+    </main>
 
     <div class="footer">
         <a href="/">Home</a>
-        <a href="/mise/privacy.html">Privacy</a>
-        <a href="/mise/support.html">Support</a>
+        <a href="/mise/privacy">Privacy</a>
+        <a href="/mise/support">Support</a>
     </div>
 
     <script>

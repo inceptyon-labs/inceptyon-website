@@ -3,19 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support — Argo by Inceptyon Labs</title>
+    <title>Argo for Frigate support: sign-in, alerts and two-way talk</title>
     <meta name="description" content="Help with Argo, the iPhone and iPad app for Frigate NVR: signing in, notifications, two-way talk and the demo.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://inceptyon.io/argo/support.html" />
+    <link rel="canonical" href="https://inceptyon.io/argo/support">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Inceptyon Labs">
+    <meta property="og:url" content="https://inceptyon.io/argo/support">
+    <meta property="og:title" content="Argo for Frigate support: sign-in, alerts and two-way talk">
+    <meta property="og:description" content="Help with Argo, the iPhone and iPad app for Frigate NVR: signing in, notifications, two-way talk and the demo.">
+    <meta property="og:image" content="https://inceptyon.io/og/argo.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         :root {
-            --sky-top: #2C66A8;
-            --sky-mid: #4A7FBA;
-            --sky-bottom: #7397C0;
+            --sky-top: #2A5F9E;
+            --sky-mid: #2F649F;
+            --sky-bottom: #34679F;
             --module: rgba(66, 73, 84, 0.55);
             --ink: #ffffff;
-            --ink-soft: rgba(255, 255, 255, 0.86);
-            --ink-muted: rgba(255, 255, 255, 0.7);
+            --ink-soft: rgba(255, 255, 255, 0.92);
+            --ink-muted: rgba(255, 255, 255, 0.86);
             --rule: rgba(255, 255, 255, 0.25);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -42,13 +53,20 @@
         a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
         hr { border: none; height: 1px; background: var(--rule); margin: 2.5rem 0; }
         footer { margin-top: 3rem; text-align: center; font-size: 0.9rem; color: var(--ink-muted); }
+        .top-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; margin-top: 0.75rem; }
+        .top-links a { padding: 0.6rem 0; }
     </style>
 </head>
 <body>
-    <div class="wrap">
+    <main class="wrap">
         <header>
             <div class="kicker">Argo for Frigate</div>
             <h1>Support</h1>
+            <nav class="top-links" aria-label="Argo">
+                <a href="/argo">About Argo</a>
+                <a href="https://apps.apple.com/us/app/argo-for-frigate/id6837063318">App Store</a>
+                <a href="/argo/privacy">Privacy Policy</a>
+            </nav>
         </header>
 
         <div class="module">
@@ -61,12 +79,18 @@
         <h2>Can I try it without a server?</h2>
         <p>Yes. On the sign-in screen, tap <strong>Try it with sample cameras</strong>. You can leave the demo from Settings at any time.</p>
 
+        <h2>What does Argo cost?</h2>
+        <p>You can use Argo with your own Frigate server free for 7 days. After that it is a one-time purchase, with no subscription, and Family Sharing covers everyone at home. The sample cameras are always free.</p>
+
+        <h2>How do I restore my purchase?</h2>
+        <p>On a new device, or after reinstalling, open <strong>Settings</strong> in Argo and tap <strong>Restore purchase</strong>. If the free week has ended, the same button is on the screen that offers the purchase.</p>
+
         <h2>What address do I type?</h2>
         <p>The address you open Frigate at, such as <code>192.168.1.20</code> or <code>frigate.local</code>. Argo signs in over https on Frigate's login port, 8971. If your Frigate uses its own certificate, Argo shows its fingerprint and asks you to trust it once; after that it refuses any other certificate.</p>
 
         <h2>Notifications don't arrive</h2>
         <ul>
-            <li>Frigate's own notifications must be on: in Frigate, open Settings, then Notifications.</li>
+            <li>Frigate's own notifications must be on: in Frigate, open Settings, then Notifications. The email address there must be filled in, or Frigate sends nothing.</li>
             <li>Frigate reads new notification sign-ups only when it starts. After turning notifications on in Argo, restart Frigate (admins can do it from Argo's Settings).</li>
             <li>The Frigate server needs internet access to send alerts.</li>
             <li>Check that notifications are allowed for Argo in iOS Settings.</li>
@@ -76,7 +100,7 @@
         <p>The camera needs a speaker that go2rtc can reach (its "backchannel"), and Frigate's <code>go2rtc.webrtc.candidates</code> must list an address your device can reach on port 8555, the same setup talk needs in Frigate's own page.</p>
 
         <h2>Is my video uploaded anywhere?</h2>
-        <p>No. Video and snapshots go only between your device and your Frigate server. Details in the <a href="privacy.html">privacy policy</a>.</p>
+        <p>No. Video and snapshots go only between your device and your Frigate server. Details in the <a href="/argo/privacy">privacy policy</a>.</p>
 
         <h2>Is Argo made by the Frigate team?</h2>
         <p>No. Argo is an independent app by Inceptyon Labs. Frigate's own web interface stays the place to set up cameras, zones and users; Argo is for watching, alerts and playback.</p>
@@ -85,8 +109,8 @@
 
         <footer>
             Inceptyon Labs LLC · Tampa, Florida<br>
-            <a href="https://inceptyon.io">inceptyon.io</a> · <a href="privacy.html">Privacy Policy</a>
+            <a href="https://inceptyon.io">inceptyon.io</a> · <a href="/argo/privacy">Privacy Policy</a>
         </footer>
-    </div>
+    </main>
 </body>
 </html>

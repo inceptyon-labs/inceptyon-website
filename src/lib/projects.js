@@ -5,7 +5,8 @@
 // The home page reads `kind` (two or three words under the icon), `plain` (one
 // or two sentences a stranger understands), `group` (phone | web | computer),
 // `icon` (192px square WebP), the optional `screen`, `more` screens to stand next
-// to it on a computer, and `credit` for anything in them that is not ours.
+// to it on a computer, `credit` for anything in them that is not ours, `page` for
+// the project's own page on this site, and `game` for search engines.
 
 const D = (y, m, d) => new Date(Date.UTC(y, m - 1, d))
 
@@ -33,10 +34,11 @@ export const PROJECTS = [
     instances: ['iOS', 'ANDROID', 'WEB'],
     stack: ['FLUTTER', 'SUPABASE'],
     established_on: D(2024, 5, 1),
-    latest_release: D(2026, 4, 12),
+    latest_release: D(2026, 7, 22),
     logo: '/project-unwyned.png',
     links: [
       { label: 'WEBSITE', href: 'https://unwyned.com' },
+      { label: 'GOOGLE PLAY', href: 'https://play.google.com/store/apps/details?id=com.unwyned.unwyned' },
     ],
     primary_link: 'https://unwyned.com',
     support: 'https://unwyned.com/support',
@@ -82,6 +84,7 @@ export const PROJECTS = [
       'A meditative simulation of speculative ecosystems on the moons of an alien gas giant. Your job is observation and small interventions; the game is what the system does back.',
     group: 'phone',
     kind: 'Space science game',
+    game: true,
     plain:
       'A calm game about strange life on the moons of a gas giant. You watch, step in a little, and see what happens.',
     icon: '/home/icons/inceptyon.webp',
@@ -93,15 +96,17 @@ export const PROJECTS = [
     instances: ['iOS', 'ANDROID'],
     stack: ['FLUTTER'],
     established_on: D(2024, 10, 15),
-    latest_release: D(2026, 3, 28),
+    latest_release: D(2026, 12, 24),
     logo: '/project-inceptyon.png',
     links: [
       { label: 'APP STORE', href: 'https://apps.apple.com/us/app/incept%C3%BFon/id6753733758' },
+      { label: 'GOOGLE PLAY', href: 'https://play.google.com/store/apps/details?id=com.inceptyon.inceptyon' },
     ],
     primary_link: 'https://apps.apple.com/us/app/incept%C3%BFon/id6753733758',
-    support: '/support.html',
-    privacy: '/privacy.html',
-    terms: '/terms.html',
+    page: '/inceptyon',
+    support: '/support',
+    privacy: '/privacy',
+    terms: '/terms',
   },
   {
     code: '04',
@@ -150,17 +155,18 @@ export const PROJECTS = [
       { src: '/home/screens/mise-recipe-700.webp', width: 700, height: 1559, alt: 'A chicken and orzo recipe in Mise' },
       { src: '/home/screens/mise-plan-700.webp', width: 700, height: 1559, alt: 'A week of planned meals in Mise' },
     ],
-    instances: ['iOS'],
+    instances: ['iOS', 'macOS'],
     stack: ['SWIFT', 'SWIFTDATA'],
     established_on: D(2025, 3, 10),
-    latest_release: D(2026, 4, 18),
+    latest_release: D(2026, 11, 8),
     logo: '/project-mise.png',
     links: [
       { label: 'APP STORE', href: 'https://apps.apple.com/us/app/mise-from-list-to-table/id6761640072' },
     ],
     primary_link: 'https://apps.apple.com/us/app/mise-from-list-to-table/id6761640072',
-    support: '/mise/support.html',
-    privacy: '/mise/privacy.html',
+    page: '/mise',
+    support: '/mise/support',
+    privacy: '/mise/privacy',
   },
   {
     code: '06',
@@ -209,13 +215,14 @@ export const PROJECTS = [
       { src: '/home/screens/gulfcoasthackers-weather-700.webp', width: 700, height: 1515, alt: 'Weather radar around the golf course' },
       { src: '/home/screens/gulfcoasthackers-rules-700.webp', width: 700, height: 1515, alt: 'The league rules' },
     ],
-    instances: ['WEB'],
+    instances: ['WEB', 'iOS'],
     stack: ['REACT 19', 'HONO', 'CLOUDFLARE', 'NEON'],
     established_on: D(2025, 12, 23),
-    latest_release: D(2026, 4, 20),
+    latest_release: D(2026, 12, 25),
     logo: '/project-gulfcoasthackers.png',
     links: [
       { label: 'WEBSITE', href: 'https://gulfcoasthackers.com' },
+      { label: 'APP STORE', href: 'https://apps.apple.com/us/app/gulf-coast-hackers-league/id6759229618' },
     ],
     primary_link: 'https://gulfcoasthackers.com',
   },
@@ -310,6 +317,7 @@ export const PROJECTS = [
       'A cozy merge-2 game where players rebuild Plum Hollow by tapping generators, merging board items, fulfilling orders, and unlocking a small farm town. iOS and Android.',
     group: 'phone',
     kind: 'Cozy merge game',
+    game: true,
     plain:
       'Merge food on a board, fill orders and rebuild the small farm town of Plum Hollow.',
     icon: '/home/icons/foodymerge.webp',
@@ -321,7 +329,7 @@ export const PROJECTS = [
     instances: ['iOS', 'ANDROID'],
     stack: ['FLUTTER'],
     established_on: D(2026, 5, 16),
-    latest_release: D(2026, 6, 6),
+    latest_release: D(2026, 12, 5),
     logo: '/project-foodymerge.png',
     links: [
       { label: 'WEBSITE', href: 'https://foodiemerge.com' },
@@ -368,6 +376,7 @@ export const PROJECTS = [
       'Six original puzzles a night, the same six for everyone on that date. Solve one to light its star; the nights you play build monthly constellation charts. No account, and it plays offline.',
     group: 'phone',
     kind: 'Daily puzzles',
+    game: true,
     plain:
       'Six new puzzles every night, the same six for everyone. No account needed, and it plays offline.',
     icon: '/home/icons/ephemeris.webp',
@@ -385,8 +394,9 @@ export const PROJECTS = [
       { label: 'APP STORE', href: 'https://apps.apple.com/us/app/ephemeris-daily-star-puzzles/id6797104170' },
     ],
     primary_link: 'https://apps.apple.com/us/app/ephemeris-daily-star-puzzles/id6797104170',
-    support: '/ephemeris/support.html',
-    privacy: '/ephemeris/privacy.html',
+    page: '/ephemeris',
+    support: '/ephemeris/support',
+    privacy: '/ephemeris/privacy',
   },
   {
     code: '14',
@@ -446,8 +456,9 @@ export const PROJECTS = [
       { label: 'GITHUB', href: 'https://github.com/inceptyon-labs/ithaca' },
     ],
     primary_link: 'https://apps.apple.com/us/app/ithaca-for-plex/id6837716351',
-    support: '/ithaca/support.html',
-    privacy: '/ithaca/privacy.html',
+    page: '/ithaca',
+    support: '/ithaca/support',
+    privacy: '/ithaca/privacy',
   },
   {
     code: '16',
@@ -473,14 +484,15 @@ export const PROJECTS = [
     instances: ['iOS', 'iPadOS'],
     stack: ['SWIFT', 'CLOUDFLARE WORKERS'],
     established_on: D(2026, 10, 31),
-    latest_release: D(2026, 12, 22),
+    latest_release: D(2026, 12, 27),
     logo: '/project-argo.png',
     links: [
       { label: 'APP STORE', href: 'https://apps.apple.com/us/app/argo-for-frigate/id6837063318' },
     ],
     primary_link: 'https://apps.apple.com/us/app/argo-for-frigate/id6837063318',
-    support: '/argo/support.html',
-    privacy: '/argo/privacy.html',
+    page: '/argo',
+    support: '/argo/support',
+    privacy: '/argo/privacy',
   },
   {
     code: '17',
@@ -496,7 +508,7 @@ export const PROJECTS = [
     group: 'phone',
     kind: 'Audiobooks',
     plain:
-      'Plays and downloads audiobooks from your own Audiobookshelf server. Send a book to someone else in the house.',
+      'Plays and downloads audiobooks from your own Audiobookshelf server. With Siren Pro you can send a book to someone else in the house.',
     icon: '/home/icons/siren.webp',
     screen: { src: '/home/screens/siren-home-700.webp', width: 700, height: 1521, alt: 'Siren’s home screen with a half-finished audiobook ready to resume' },
     more: [
@@ -513,8 +525,9 @@ export const PROJECTS = [
       { label: 'GITHUB', href: 'https://github.com/inceptyon-labs/siren' },
     ],
     primary_link: 'https://apps.apple.com/us/app/siren-audiobooks/id6838914918',
-    support: '/siren/support.html',
-    privacy: '/siren/privacy.html',
+    page: '/siren',
+    support: '/siren/support',
+    privacy: '/siren/privacy',
   },
   {
     code: '18',

@@ -4,9 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy — Mise by Inceptyon Labs</title>
-    <meta name="description" content="Mise Privacy Policy. Your grocery lists, recipes, and meal plans stay on your device and in your iCloud.">
+    <meta name="description" content="Mise Privacy Policy. Your lists, recipes and meal plans stay on your device and in your iCloud. What the app sends to other services, and why.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://inceptyon.io/mise/privacy.html" />
+    <link rel="canonical" href="https://inceptyon.io/mise/privacy">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Inceptyon Labs">
+    <meta property="og:url" content="https://inceptyon.io/mise/privacy">
+    <meta property="og:title" content="Privacy Policy — Mise by Inceptyon Labs">
+    <meta property="og:description" content="Mise Privacy Policy. Your lists, recipes and meal plans stay on your device and in your iCloud. What the app sends to other services, and why.">
+    <meta property="og:image" content="https://inceptyon.io/og/mise.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +29,8 @@
             --parchment-deep: #efe9df;
             --ink: #2c2418;
             --ink-soft: #5c4f3e;
-            --ink-muted: #8a7d6d;
+            --ink-muted: #6b6054;
+            --on-dark-muted: #b3a793;
             --terracotta: #b8593b;
             --terracotta-deep: #943f26;
             --terracotta-glow: #d4764e;
@@ -138,7 +150,7 @@
             font-family: 'Newsreader', serif;
             font-style: italic;
             font-size: 1.15rem;
-            color: var(--ink-muted);
+            color: var(--on-dark-muted);
             margin-bottom: 1.25rem;
         }
 
@@ -146,7 +158,7 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.72rem;
             letter-spacing: 0.08em;
-            color: var(--ink-muted);
+            color: var(--on-dark-muted);
         }
 
         /* --- nav back --- */
@@ -155,14 +167,14 @@
             align-items: center;
             gap: 0.4rem;
             margin-bottom: 2.5rem;
-            color: var(--terracotta);
+            color: var(--terracotta-deep);
             text-decoration: none;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.78rem;
             letter-spacing: 0.04em;
             transition: color 0.2s;
         }
-        .back-link:hover { color: var(--sage); }
+        .back-link:hover { color: var(--ink); }
         .back-link svg {
             width: 16px;
             height: 16px;
@@ -242,7 +254,7 @@
             font-size: 2.8rem;
             font-weight: 300;
             line-height: 1;
-            color: var(--rule);
+            color: var(--terracotta);
             flex-shrink: 0;
             min-width: 2.5rem;
             text-align: right;
@@ -296,7 +308,7 @@
         strong { color: var(--ink); font-weight: 500; }
 
         a {
-            color: var(--terracotta);
+            color: var(--terracotta-deep);
             text-decoration-color: rgba(184,89,59,0.3);
             text-underline-offset: 3px;
             transition: text-decoration-color 0.2s;
@@ -419,7 +431,7 @@
             border-radius: 0 0 2px 2px;
         }
 
-        .mic-card h4 {
+        .mic-card h3 {
             font-family: 'Fraunces', serif;
             font-weight: 400;
             font-size: 1rem;
@@ -505,7 +517,7 @@
         }
 
         .footer a {
-            color: var(--ink-muted);
+            color: var(--on-dark-muted);
             text-decoration: none;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.72rem;
@@ -559,6 +571,9 @@
         .section:nth-child(12) { animation-delay: 0.6s; }
         .section:nth-child(13) { animation-delay: 0.65s; }
         .section:nth-child(14) { animation-delay: 0.7s; }
+
+        .top-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 2rem; }
+        .top-links .back-link { margin-bottom: 0; padding: 0.7rem 0; }
     </style>
 </head>
 <body>
@@ -569,19 +584,24 @@
             <div class="header-badge">Inceptyon Labs</div>
             <h1>Mise <em>Privacy&nbsp;Policy</em></h1>
             <p class="subtitle">Everything in its place &mdash; including your data</p>
-            <p class="last-updated">Last Updated: April 5, 2026</p>
+            <p class="last-updated">Last Updated: December 27, 2026</p>
         </div>
     </div>
 
-    <div class="container">
-        <a href="/" class="back-link">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>
-            Inceptyon Labs
-        </a>
+    <main class="container">
+        <nav class="top-links" aria-label="Mise">
+            <a href="/" class="back-link">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>
+                Inceptyon Labs
+            </a>
+            <a href="/mise" class="back-link">About Mise</a>
+            <a href="https://apps.apple.com/us/app/mise-from-list-to-table/id6761640072" class="back-link">App Store</a>
+            <a href="/mise/support" class="back-link">Support</a>
+        </nav>
 
         <div class="tldr">
             <span class="tldr-label">The short version</span>
-            <p><strong>Your data is yours.</strong> Mise stores your grocery lists, recipes, and meal plans on your device and in your personal iCloud account. We never see, collect, or sell your data. The only network call is to fetch weekly store deals. If you use voice search, audio is processed on-device by Apple &mdash; we never hear a thing.</p>
+            <p><strong>Your lists, recipes and meal plans are kept on your device and in your own iCloud account.</strong> We have no server that receives them, and we do not sell data or show ads. Some features send text to other companies: Google sorts new grocery items and reads the text of recipe photos, Brave and Google handle recipe searches, and Flipp gets your zip code for store deals. The app also sends usage statistics and crash reports to Google Firebase. Section 5 lists each one.</p>
         </div>
 
         <div class="section">
@@ -597,16 +617,13 @@
         <div class="section">
             <div class="section-head">
                 <span class="section-num">2</span>
-                <h2>Information We Do NOT Collect</h2>
+                <h2>What We Do Not Do</h2>
             </div>
-            <p>Mise does not collect, store on our servers, transmit to us, or share with third parties:</p>
             <ul>
-                <li><strong>Personal information</strong> (beyond what Apple Sign In provides for authentication)</li>
-                <li><strong>Your shopping lists, recipes, or meal plans</strong></li>
-                <li><strong>Location data</strong> (GPS coordinates, precise location)</li>
-                <li><strong>Device identifiers</strong> for advertising or tracking</li>
-                <li><strong>Behavioral or advertising data</strong></li>
-                <li><strong>Analytics or usage telemetry</strong></li>
+                <li><strong>No copies of your data with us.</strong> We run no server that stores your lists, recipes, or meal plans</li>
+                <li><strong>No ads</strong>, and no advertising or social media SDKs</li>
+                <li><strong>No selling of data</strong></li>
+                <li><strong>No reading of your contacts or calendar</strong></li>
             </ul>
         </div>
 
@@ -617,7 +634,7 @@
                 <span class="section-num">3</span>
                 <h2>Information Stored on Your Device &amp; iCloud</h2>
             </div>
-            <p>All of your content is stored <strong>locally on your device</strong> and synced via <strong>your personal iCloud account</strong> (Apple CloudKit). This data never passes through our servers.</p>
+            <p>All of your content is stored <strong>locally on your device</strong> and synced via <strong>your personal iCloud account</strong> (Apple CloudKit). It never passes through a server of ours. Section 5 lists the parts that some features send to other services.</p>
 
             <div class="data-grid">
                 <div class="data-row data-header">
@@ -642,8 +659,13 @@
                 </div>
                 <div class="data-row">
                     <div class="data-cell">Preferences</div>
-                    <div class="data-cell">Theme, text size, followed stores, zip code</div>
+                    <div class="data-cell">Theme, text size, followed stores, zip code, store locations you save</div>
                     <div class="data-cell">Local device</div>
+                </div>
+                <div class="data-row">
+                    <div class="data-cell">Profile picture</div>
+                    <div class="data-cell">Optional picture you choose</div>
+                    <div class="data-cell">Local device + iCloud</div>
                 </div>
                 <div class="data-row">
                     <div class="data-cell">Authentication</div>
@@ -664,7 +686,8 @@
             </div>
             <p>Mise allows you to share lists, recipes, and meal plans with household members via <strong>Apple CloudKit Sharing</strong>. When you share:</p>
             <ul>
-                <li>Shared data is stored in a shared CloudKit zone accessible only to invited members</li>
+                <li>Shared data is stored in a shared CloudKit zone. Anyone who has your invite link can join and can read and change what is shared, so send the link only to people you trust</li>
+                <li>Your categories, and how items are sorted into them, are shared with the household too</li>
                 <li>Sharing is managed by Apple&rsquo;s infrastructure, not ours</li>
                 <li>You control who has access and can revoke sharing at any time</li>
             </ul>
@@ -675,25 +698,51 @@
         <div class="section">
             <div class="section-head">
                 <span class="section-num">5</span>
-                <h2>Third-Party Services</h2>
+                <h2>What the App Sends to Other Services</h2>
             </div>
+            <p>Mise contacts the services below directly from your device. Like any internet request, each one shows the service your IP address. Mise does not add your name, email, or Apple ID to these requests.</p>
 
-            <h3>5.1 Weekly Store Deals (Flipp)</h3>
-            <p>Mise fetches weekly store deals using the Flipp API. When you use this feature:</p>
+            <h3>5.1 Google Gemini (sorting items and reading recipes)</h3>
             <ul>
-                <li><strong>Data sent:</strong> Your zip/postal code (to find nearby stores)</li>
-                <li><strong>Data received:</strong> Store names, deal descriptions, prices, and images</li>
-                <li><strong>No personal identifiers</strong> are sent with these requests</li>
+                <li><strong>Sorting:</strong> When a list has items Mise has not seen before, it sends their names and your category names to Google, which suggests a category for each. You can turn this off with &ldquo;Smart categorization&rdquo; in Settings</li>
+                <li><strong>Recipe photos:</strong> Your device reads the text in the photo. Mise sends that text to Google to turn it into ingredients and steps. The photo itself is not sent</li>
+                <li><strong>Recipe search:</strong> Your search words and ingredients are sent to Google for suggestions</li>
+                <li><strong>If Google cannot be reached:</strong> For sorting and recipe photos, Mise uses Apple&rsquo;s on-device model on devices that have it</li>
+                <li><strong>Terms:</strong> <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">ai.google.dev/gemini-api/terms</a></li>
             </ul>
-            <p>You can choose not to use the deals feature. If you never enter a zip code, no data is sent to Flipp.</p>
 
-            <h3>5.2 Sign In with Apple</h3>
-            <p>Authentication is handled entirely by Apple. We receive only your name (if you choose to share it) and a relay email address. We do not store or transmit this beyond your local device.</p>
+            <h3>5.2 Brave Search and recipe websites</h3>
+            <ul>
+                <li><strong>Recipe search:</strong> Your search words are sent to Brave Search. Mise then opens some of the recipe pages it finds, so those websites see a request from your device</li>
+                <li><strong>Importing a recipe from a web address:</strong> Mise opens that page and loads its pictures from the website</li>
+                <li><strong>Privacy Policy:</strong> <a href="https://search.brave.com/help/privacy-policy" target="_blank" rel="noopener">search.brave.com/help/privacy-policy</a></li>
+            </ul>
 
-            <div class="callout callout-sage">
-                <span class="callout-label">Worth noting</span>
-                <p><strong>No other third-party services.</strong> Mise has no advertising, no analytics SDKs, no crash reporting services, and no social media integrations.</p>
-            </div>
+            <h3>5.3 Flipp (weekly store deals)</h3>
+            <ul>
+                <li><strong>Data sent:</strong> Your zip code, and the store names or words used to look for deals</li>
+                <li><strong>Data received:</strong> Store names, deal descriptions, prices, and images</li>
+            </ul>
+            <p>If you never enter a zip code, nothing is sent to Flipp.</p>
+
+            <h3>5.4 Google Firebase (usage statistics and crash reports)</h3>
+            <ul>
+                <li><strong>Google Analytics for Firebase:</strong> Records that the app was opened, sessions, screens viewed, app version, device model, operating system, language, and approximate location (city or region) that Google works out from your IP address. It uses a random ID for this installation and the vendor identifier (IDFV)</li>
+                <li><strong>Firebase Crashlytics:</strong> When the app crashes or hits an error, sends the technical details of the error, the part of the app it happened in, device model, operating system and app version, and a random installation ID. Google starts removing this data after 90 days</li>
+                <li><strong>Your content:</strong> We do not send your lists, recipes, or meal plans to Firebase</li>
+                <li><strong>Turning it off:</strong> Mise has no switch for this yet. Uninstalling the app stops it</li>
+                <li><strong>Privacy Policy:</strong> <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+            </ul>
+
+            <h3>5.5 Apple</h3>
+            <ul>
+                <li><strong>Sign in with Apple:</strong> Apple confirms your sign-in. If you agree, it gives the app your name and an email address, which may be a relay address. They stay on your device and in your iCloud</li>
+                <li><strong>Maps:</strong> When you look for a store, the store name and your approximate location or zip code go to Apple Maps</li>
+                <li><strong>Speech:</strong> See Section 6</li>
+            </ul>
+
+            <h3>5.6 Update check</h3>
+            <p>Mise asks the App Store (iPhone and iPad) or GitHub (Mac) whether a newer version is available. The request contains no information about you.</p>
         </div>
 
         <hr class="section-divider">
@@ -703,7 +752,7 @@
                 <span class="section-num">6</span>
                 <h2>Microphone &amp; Speech Recognition</h2>
             </div>
-            <p>Mise can optionally use your device&rsquo;s microphone and Apple&rsquo;s on-device Speech Recognition framework to let you search for recipes by speaking ingredients aloud.</p>
+            <p>Mise can use the microphone and Apple&rsquo;s speech recognition so you can speak items into a list or speak ingredients for a recipe search.</p>
 
             <div class="mic-card">
                 <div class="mic-features">
@@ -712,8 +761,8 @@
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="1" width="8" height="11" rx="4"/><path d="M2 7a6 6 0 0012 0"/><path d="M8 14v1"/></svg>
                         </div>
                         <div>
-                            <h4>Entirely on-device</h4>
-                            <p>Audio is processed locally by Apple&rsquo;s Speech framework. No audio data is sent to Mise&rsquo;s servers or any third party.</p>
+                            <h3>Apple turns speech into text</h3>
+                            <p>Depending on your device and language, Apple does this on the device or sends the audio to its servers. We never receive the audio.</p>
                         </div>
                     </div>
                     <div class="mic-feature">
@@ -721,7 +770,7 @@
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M4.5 4.5l7 7"/></svg>
                         </div>
                         <div>
-                            <h4>Nothing is stored or recorded</h4>
+                            <h3>Nothing is stored or recorded</h3>
                             <p>Mise does not save, record, or retain any audio.</p>
                         </div>
                     </div>
@@ -730,8 +779,8 @@
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1v8M4.5 4l7 8M11.5 4l-7 8"/><circle cx="8" cy="13" r="1.5"/></svg>
                         </div>
                         <div>
-                            <h4>Always optional</h4>
-                            <p>This feature requires your explicit permission via the iOS microphone prompt. You can revoke access at any time in Settings &rarr; Privacy &amp; Security &rarr; Microphone.</p>
+                            <h3>Always optional</h3>
+                            <p>Mise asks for permission first. You can take it back at any time in Settings &rarr; Privacy &amp; Security &rarr; Microphone and Speech Recognition.</p>
                         </div>
                     </div>
                 </div>
@@ -743,9 +792,14 @@
         <div class="section">
             <div class="section-head">
                 <span class="section-num">7</span>
-                <h2>Other Device Data</h2>
+                <h2>Camera, Photos &amp; Location</h2>
             </div>
-            <p>Mise does not access your photos, contacts, camera, or any other device data beyond what is described above.</p>
+            <ul>
+                <li><strong>Camera:</strong> Used only when you photograph a recipe. Your device reads the text; Section 5.1 says what happens to it</li>
+                <li><strong>Photos:</strong> Mise sees only the pictures you pick, for a recipe or your profile</li>
+                <li><strong>Location:</strong> Used to tell which saved store you are at and, if you allow it all the time, to notify you about deals when you arrive. This happens on your device. The one exception is looking for a store on the map, which uses Apple Maps (Section 5.5)</li>
+            </ul>
+            <p>Each of these asks for your permission and can be turned off in Settings &rarr; Privacy &amp; Security.</p>
         </div>
 
         <hr class="section-divider">
@@ -758,7 +812,7 @@
             <ul>
                 <li><strong>Local data:</strong> Persists until you delete it within the app or uninstall the app</li>
                 <li><strong>iCloud data:</strong> Managed by your Apple ID settings. You can delete Mise data from iCloud via Settings &rarr; Apple ID &rarr; iCloud &rarr; Manage Storage</li>
-                <li><strong>We retain nothing:</strong> Since we don&rsquo;t collect your data, there is nothing for us to retain or delete</li>
+                <li><strong>Other services:</strong> Google, Brave, Flipp, and Apple keep what they receive for as long as their own policies say. Google starts removing crash reports after 90 days</li>
             </ul>
         </div>
 
@@ -769,7 +823,7 @@
                 <span class="section-num">9</span>
                 <h2>Children&rsquo;s Privacy</h2>
             </div>
-            <p>Mise does not knowingly collect personal information from children under 13. The app does not contain advertising, social features, or user-generated public content.</p>
+            <p>Mise is not aimed at children under 13, and we do not knowingly collect personal information from them. The app has no advertising and no public posts.</p>
         </div>
 
         <hr class="section-divider">
@@ -779,13 +833,13 @@
                 <span class="section-num">10</span>
                 <h2>Your Privacy Rights</h2>
             </div>
-            <p>Since Mise stores all data locally and in your personal iCloud account, you have full control:</p>
+            <p>Your lists, recipes, and meal plans are in your hands:</p>
             <ul>
                 <li><strong>Access:</strong> All your data is visible within the app at all times</li>
                 <li><strong>Deletion:</strong> Delete any item within the app, or uninstall to remove all local data</li>
                 <li><strong>Portability:</strong> Your data lives in your iCloud account</li>
             </ul>
-            <p>For EU/EEA users (GDPR) and California users (CCPA): since we do not collect or process your personal data on our servers, these regulations&rsquo; data-subject rights are satisfied by default.</p>
+            <p>Depending on where you live, for example in the EU/EEA (GDPR) or California (CCPA), you may have the right to see, correct, or delete personal data about you, or to object to its use. We do not sell personal data. To ask about usage statistics or crash reports, or to use any of these rights, email <a href="mailto:privacy@inceptyon.io">privacy@inceptyon.io</a>.</p>
         </div>
 
         <hr class="section-divider">
@@ -793,20 +847,6 @@
         <div class="section">
             <div class="section-head">
                 <span class="section-num">11</span>
-                <h2>App Privacy Label</h2>
-            </div>
-            <p>On the App Store, Mise&rsquo;s privacy label reflects:</p>
-            <div class="callout callout-amber">
-                <p><strong>Data Not Linked to You:</strong> Zip/postal code (used for store deals, not linked to your identity)</p>
-                <p><strong>Data Not Collected:</strong> All other categories</p>
-            </div>
-        </div>
-
-        <hr class="section-divider">
-
-        <div class="section">
-            <div class="section-head">
-                <span class="section-num">12</span>
                 <h2>Changes to This Policy</h2>
             </div>
             <p>We may update this Privacy Policy as the app evolves. Changes will be posted at this URL. Material changes will be noted in the App Store release notes.</p>
@@ -816,7 +856,7 @@
 
         <div class="section">
             <div class="section-head">
-                <span class="section-num">13</span>
+                <span class="section-num">12</span>
                 <h2>Contact Us</h2>
             </div>
             <ul>
@@ -830,7 +870,7 @@
 
         <div class="section">
             <div class="section-head">
-                <span class="section-num">14</span>
+                <span class="section-num">13</span>
                 <h2>Legal</h2>
             </div>
             <p>This Privacy Policy is governed by the laws of Florida, United States.</p>
@@ -839,11 +879,11 @@
         <dl class="version-stamp">
             <div>
                 <dt>Effective</dt>
-                <dd>April 5, 2026</dd>
+                <dd>December 27, 2026</dd>
             </div>
             <div>
                 <dt>Version</dt>
-                <dd>1.1.0</dd>
+                <dd>1.2.0</dd>
             </div>
         </dl>
 
@@ -851,12 +891,12 @@
             &copy; 2026 Inceptyon Labs LLC. All Rights Reserved.<br>
             Mise is a product of Inceptyon Labs LLC.
         </div>
-    </div>
+    </main>
 
     <div class="footer">
         <a href="/">Home</a>
-        <a href="/mise/support.html">Support</a>
-        <a href="/mise/privacy.html">Privacy</a>
+        <a href="/mise/support">Support</a>
+        <a href="/mise/privacy">Privacy</a>
     </div>
 
     <script>

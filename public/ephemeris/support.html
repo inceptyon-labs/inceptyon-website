@@ -3,10 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support — Ephemeris by Inceptyon Labs</title>
-    <meta name="description" content="Support for Ephemeris, the nightly puzzle observatory. Answers to common questions and how to reach us.">
+    <title>Ephemeris support: daily star puzzle game for iPhone</title>
+    <meta name="description" content="Help with Ephemeris, the daily puzzle game for iPhone: when new puzzles arrive, missed nights and streaks, location, accessibility and offline play.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://inceptyon.io/ephemeris/support.html" />
+    <link rel="canonical" href="https://inceptyon.io/ephemeris/support">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Inceptyon Labs">
+    <meta property="og:url" content="https://inceptyon.io/ephemeris/support">
+    <meta property="og:title" content="Ephemeris support: daily star puzzle game for iPhone">
+    <meta property="og:description" content="Help with Ephemeris, the daily puzzle game for iPhone: when new puzzles arrive, missed nights and streaks, location, accessibility and offline play.">
+    <meta property="og:image" content="https://inceptyon.io/og/ephemeris.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         :root {
             --night: #0A1118;
@@ -30,7 +41,7 @@
         .kicker {
             font-family: -apple-system, "SF Pro Text", sans-serif;
             font-size: 12px; font-weight: 600; letter-spacing: 0.18em;
-            text-transform: uppercase; color: var(--brass);
+            text-transform: uppercase; color: var(--brass-bright);
         }
         h1 { font-size: 2rem; font-weight: 700; color: var(--brass-bright); margin-top: 0.75rem; }
         .rule {
@@ -51,13 +62,20 @@
             border-radius: 6px; padding: 1.25rem 1.5rem; margin: 1.5rem 0;
         }
         footer { margin-top: 4rem; text-align: center; font-size: 0.85rem; color: var(--ink-muted); }
+        .top-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; margin-top: 0.75rem; }
+        .top-links a { padding: 0.6rem 0; }
     </style>
 </head>
 <body>
-    <div class="wrap">
+    <main class="wrap">
         <header>
             <div class="kicker">Ephemeris</div>
             <h1>Support</h1>
+            <nav class="top-links" aria-label="Ephemeris">
+                <a href="/ephemeris">About Ephemeris</a>
+                <a href="https://apps.apple.com/us/app/ephemeris-daily-star-puzzles/id6797104170">App Store</a>
+                <a href="/ephemeris/privacy">Privacy Policy</a>
+            </nav>
         </header>
 
         <div class="plate">
@@ -68,10 +86,10 @@
         <p>At your local midnight. Everyone gets the same six puzzles for their calendar date, so results are comparable across time zones.</p>
 
         <h2>I missed a night. Is my streak gone?</h2>
-        <p>You earn one cloud-cover token each week; it quietly covers a missed night. Two missed nights in a week will break a streak — the sky is forgiving, not indifferent.</p>
+        <p>Not always. You earn a cloud-cover token each time your streak reaches another seven nights, and you can hold two. If you miss one night, a token is used and the streak continues. If you have no token, or you miss two nights in a row, the streak starts again.</p>
 
         <h2>Why does Ephemeris ask for my location?</h2>
-        <p>Once each evening, to choose tonight's constellation from the sky actually above you. The lookup runs on your device and your location never leaves it. Decline it and the app picks a constellation without your sky; nothing else changes. Details in the <a href="privacy.html">privacy policy</a>.</p>
+        <p>Once each evening, to choose tonight's constellation from the sky actually above you. The lookup runs on your device and your location never leaves it. Decline it and the app picks a constellation without your sky; nothing else changes. Details in the <a href="/ephemeris/privacy">privacy policy</a>.</p>
 
         <h2>Do I need an account or a connection?</h2>
         <p>No accounts, ever. Puzzles are generated on your device and the app plays fully offline.</p>
@@ -89,8 +107,8 @@
 
         <footer>
             Inceptyon Labs LLC · Tampa, Florida<br>
-            <a href="https://inceptyon.io">inceptyon.io</a> · <a href="privacy.html">Privacy Policy</a>
+            <a href="https://inceptyon.io">inceptyon.io</a> · <a href="/ephemeris/privacy">Privacy Policy</a>
         </footer>
-    </div>
+    </main>
 </body>
 </html>

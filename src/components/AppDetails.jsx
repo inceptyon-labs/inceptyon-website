@@ -3,7 +3,7 @@ import OpeningScreen from './OpeningScreen'
 import Screen from './Screen'
 import { STATUS, formatDate, helpLinks, linkLabel, platforms } from '../lib/labels'
 
-const LONG = { Support: 'Get support', Privacy: 'Privacy policy', Terms: 'Terms' }
+const LONG = { About: 'Read more', Support: 'Get support', Privacy: 'Privacy policy', Terms: 'Terms' }
 
 const isLandscape = (screen) => screen.width > screen.height
 
@@ -91,7 +91,7 @@ const AppDetails = ({ project, wide = false, onClose }) => {
                 {LONG[link.label]}
               </a>
             ))}
-            {help.length === 0 && (
+            {!help.some((link) => link.label !== 'About') && (
               <a href={`mailto:hello@inceptyon.io?subject=${encodeURIComponent(project.title)}`} className="link">
                 Email us about {project.title}
               </a>

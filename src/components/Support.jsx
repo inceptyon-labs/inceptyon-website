@@ -44,7 +44,7 @@ const Support = () => (
                 <a
                   key={link.href}
                   href={link.href}
-                  aria-label={`${project.title} ${link.label.toLowerCase()}`}
+                  aria-label={link.label === 'About' ? `About ${project.title}` : `${project.title} ${link.label.toLowerCase()}`}
                   className={`inline-flex min-h-[44px] items-center underline underline-offset-[5px] hover:decoration-[3px] ${
                     link.label === 'Support' ? 'font-bold decoration-2' : ''
                   }`}

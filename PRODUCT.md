@@ -60,7 +60,7 @@ Current, open to change:
 ## Evidence on Hand
 
 - 18 catalog entries with descriptions, dates, status and links: `src/lib/projects.js`. A plain-language version: `public/llms.txt`.
-- Project logos: `public/project-*`. Studio image: `public/studio.png`. Logo explorations: `public/brand-concepts/`.
+- Project logos: `public/project-*`. Studio image: `public/studio.png`. Logo explorations: `docs/brand-concepts/`.
 - Live store listings and project sites linked from the catalog, and public repositories at github.com/inceptyon-labs.
 - Established 2024-03-12.
 - The repository has no testimonials, press coverage, user counts, ratings or revenue figures. Do not invent any.

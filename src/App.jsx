@@ -29,9 +29,9 @@ const showApp = (slug) => {
 }
 
 function App() {
-  const [selected, setSelected] = useState(slugFromHash)
+  const [selected, setSelected] = useState(null)
   // Goes up each time an app is opened from outside its section, which needs a scroll to it.
-  const [visit, setVisit] = useState(selected ? 1 : 0)
+  const [visit, setVisit] = useState(0)
 
   // Keeps the chosen app in the address, so it survives a trip to the store and back.
   const select = useCallback((slug) => {
@@ -53,6 +53,7 @@ function App() {
       setSelected(slug)
       setVisit((n) => n + 1)
     }
+    onHash()
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])

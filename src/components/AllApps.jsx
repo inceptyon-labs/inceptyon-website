@@ -33,6 +33,7 @@ const AppIcon = ({ project, open, wide, onClick }) => (
       id={project.slug}
       {...(wide ? { 'aria-pressed': open } : { 'aria-expanded': open })}
       aria-controls={open ? `${project.slug}-details` : undefined}
+      aria-describedby={`${project.slug}-plain`}
       onClick={onClick}
       className="group relative flex w-full scroll-mt-4 flex-col items-center rounded-xl px-1 pb-2.5 pt-2.5 text-center lg:min-h-[calc(clamp(68px,5.2vw,112px)+6.1rem)] lg:pb-1.5"
     >
@@ -64,6 +65,9 @@ const AppIcon = ({ project, open, wide, onClick }) => (
         </span>
       )}
     </button>
+    <p id={`${project.slug}-plain`} hidden>
+      {project.plain}
+    </p>
   </li>
 )
 

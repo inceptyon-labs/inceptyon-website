@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
+// The prerendered page is the phone layout, so every query is false there.
 export const useMediaQuery = (query) =>
   useSyncExternalStore(
     (onChange) => {
@@ -8,4 +9,5 @@ export const useMediaQuery = (query) =>
       return () => media.removeEventListener('change', onChange)
     },
     () => window.matchMedia(query).matches,
+    () => false,
   )

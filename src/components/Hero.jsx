@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useReducedMotion } from 'framer-motion'
 import OpeningScreen from './OpeningScreen'
 import { useMediaQuery } from '../hooks/useMediaQuery'
@@ -38,10 +38,15 @@ const DOCK_ORDER = {
   narrow: ['mise', 'siren', 'argo', 'ephemeris', 'foodymerge', 'ithaca', 'inceptyon', 'unwyned', 'sator', 'gargantua', 'sequentyol', 'gulfcoasthackers', 'tars', 'pasiv', 'tenet', 'lensing', 'newman', 'miller', 'redline'],
 }
 
-const inDockOrder = (order) => {
-  const place = (project) => order.indexOf(project.slug) + 1 || order.length + 1
-  return [...PROJECTS].sort((a, b) => place(a) - place(b))
-}
+const place = (project, order) => order.indexOf(project.slug) + 1 || order.length + 1
+
+const inDockOrder = (order) => [...PROJECTS].sort((a, b) => place(a, order) - place(b, order))
+
+// The prerendered page lists the icons in phone order, so CSS puts them in place until React does.
+const dockPlace = (project) => ({
+  '--wide': place(project, DOCK_ORDER.wide),
+  '--narrow': place(project, DOCK_ORDER.narrow),
+})
 
 // A screenshot that comes up out of its own icon in the Dock.
 const DockScreen = ({ work, isWide, delay }) => {
@@ -49,10 +54,13 @@ const DockScreen = ({ work, isWide, delay }) => {
   const project = getProject(slug)
   const still = useReducedMotion()
   const box = useRef(null)
+  // Hidden in the prerendered page, where the place of its Dock icon is not known yet.
+  const [placed, setPlaced] = useState(false)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
 
   useLayoutEffect(() => {
+    setPlaced(true)
     const icon = document.getElementById(`dock-${slug}`)
     if (still || !icon || !box.current.offsetWidth) return
     const from = icon.getBoundingClientRect()
@@ -62,7 +70,7 @@ const DockScreen = ({ work, isWide, delay }) => {
   }, [still, slug, x, y])
 
   return (
-    <span ref={box} className="block">
+    <span ref={box} className={placed ? 'block' : 'invisible block'}>
       <OpeningScreen
         {...(screen ?? project.screen)}
         alt=""
@@ -96,7 +104,7 @@ const Hero = ({ onOpenApp }) => {
     <section aria-labelledby="hero-title" className="opening relative isolate overflow-hidden text-navy">
       <div className="side pointer-events-none relative z-[1] pt-[5.25rem] lg:pt-[calc(8.4*var(--u))] [&_a]:pointer-events-auto">
         <h1 id="hero-title" className="text-[min(11.6vw,5.5rem)] lg:text-[calc(5.7*var(--u))]">
-          <span className="block">Useful apps,</span>
+          <span className="block">Useful apps,</span>{' '}
           <span className="block">and a few strange ones</span>
         </h1>
         <p className="mt-4 max-w-[31rem] text-pretty text-[1.125rem] leading-normal lg:mt-[calc(1.4*var(--u))] lg:max-w-[max(calc(41*var(--u)),31rem)] lg:text-[max(1.0625rem,calc(1.4*var(--u)))]">
@@ -117,6 +125,8 @@ const Hero = ({ onOpenApp }) => {
         <a {...appLink('inceptyon')} className="moon">
           <motion.img
             src="/home/screens/moon-europa-640.webp"
+            srcSet="/home/screens/moon-europa-300.webp 300w, /home/screens/moon-europa-640.webp 640w"
+            sizes="(min-width: 1024px) 28vw, 54vw"
             alt=""
             width="640"
             height="646"
@@ -126,7 +136,7 @@ const Hero = ({ onOpenApp }) => {
             transition={{ type: 'spring', visualDuration: 1.3, bounce: 0, delay: 0.4 }}
           />
         </a>
-        {WORKS.map((work, i) => (
+        {WORKS.map((work, i) => (isWide || work.narrow) && (
           <a key={work.slug} {...appLink(work.slug)} className={work.className}>
             <DockScreen key={isWide} work={work} isWide={isWide} delay={0.35 + i * 0.12} />
           </a>
@@ -136,7 +146,7 @@ const Hero = ({ onOpenApp }) => {
       <nav aria-label="Every app" className="dock">
         <ul>
           {inDockOrder(isWide ? DOCK_ORDER.wide : DOCK_ORDER.narrow).map((project) => (
-            <li key={project.slug}>
+            <li key={project.slug} style={dockPlace(project)}>
               <a {...appLink(project.slug)} id={`dock-${project.slug}`} aria-label={project.title}>
                 <img src={project.icon} alt="" width="192" height="192" />
                 <span aria-hidden="true">{project.title}</span>

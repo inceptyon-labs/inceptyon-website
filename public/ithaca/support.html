@@ -3,10 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support — Ithaca by Inceptyon Labs</title>
-    <meta name="description" content="Ithaca Privacy Policy. Ithaca sends nothing to Inceptyon Labs. No analytics, no ads, no tracking.">
+    <title>Ithaca for Plex support: sign-in, playback and Ithaca Pro</title>
+    <meta name="description" content="Help with Ithaca, the Plex app for Apple TV, iPhone and iPad: signing in, how files play, Ithaca Pro, Describe It and requests through Seerr.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://inceptyon.io/ithaca/privacy.html" />
+    <link rel="canonical" href="https://inceptyon.io/ithaca/support">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Inceptyon Labs">
+    <meta property="og:url" content="https://inceptyon.io/ithaca/support">
+    <meta property="og:title" content="Ithaca for Plex support: sign-in, playback and Ithaca Pro">
+    <meta property="og:description" content="Help with Ithaca, the Plex app for Apple TV, iPhone and iPad: signing in, how files play, Ithaca Pro, Describe It and requests through Seerr.">
+    <meta property="og:image" content="https://inceptyon.io/og/ithaca.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         :root {
             --ink: #08090b;
@@ -45,13 +56,20 @@
             border-radius: 6px; padding: 1.25rem 1.5rem; margin: 1.5rem 0;
         }
         footer { margin-top: 4rem; text-align: center; font-size: 0.85rem; color: var(--muted); }
+        .top-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; margin-top: 0.75rem; }
+        .top-links a { padding: 0.6rem 0; }
     </style>
 </head>
 <body>
-    <div class="wrap">
+    <main class="wrap">
         <header>
             <div class="kicker">Ithaca for Plex</div>
             <h1>Support</h1>
+            <nav class="top-links" aria-label="Ithaca">
+                <a href="/ithaca">About Ithaca</a>
+                <a href="https://apps.apple.com/us/app/ithaca-for-plex/id6837716351">App Store</a>
+                <a href="/ithaca/privacy">Privacy Policy</a>
+            </nav>
         </header>
 
         <div class="plate">
@@ -59,13 +77,13 @@
         </div>
 
         <h2>What do I need?</h2>
-        <p>A Plex account and a Plex Media Server with your movies and shows, your own or one a friend shares with you. At home, Ithaca reaches the server over your Wi-Fi. Away from home, the server needs Plex's Remote Access turned on, which streams through Plex as in any Plex app.</p>
+        <p>A Plex account and a Plex Media Server with your movies and shows, your own or one a friend shares with you. At home, Ithaca reaches the server over your Wi-Fi. Away from home, the server needs Plex's Remote Access turned on, which streams through Plex as in any Plex app. Plex requires a Plex Pass or a Remote Watch Pass for that.</p>
 
         <h2>How do I sign in on Apple TV?</h2>
         <p>Ithaca shows a code. On your phone or computer, go to <a href="https://plex.tv/link">plex.tv/link</a> while signed in to Plex and enter it. On iPhone and iPad you sign in to Plex in the sheet that opens.</p>
 
         <h2>Why does a file play through the server instead of directly?</h2>
-        <p>Ithaca plays the original file whenever the device can: Dolby Vision, HDR10+, Dolby Atmos and every subtitle track. A few formats it hands to your Plex server to convert, such as Dolby TrueHD audio or Dolby Vision profile 5, and it does so without re-encoding the video when it can. You can always pick a quality yourself from the player.</p>
+        <p>Ithaca keeps the original video whenever your device can play it. For an HDR film in an MKV file, your Plex server repackages the file while it plays, and converts DTS or TrueHD audio, without touching the video. It converts the video only when the device can't play it well. You can always pick a quality yourself from the player. The <a href="/ithaca">Ithaca page</a> lists the formats, and the <a href="/ithaca/dolby-vision-apple-tv">Dolby Vision guide</a> explains the profiles.</p>
 
         <h2>Ithaca Pro and restoring a purchase</h2>
         <p>Ithaca Pro unlocks Describe It in Pick Something. It starts with a free 7-day trial, then it's a one-time purchase, with no subscription. One purchase covers iPhone, iPad and Apple TV signed in to the same Apple Account, and Family Sharing covers everyone at home. On a new device, or after reinstalling, open <strong>Settings → Ithaca Pro</strong> and tap <strong>Restore Purchase</strong>.</p>
@@ -78,7 +96,7 @@
         <p>If you run <a href="https://docs.seerr.dev">Seerr</a> (or Overseerr or Jellyseerr) beside Plex, add it in <strong>Settings → Seerr</strong> and tap Connect with Plex. Search then shows titles you don't have yet, and you can request them from Ithaca. Running on the same machine as Plex, it's found without typing an address.</p>
 
         <h2>Is my viewing sent anywhere?</h2>
-        <p>Not to us. Ithaca talks to Plex and to the servers you connect it to, and nothing goes to Inceptyon Labs. Details in the <a href="privacy.html">privacy policy</a>.</p>
+        <p>Not to us. Ithaca talks to Plex and to the servers you connect it to, and nothing goes to Inceptyon Labs. Details in the <a href="/ithaca/privacy">privacy policy</a>.</p>
 
         <h2>Is Ithaca made by Plex?</h2>
         <p>No. Ithaca is an independent app by Inceptyon Labs and is not made or endorsed by Plex. Your Plex server stays the place to add media and manage libraries and users.</p>
@@ -87,8 +105,8 @@
 
         <footer>
             Inceptyon Labs LLC · Tampa, Florida<br>
-            <a href="https://inceptyon.io">inceptyon.io</a> · <a href="privacy.html">Privacy Policy</a>
+            <a href="https://inceptyon.io">inceptyon.io</a> · <a href="/ithaca/privacy">Privacy Policy</a>
         </footer>
-    </div>
+    </main>
 </body>
 </html>

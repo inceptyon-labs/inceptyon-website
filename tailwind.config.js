@@ -20,6 +20,8 @@ export default {
         mise: '#AE5237',
         space: '#05080D',
         sator: '#393384',
+        ithaca: '#173A66',
+        ephemeris: '#0B1B27',
       },
       fontFamily: {
         sans: ['"Public Sans"', 'system-ui', 'sans-serif'],

@@ -54,3 +54,6 @@ coverage/
 
 # Taste skill output (local design tooling)
 .taste-skill/
+
+# SEO audit output (local)
+inceptyon.io-audit/
