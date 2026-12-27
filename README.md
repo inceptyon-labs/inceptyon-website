@@ -51,7 +51,6 @@ This repository contains the source code for the marketing website at [inceptyon
 | **Unwyned** | Taste engine | [Website](https://unwyned.com), [iOS](https://apps.apple.com/app/unwyned/id6755911748), [Android](https://play.google.com/store/apps/details?id=com.unwyned.unwyned) | Deployed wine discovery app with its own public site. |
 | **INCEPTYON** | Game | [iOS](https://apps.apple.com/us/app/incept%C3%BFon/id6753733758), [Android](https://play.google.com/store/apps/details?id=com.inceptyon.inceptyon) | Science game about alien ecosystems, planetary habitats, and systems waking beneath Jupiter. |
 | **Sequentyol** | Number lab | [sequentyol.com](https://sequentyol.com), [Alyqon](https://alyqon.sequentyol.com), [Collatz](https://collatz.sequentyol.com) | Public sequence exploration system for Collatz paths, aliquot sums, and iterative math. |
-| **Insomnia** | Night watch | [GitHub](https://github.com/inceptyon-labs/insomnia) | Monitoring surface for agents, checks, and systems that keep working after hours. |
 
 ## Assets
 
@@ -60,7 +59,6 @@ Project logo files used by the site live in `public/`:
 - `project-unwyned.png`
 - `project-inceptyon.png`
 - `project-sequentyol.png`
-- `project-insomnia.png`
 - `studio.png`
 
 Dreamheist is intentionally excluded from the landing-site project set.

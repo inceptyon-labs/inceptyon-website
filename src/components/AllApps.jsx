@@ -17,7 +17,7 @@ const GROUPS = [
 
 const LG_COLUMNS = {
   phone: 'lg:grid-cols-4',
-  web: 'lg:grid-cols-2',
+  web: 'lg:grid-cols-1',
   computer: 'lg:grid-cols-3',
 }
 
@@ -102,7 +102,7 @@ const AllApps = ({ selected, visit, onSelect }) => {
       </div>
 
       <div
-        className="side isolate mt-8 grid gap-y-8 lg:mt-6 lg:grid-cols-[4fr_2fr_3fr] lg:gap-x-[2.4vw]"
+        className="side isolate mt-8 grid gap-y-8 lg:mt-6 lg:grid-cols-[4fr_1fr_3fr] lg:gap-x-[2.4vw]"
         onKeyDown={(event) => event.key === 'Escape' && !wide && selected && close()}
       >
         {GROUPS.map((group) => (

@@ -18,9 +18,7 @@
 - **INCEPTYON (Jovian System):** a speculative-biology simulation game set on the moons of an alien gas giant. iOS, Android. https://apps.apple.com/us/app/incept%C3%BFon/id6753733758 ([game page](https://inceptyon.io/inceptyon))
 - **Gargantua:** a native macOS cleaner for developers where every file traces to a public safety rule. Open source. https://gargantua.inceptyon.io
 - **Mise:** a grocery and meal planner: lists, recipes, weekly plans, and local store deals. iOS. https://apps.apple.com/us/app/mise-from-list-to-table/id6761640072
-- **Insomnia:** a monitoring dashboard for autonomous agents and prediction-market trading bots. https://github.com/inceptyon-labs/insomnia
 - **Lensing:** a plugin-driven, always-on information dashboard for Raspberry Pi displays. https://github.com/inceptyon-labs/lensing
-- **Xenodex:** a generative bestiary of fictional organisms with on-chain provenance (concept). https://github.com/inceptyon-labs/xenodex
 - **Gulf Coast Hackers:** a golf league platform with fantasy scoring, drafts, and weekly handicap tracking. https://gulfcoasthackers.com
 - **Tenet:** a health-auditing suite for AI-agent codebases that produces a single auditable score. https://github.com/inceptyon-labs/tenet-dashboard, https://github.com/inceptyon-labs/tenet-skills
 - **PASIV:** a Claude Code plugin that takes an idea through brainstorm, plan, implement, review, and merge. https://github.com/inceptyon-labs/PASIV

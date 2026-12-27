@@ -150,31 +150,6 @@ export const PROJECTS = [
   },
   {
     code: '06',
-    slug: 'insomnia',
-    title: 'Insomnia',
-    domain: 'AGENT MONITORING',
-    status: 'ACTIVE',
-    classification: 'Agent monitoring.',
-    signal: 'The watch that doesn’t.',
-    description:
-      'A monitoring surface for autonomous agents and prediction-market trading bots. Operator-grade telemetry: positions, faults, drift, and the slow tells that show up before things break.',
-    group: 'web',
-    kind: 'Agent monitoring',
-    plain:
-      'Watches AI agents and prediction-market trading bots, and shows the early signs that something is going wrong.',
-    icon: '/home/icons/insomnia.webp',
-    instances: ['DASHBOARD'],
-    stack: ['HONO', 'REACT', 'POSTGRES'],
-    established_on: D(2025, 9, 5),
-    latest_release: D(2026, 4, 22),
-    logo: '/project-insomnia.png',
-    links: [
-      { label: 'GITHUB', href: 'https://github.com/inceptyon-labs/insomnia' },
-    ],
-    primary_link: 'https://github.com/inceptyon-labs/insomnia',
-  },
-  {
-    code: '07',
     slug: 'lensing',
     title: 'Lensing',
     domain: 'AMBIENT DISPLAY',
@@ -199,32 +174,7 @@ export const PROJECTS = [
     primary_link: 'https://github.com/inceptyon-labs/lensing',
   },
   {
-    code: '08',
-    slug: 'xenodex',
-    title: 'Xenodex',
-    domain: 'GENERATIVE LORE',
-    status: 'CONCEPT',
-    classification: 'On-chain field guide.',
-    signal: 'A field guide to nothing real.',
-    description:
-      'Generative bestiary for fictional ecosystems, with provenance recorded on-chain. Each entry is a small, named, non-real organism — the catalog is the artifact.',
-    group: 'web',
-    kind: 'Invented creatures',
-    plain:
-      'A generated field guide to creatures that do not exist, with every entry recorded on-chain.',
-    icon: '/home/icons/xenodex.webp',
-    instances: ['WEB'],
-    stack: ['NEXT.JS', 'WEB3'],
-    established_on: D(2025, 12, 1),
-    latest_release: D(2026, 3, 30),
-    logo: '/project-xenodex.png',
-    links: [
-      { label: 'GITHUB', href: 'https://github.com/inceptyon-labs/xenodex' },
-    ],
-    primary_link: 'https://github.com/inceptyon-labs/xenodex',
-  },
-  {
-    code: '09',
+    code: '07',
     slug: 'gulfcoasthackers',
     title: 'Gulf Coast Hackers',
     subtitle: 'GCHL',
@@ -250,7 +200,7 @@ export const PROJECTS = [
     primary_link: 'https://gulfcoasthackers.com',
   },
   {
-    code: '10',
+    code: '08',
     slug: 'tenet',
     title: 'Tenet',
     domain: 'AGENT AUDITING',
@@ -276,7 +226,7 @@ export const PROJECTS = [
     primary_link: 'https://github.com/inceptyon-labs/tenet-dashboard',
   },
   {
-    code: '11',
+    code: '09',
     slug: 'pasiv',
     title: 'PASIV',
     domain: 'AGENT TOOLING',
@@ -301,7 +251,7 @@ export const PROJECTS = [
     primary_link: 'https://github.com/inceptyon-labs/PASIV',
   },
   {
-    code: '12',
+    code: '10',
     slug: 'tars',
     title: 'TARS',
     domain: 'AGENT CONFIG',
@@ -326,7 +276,7 @@ export const PROJECTS = [
     primary_link: 'https://github.com/inceptyon-labs/TARS',
   },
   {
-    code: '13',
+    code: '11',
     slug: 'foodymerge',
     title: 'FoodieMerge',
     subtitle: 'PLUM HOLLOW',
@@ -358,7 +308,7 @@ export const PROJECTS = [
     terms: 'https://foodiemerge.com/terms',
   },
   {
-    code: '14',
+    code: '12',
     slug: 'ephemeris',
     title: 'Ephemeris',
     subtitle: 'DAILY STAR PUZZLES',
@@ -387,7 +337,7 @@ export const PROJECTS = [
     privacy: '/ephemeris/privacy.html',
   },
   {
-    code: '15',
+    code: '13',
     slug: 'ithaca',
     title: 'Ithaca',
     subtitle: 'FOR PLEX',
@@ -416,7 +366,7 @@ export const PROJECTS = [
     privacy: '/ithaca/privacy.html',
   },
   {
-    code: '16',
+    code: '14',
     slug: 'argo',
     title: 'Argo',
     subtitle: 'FOR FRIGATE',
@@ -445,7 +395,7 @@ export const PROJECTS = [
     privacy: '/argo/privacy.html',
   },
   {
-    code: '17',
+    code: '15',
     slug: 'siren',
     title: 'Siren',
     subtitle: 'AUDIOBOOKS',
@@ -475,7 +425,7 @@ export const PROJECTS = [
     privacy: '/siren/privacy.html',
   },
   {
-    code: '18',
+    code: '16',
     slug: 'sator',
     title: 'Sator',
     domain: 'HOME SCREENS',

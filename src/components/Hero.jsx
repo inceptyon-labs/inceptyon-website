@@ -34,8 +34,8 @@ const DOCK_ICON = { wide: 4.1, narrow: 14 }
 
 // Each icon sits roughly under its own screen. Projects that are not listed go at the end.
 const DOCK_ORDER = {
-  wide: ['mise', 'foodymerge', 'ithaca', 'argo', 'gulfcoasthackers', 'sator', 'unwyned', 'gargantua', 'sequentyol', 'tars', 'siren', 'pasiv', 'tenet', 'insomnia', 'lensing', 'ephemeris', 'inceptyon', 'xenodex'],
-  narrow: ['mise', 'siren', 'argo', 'ephemeris', 'foodymerge', 'ithaca', 'inceptyon', 'unwyned', 'sator', 'gargantua', 'sequentyol', 'gulfcoasthackers', 'tars', 'pasiv', 'tenet', 'insomnia', 'lensing', 'xenodex'],
+  wide: ['mise', 'foodymerge', 'ithaca', 'argo', 'gulfcoasthackers', 'sator', 'unwyned', 'gargantua', 'sequentyol', 'siren', 'tars', 'pasiv', 'tenet', 'ephemeris', 'inceptyon', 'lensing'],
+  narrow: ['mise', 'siren', 'argo', 'ephemeris', 'foodymerge', 'ithaca', 'inceptyon', 'unwyned', 'sator', 'gargantua', 'sequentyol', 'gulfcoasthackers', 'tars', 'pasiv', 'tenet', 'lensing'],
 }
 
 const inDockOrder = (order) => {
