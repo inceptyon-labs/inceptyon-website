@@ -106,7 +106,7 @@ export default {
             other companies. The main cases are:
           </p>
           <ul>
-            <li>Usage data and crash reports go to Google, through Firebase Analytics and Crashlytics.</li>
+            <li>Crash and error reports go to Google, through Firebase Crashlytics.</li>
             <li>
               Names of items Mise doesn’t recognize go to Gemini, which picks a section. You can turn this off in
               Settings.

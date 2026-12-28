@@ -584,7 +584,7 @@
             <div class="header-badge">Inceptyon Labs</div>
             <h1>Mise <em>Privacy&nbsp;Policy</em></h1>
             <p class="subtitle">Everything in its place &mdash; including your data</p>
-            <p class="last-updated">Last Updated: December 27, 2026</p>
+            <p class="last-updated">Last Updated: December 28, 2026</p>
         </div>
     </div>
 
@@ -601,7 +601,7 @@
 
         <div class="tldr">
             <span class="tldr-label">The short version</span>
-            <p><strong>Your lists, recipes and meal plans are kept on your device and in your own iCloud account.</strong> We have no server that receives them, and we do not sell data or show ads. Some features send text to other companies: Google sorts new grocery items and reads the text of recipe photos, Brave and Google handle recipe searches, and Flipp gets your zip code for store deals. The app also sends usage statistics and crash reports to Google Firebase. Section 5 lists each one.</p>
+            <p><strong>Your lists, recipes and meal plans are kept on your device and in your own iCloud account.</strong> We have no server that receives them, and we do not sell data or show ads. Some features send text to other companies: Google sorts new grocery items and reads the text of recipe photos, Brave and Google handle recipe searches, and Flipp gets your zip code for store deals. The app also sends crash and error reports to Google Firebase. Section 5 lists each one.</p>
         </div>
 
         <div class="section">
@@ -707,6 +707,7 @@
                 <li><strong>Sorting:</strong> When a list has items Mise has not seen before, it sends their names and your category names to Google, which suggests a category for each. You can turn this off with &ldquo;Smart categorization&rdquo; in Settings</li>
                 <li><strong>Recipe photos:</strong> Your device reads the text in the photo. Mise sends that text to Google to turn it into ingredients and steps. The photo itself is not sent</li>
                 <li><strong>Recipe search:</strong> Your search words and ingredients are sent to Google for suggestions</li>
+                <li><strong>What Google does with it:</strong> Google keeps this text for 55 days to check for misuse. It may also use it to improve its products, and its reviewers may read some of it</li>
                 <li><strong>If Google cannot be reached:</strong> For sorting and recipe photos, Mise uses Apple&rsquo;s on-device model on devices that have it</li>
                 <li><strong>Terms:</strong> <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">ai.google.dev/gemini-api/terms</a></li>
             </ul>
@@ -725,10 +726,10 @@
             </ul>
             <p>If you never enter a zip code, nothing is sent to Flipp.</p>
 
-            <h3>5.4 Google Firebase (usage statistics and crash reports)</h3>
+            <h3>5.4 Google Firebase (crash and error reports)</h3>
             <ul>
-                <li><strong>Google Analytics for Firebase:</strong> Records that the app was opened, sessions, screens viewed, app version, device model, operating system, language, and approximate location (city or region) that Google works out from your IP address. It uses a random ID for this installation and the vendor identifier (IDFV)</li>
-                <li><strong>Firebase Crashlytics:</strong> When the app crashes or hits an error, sends the technical details of the error, the part of the app it happened in, device model, operating system and app version, and a random installation ID. Google starts removing this data after 90 days</li>
+                <li><strong>Google Analytics for Firebase (version 1.2.5 and earlier):</strong> Later versions do not contain it, so update the app to stop this collection. It records that the app was opened, sessions, screens viewed, app version, device model, operating system, language, and approximate location (city or region) that Google works out from your IP address. It uses a random ID for this installation and the vendor identifier (IDFV)</li>
+                <li><strong>Firebase Crashlytics:</strong> When the app crashes or hits an error, sends the technical details of the error, the part of the app it happened in, device model, operating system and app version, and a random installation ID. Google starts removing crash reports after 90 days. Each time you open the app, it also sends a random session ID, the same installation ID, the device model, the operating system and app version, and the connection type (such as Wi-Fi), so we can tell how often the app crashes</li>
                 <li><strong>Your content:</strong> We do not send your lists, recipes, or meal plans to Firebase</li>
                 <li><strong>Turning it off:</strong> Mise has no switch for this yet. Uninstalling the app stops it</li>
                 <li><strong>Privacy Policy:</strong> <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
@@ -839,7 +840,7 @@
                 <li><strong>Deletion:</strong> Delete any item within the app, or uninstall to remove all local data</li>
                 <li><strong>Portability:</strong> Your data lives in your iCloud account</li>
             </ul>
-            <p>Depending on where you live, for example in the EU/EEA (GDPR) or California (CCPA), you may have the right to see, correct, or delete personal data about you, or to object to its use. We do not sell personal data. To ask about usage statistics or crash reports, or to use any of these rights, email <a href="mailto:privacy@inceptyon.io">privacy@inceptyon.io</a>.</p>
+            <p>Depending on where you live, for example in the EU/EEA (GDPR) or California (CCPA), you may have the right to see, correct, or delete personal data about you, or to object to its use. We do not sell personal data. To ask about crash reports, or to use any of these rights, email <a href="mailto:privacy@inceptyon.io">privacy@inceptyon.io</a>.</p>
         </div>
 
         <hr class="section-divider">
@@ -879,11 +880,11 @@
         <dl class="version-stamp">
             <div>
                 <dt>Effective</dt>
-                <dd>December 27, 2026</dd>
+                <dd>December 28, 2026</dd>
             </div>
             <div>
                 <dt>Version</dt>
-                <dd>1.2.0</dd>
+                <dd>1.3.0</dd>
             </div>
         </dl>
 
