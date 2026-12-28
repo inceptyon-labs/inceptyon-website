@@ -32,7 +32,7 @@ npm run preview         # Preview production build
 - `AllApps.jsx` + `AppDetails.jsx` - Every project as an icon in three groups. Details open under the row on phones and stay open below the wall from 1024px. From 1024px the right half holds the app's `screen` and its `more` screens, whole and at one height (`--shot`). Phones show only `screen`
 - `Support.jsx` - Support, privacy and terms links for every project that has them
 - `About.jsx`, `Footer.jsx` - Who we are, contact, copyright
-- `AppPage.jsx` - Layout for the app pages and guides, with `SirenPage.jsx`, `IthacaPage.jsx` and `ArgoPage.jsx` for those three apps (see "App pages and guides")
+- `AppPage.jsx` - Layout for the app pages and guides, with `SirenPage.jsx`, `IthacaPage.jsx`, `ArgoPage.jsx` and `MisePage.jsx` for those four apps (see "App pages and guides")
 - `Screen.jsx` - App screenshot with its smaller copy in `srcset`
 - `OpeningScreen.jsx` - A `Screen` that opens from its app icon, used in the opening and in the desktop details
 
@@ -72,6 +72,13 @@ Each file in `src/pages/` is one page, such as `/argo` or `/argo/frigate-notific
   - The camera picker and the quiet switches are form controls and CSS `:has()`. An alert is quiet only when everything in it is switched on, as in `Rules.swift`. The script only runs the timeline; without it the five pictures show side by side.
   - Movement follows the scroll in CSS, with the same rules as `/ithaca`.
   - Pictures are in `public/home/argo/`. The house photos and camera pictures are computer-made samples from `docs/app-store` and `app/DemoSources` in the Argo repo. `door-1`, `door-3`, `door-4` and `door-5` were made for this page from the front door picture. `driveway-left` was made from the driveway picture. The Lock Screen (`wallpaper`, a crop of the pool photo) is drawn in HTML, not a screenshot. The screens come from the 1.0.4 Debug build with its sample cameras. The TODAY strip is cut from the iPad screen and laid over it, so replace both together.
+- `/mise` has its own layout too: `src/components/MisePage.jsx`, `mise.css` and `mise-page.js`. Its data text is `sends` in `src/pages/mise.jsx`.
+  - The opening is one pile of groceries that sorts itself. `SHELF` holds each item's place in the pile and on the shelf, for wide and narrow windows. The sections are those of the app (`CategoryDictionary.json` in the Mise repo). Short windows, narrow phones and reduced motion get the sorted shelf under the text.
+  - Three things to try follow the app's rules: the order of each store (`AisleOrderService.swift`; radio buttons and CSS), the trip (`CockpitView.swift`: limes go to the end only when a later section has a checked item) and What can I make? (`RecipeSearchService.swift`: share of ingredients, 20 percent or less isn't listed). `order` in `SECTIONS` must match the routes in `PLANS`.
+  - Learning a store's order works only for the US chains in the app's list. The same goes for store detection by location. The page says so, so keep it there. What it says about location must match `public/mise/privacy.html`.
+  - The groceries in `UNUSUAL` aren't in the app's own list, and their sections are what the app's prompt answers. Check both before adding one. The alert on the map says 2 items because the sample trip below it has two on sale.
+  - The typed recipe lies on the photo of the card. The positions in `.read` are measured on that photo, so a new photo needs new ones.
+  - Pictures are in `public/home/mise/`. The food photos are computer-made samples; groceries and dishes are cut out, with transparent backgrounds. The screens come from the 1.2.6 Debug build with sample data. In samples use whole amounts: 1.2.6 scales "1/2 cup" wrongly.
 - `kind: 'app'` has `facts`, `sections` and `questions`. `kind: 'guide'` has an `updated` date. `slug` is the project it belongs to.
 - Check every statement against the released version of the app, not `main`. When an app changes its price, requirements or data use, update its page and its support and privacy pages together.
 - `src/lib/schema.js` builds the structured data. No ratings or reviews unless they are real and shown on the page.
