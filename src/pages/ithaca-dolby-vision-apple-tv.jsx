@@ -8,7 +8,7 @@ export default {
     'Which Dolby Vision profiles (5, 7, 8.1, 8.4) Apple TV 4K supports, what Ithaca does with each file from a Plex server, and how to check a file.',
   heading: 'Which Dolby Vision files from Plex play on Apple TV',
   lead:
-    'It depends on the file’s Dolby Vision profile. Apple lists profile 5 for every Apple TV 4K and profile 8.1 for the newest one. It does not list profile 7, the Ultra HD Blu-ray kind. This guide covers Ithaca 1.0.4 with Plex Media Server 1.43.6.',
+    'It depends on the file’s Dolby Vision profile. Apple lists profile 5 for every Apple TV 4K and profile 8.1 for the newest one. It does not list profile 7, the Ultra HD Blu-ray kind. This guide covers Ithaca 1.0.5 with Plex Media Server 1.43.6.',
   sections: [
     {
       title: 'The four profiles',
@@ -20,7 +20,7 @@ export default {
                 <th scope="col">Profile</th>
                 <th scope="col">What it is</th>
                 <th scope="col">Apple TV 4K</th>
-                <th scope="col">Ithaca 1.0.4</th>
+                <th scope="col">Ithaca 1.0.5</th>
               </tr>
             </thead>
             <tbody>
@@ -34,7 +34,7 @@ export default {
                 <th scope="row">7</th>
                 <td>An HDR layer plus a second enhancement layer, made for Ultra HD Blu-ray</td>
                 <td>Not listed by Apple</td>
-                <td>Plays as HDR10</td>
+                <td>Converted to 8.1 while it plays. Not yet confirmed on a TV</td>
               </tr>
               <tr>
                 <th scope="row">8.1</th>
@@ -69,11 +69,12 @@ export default {
       ),
     },
     {
-      title: 'Why profile 7 plays as HDR10',
+      title: 'How profile 7 plays',
       body: (
         <>
-          <p>Ithaca has a setting called “Dolby Vision 7 → 8.1”. It is meant to drop the second layer and rewrite the Dolby Vision data as 8.1 while you watch. Any extra picture detail in the second layer would be lost.</p>
-          <p>In version 1.0.4 this does not work with Plex Media Server 1.43.6. Ithaca needs the server to name the video format in its stream playlist, and that server version left the name out of every stream we checked. Ithaca then plays the file’s HDR10 layer instead. We have not confirmed the conversion on an Apple TV with any server version.</p>
+          <p>Ithaca drops the second layer and rewrites the Dolby Vision data as 8.1 while you watch. Any extra picture detail in the second layer is lost. The setting is called “Dolby Vision 7 → 8.1”, and it is on unless you turn it off.</p>
+          <p>We played a profile 7 file this way from Plex Media Server 1.43.6 on an iPhone 18 Pro Max. We have not yet confirmed that a TV shows it as Dolby Vision from an Apple TV. If the conversion fails, or you turn it off, Ithaca plays the file’s HDR10 layer.</p>
+          <p>Version 1.0.4 could not do this with Plex Media Server 1.43.6, and played these files as HDR10.</p>
         </>
       ),
     },
@@ -81,7 +82,7 @@ export default {
       title: 'Why 5, 8.1 and 8.4 are not certain',
       body: (
         <>
-          <p>Plex copies the video without re-encoding it, and Ithaca adds a Dolby Vision label to the video’s header. A second label belongs in the playlist. With Plex Media Server 1.43.6, Ithaca 1.0.4 can’t add that one, for the same reason as above. We don’t yet know if a TV shows Dolby Vision without it.</p>
+          <p>Plex copies the video without re-encoding it, and Ithaca adds a Dolby Vision label to the video’s header. A second label belongs in the playlist. With Plex Media Server 1.43.6, Ithaca can’t add that one, because the server leaves the video format out of the playlist. We don’t yet know if a TV shows Dolby Vision without it.</p>
           <p>If it doesn’t, 8.1 still contains an HDR10 picture and 8.4 an HLG picture. Profile 5 contains neither.</p>
         </>
       ),
@@ -90,8 +91,8 @@ export default {
       title: 'Other things that turn off Dolby Vision',
       body: (
         <ul>
-          <li><strong>Subtitles.</strong> With ASS or VobSub subtitles on, a profile 7 or 8 file in an MKV plays in standard range. SRT, and PGS in an MKV, normally don’t cause this.</li>
-          <li><strong>8-channel Dolby Digital Plus audio.</strong> Plex 1.43.6 won’t pass it through to Ithaca 1.0.4 unchanged. A profile 7 or 8 file in an MKV then plays in standard range.</li>
+          <li><strong>Subtitles.</strong> With VobSub subtitles on, a profile 7 or 8 file in an MKV plays in standard range. SRT, and PGS in an MKV, normally don’t cause this. ASS subtitles don’t either from version 1.0.5, but they lose their fonts, colors and positions.</li>
+          <li><strong>An older version of Ithaca.</strong> Up to 1.0.4, ASS subtitles or an 8-channel Dolby Digital Plus track made these files play in standard range.</li>
           <li><strong>Converted video.</strong> If the server can’t repackage a profile 5 file, or the TV has no HDR, Ithaca asks Plex to convert it, and the result is not Dolby Vision. Plex’s <a href="https://support.plex.tv/articles/hdr-to-sdr-tone-mapping/">article on converting HDR</a> describes formats compatible with HDR10. Profile 5 isn’t, so we can’t say how it will look.</li>
           <li><strong>The TV connection.</strong> The TV, its HDMI input, the cable and any receiver must all support Dolby Vision. <a href="https://support.apple.com/en-us/102339">Apple’s guide</a> lists what to check.</li>
         </ul>
