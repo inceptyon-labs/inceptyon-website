@@ -32,7 +32,7 @@ npm run preview         # Preview production build
 - `AllApps.jsx` + `AppDetails.jsx` - Every project as an icon in three groups. Details open under the row on phones and stay open below the wall from 1024px. From 1024px the right half holds the app's `screen` and its `more` screens, whole and at one height (`--shot`). Phones show only `screen`
 - `Support.jsx` - Support, privacy and terms links for every project that has them
 - `About.jsx`, `Footer.jsx` - Who we are, contact, copyright
-- `AppPage.jsx` - Layout for the app pages and guides, with `SirenPage.jsx` and `IthacaPage.jsx` for those two apps (see "App pages and guides")
+- `AppPage.jsx` - Layout for the app pages and guides, with `SirenPage.jsx`, `IthacaPage.jsx` and `ArgoPage.jsx` for those three apps (see "App pages and guides")
 - `Screen.jsx` - App screenshot with its smaller copy in `srcset`
 - `OpeningScreen.jsx` - A `Screen` that opens from its app icon, used in the opening and in the desktop details
 
@@ -66,6 +66,12 @@ Each file in `src/pages/` is one page, such as `/argo` or `/argo/frigate-notific
   - Movement follows the scroll in CSS (`animation-timeline`), inside `@supports` and `prefers-reduced-motion: no-preference`. The page must also look finished without it, so check it with reduced motion on. In the opening, the picture and the app's Home are the same film still placed alike, so the picture can shrink into the device.
   - The file checker is radio buttons and CSS `:has()`, with every result in the HTML. Its rules are those of Ithaca 1.0.5 (`StreamResolver.swift` and `docs/playback.md` in the Ithaca repo). Every combination must show exactly one result per row. The Dolby Vision guide states the same rules, so change both.
   - Pictures are in `public/home/ithaca/`. The two Home screens, Pick Something and Downloads come from the 1.0.5 Debug build's screenshot mode with a stand-in Plex server; the other screens and the film art are from `docs/app-store` in the Ithaca repo. Use only films with an open licence, and list each one in `CREDITS`.
+- `/argo` has its own layout too: `src/components/ArgoPage.jsx`, `argo.css` and `argo-page.js`.
+  - The page is one day at one house: the grounds are the app's own sky colors, from day to night, darkened where small text needs it. The large sentence is the app's (`Conditions.swift` in the Argo repo), so keep its wording.
+  - There are many Frigate apps. After the sentence come the alerts, a main feature that most other apps have too, so don't call them rare. Then comes what few apps do: cars coming and going, quiet rules, live video in the alert, the hours. The timeline and talk come after. "Four things most Frigate apps don't do" (`OTHERS`) was checked against other apps' App Store pages, so check again before changing it. Don't write "the only app".
+  - The camera picker and the quiet switches are form controls and CSS `:has()`. An alert is quiet only when everything in it is switched on, as in `Rules.swift`. The script only runs the timeline; without it the five pictures show side by side.
+  - Movement follows the scroll in CSS, with the same rules as `/ithaca`.
+  - Pictures are in `public/home/argo/`. The house photos and camera pictures are computer-made samples from `docs/app-store` and `app/DemoSources` in the Argo repo. `door-1`, `door-3`, `door-4` and `door-5` were made for this page from the front door picture. `driveway-left` was made from the driveway picture. The Lock Screen (`wallpaper`, a crop of the pool photo) is drawn in HTML, not a screenshot. The screens come from the 1.0.4 Debug build with its sample cameras. The TODAY strip is cut from the iPad screen and laid over it, so replace both together.
 - `kind: 'app'` has `facts`, `sections` and `questions`. `kind: 'guide'` has an `updated` date. `slug` is the project it belongs to.
 - Check every statement against the released version of the app, not `main`. When an app changes its price, requirements or data use, update its page and its support and privacy pages together.
 - `src/lib/schema.js` builds the structured data. No ratings or reviews unless they are real and shown on the page.

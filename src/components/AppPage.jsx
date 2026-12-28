@@ -203,7 +203,7 @@ export const Footer = () => (
   </footer>
 )
 
-// A page file can bring its own layout, as Siren and Ithaca do.
+// A page file can bring its own layout, as Siren, Ithaca and Argo do.
 const AppPage = ({ page, guides }) => {
   const project = getProject(page.slug)
   if (page.Layout) return <page.Layout page={page} project={project} guides={guides} />
