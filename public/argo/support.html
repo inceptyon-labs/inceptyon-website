@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Argo for Frigate support: sign-in, alerts and two-way talk</title>
-    <meta name="description" content="Help with Argo, the iPhone and iPad app for Frigate NVR: signing in, notifications, two-way talk and the demo.">
+    <meta name="description" content="Help with Argo, the iPhone, iPad and Apple Watch app for Frigate NVR: signing in, notifications, two-way talk, widgets and several servers.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://inceptyon.io/argo/support">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="Inceptyon Labs">
     <meta property="og:url" content="https://inceptyon.io/argo/support">
     <meta property="og:title" content="Argo for Frigate support: sign-in, alerts and two-way talk">
-    <meta property="og:description" content="Help with Argo, the iPhone and iPad app for Frigate NVR: signing in, notifications, two-way talk and the demo.">
+    <meta property="og:description" content="Help with Argo, the iPhone, iPad and Apple Watch app for Frigate NVR: signing in, notifications, two-way talk, widgets and several servers.">
     <meta property="og:image" content="https://inceptyon.io/og/argo.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -98,6 +98,18 @@
 
         <h2>Two-way talk doesn't work</h2>
         <p>The camera needs a speaker that go2rtc can reach (its "backchannel"), and Frigate's <code>go2rtc.webrtc.candidates</code> must list an address your device can reach on port 8555, the same setup talk needs in Frigate's own page.</p>
+
+        <h2>How do I move a camera?</h2>
+        <p>Open the camera's live view full screen and tap <strong>Move</strong>. Hold an arrow to turn the camera, and it stops when you let go. The button shows only for cameras that can move and have their <a href="https://docs.frigate.video/configuration/cameras/#setting-up-camera-ptz-controls">ONVIF connection set up in Frigate</a>. Pinching the picture zooms only the picture, not the camera.</p>
+
+        <h2>Can I add a second Frigate server?</h2>
+        <p>Yes. In Argo's Settings, tap <strong>Add another Frigate</strong> and sign in to it. Restart that server once, or its alerts don't start. An iPhone runs one VPN at a time, so if you reach both servers over Tailscale, they need to be on the same Tailscale network, or shared with it.</p>
+
+        <h2>Why does a widget show an older picture?</h2>
+        <p>iOS decides when a widget updates, and a widget is never live. Each one shows the time it is from. If Argo can't reach your server, the last picture stays, in gray. Tap the widget to open the camera live.</p>
+
+        <h2>The Apple Watch app can't reach my iPhone</h2>
+        <p>The Watch gets everything from Argo on your iPhone, so keep the iPhone close, with Bluetooth on, and stay signed in there. The Watch shows alerts and still pictures. Live video, clips and talk are on the iPhone and iPad. It needs watchOS 11 or later.</p>
 
         <h2>Is my video uploaded anywhere?</h2>
         <p>No. Video and snapshots go only between your device and your Frigate server. Details in the <a href="/argo/privacy">privacy policy</a>.</p>

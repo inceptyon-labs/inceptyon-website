@@ -481,10 +481,10 @@ export const PROJECTS = [
       { src: '/home/screens/argo-alerts-full-700.webp', width: 700, height: 1521, alt: 'A list of the day’s alerts in Argo' },
       { src: '/home/screens/argo-live-full-700.webp', width: 700, height: 1521, alt: 'Live video from the front door in Argo' },
     ],
-    instances: ['iOS', 'iPadOS'],
+    instances: ['iOS', 'iPadOS', 'watchOS'],
     stack: ['SWIFT', 'CLOUDFLARE WORKERS'],
     established_on: D(2026, 10, 31),
-    latest_release: D(2026, 12, 27),
+    latest_release: D(2026, 12, 30),
     logo: '/project-argo.png',
     links: [
       { label: 'APP STORE', href: 'https://apps.apple.com/us/app/argo-for-frigate/id6837063318' },

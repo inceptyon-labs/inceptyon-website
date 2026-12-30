@@ -87,11 +87,44 @@ const OTHERS = [
   { to: 'day', says: 'It shows the day hour by hour', more: 'Like a weather forecast.', picture: 'strip' },
 ]
 
-const Banner = ({ project, title, text, thumb, children }) => (
+/* The widgets on the Home Screen, each cut from a screenshot of one iPhone. */
+const WIDGETS = [
+  { name: 'w-camera', alt: 'The Camera widget, small: the pool, with the time of the picture.' },
+  { name: 'w-home', alt: 'The Home widget, small: someone at the front door, since 10:06 AM, checked 10:07 AM.' },
+  { name: 'w-camera-wide', wide: true, alt: 'The Camera widget, medium: a car in the driveway, 10:07 AM.' },
+  { name: 'w-home-wide', wide: true, alt: 'The Home widget, medium: the sentence, and the last seven hours with the number of alerts in each.' },
+]
+
+/* The saved views of Argo's own sample camera. argo.css says where each one points. */
+const VIEWS = [
+  ['yard', 'Whole yard'],
+  ['driveway', 'Driveway'],
+  ['palm', 'Palm tree'],
+]
+const ARROWS = [
+  ['up', 'Turn up', 'm6 15 6-6 6 6'],
+  ['left', 'Turn left', 'm15 6-6 6 6 6'],
+  ['right', 'Turn right', 'm9 6 6 6-6 6'],
+  ['down', 'Turn down', 'm6 9 6 6 6-6'],
+]
+const ZOOMS = [
+  ['in', 'Zoom in', 'M12 5v14M5 12h14'],
+  ['out', 'Zoom out', 'M5 12h14'],
+]
+const Hold = ({ move, label, path }) => (
+  <button type="button" className={move} data-move={move} aria-label={label}>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d={path} />
+    </svg>
+  </button>
+)
+
+const Banner = ({ project, title, place, text, thumb, children }) => (
   <div className="banner">
     <img src={project.icon} alt="" width="192" height="192" loading="lazy" decoding="async" />
     <p>
       <b>{title}</b>
+      {place && <b>{place}</b>}
       <span>{text}</span>
     </p>
     {thumb && (
@@ -169,7 +202,7 @@ const ArgoPage = ({ page, project, guides }) => (
             <p className="big">When Frigate raises an alert, your iPhone or iPad shows what it saw, where, and a picture. Tap it to watch live, or to play the clip if it’s over.</p>
           </div>
           <div className="screen">
-            <div className="phone">
+            <div className="phone locked">
               <Art name="wallpaper" widths={[400, 800]} webp={640} size={[900, 1956]} sizes="(min-width: 800px) 320px, 66vw" />
               <p aria-hidden="true">
                 Tuesday, June 9
@@ -321,6 +354,63 @@ const ArgoPage = ({ page, project, guides }) => (
           </div>
         </section>
 
+        <section className="glance pad" id="glance">
+          <div className="text">
+            <h2>See it without opening Argo</h2>
+            <p className="big">Put the sentence, the last seven hours or a camera’s latest picture on your Home Screen. The sentence also fits on your Lock Screen.</p>
+            <p>iOS decides when a widget updates, so each one says what time it’s from.</p>
+          </div>
+          <div className="phones">
+            <div className="phone board">
+              <img className="soft" src={`${ART}/wallpaper-soft-120.webp`} width="120" height="261" alt="" loading="lazy" decoding="async" />
+              <div className="widgets">
+                {WIDGETS.map(({ name, wide, alt }) => (
+                  <Art
+                    key={name}
+                    name={name}
+                    widths={[wide ? 600 : 300]}
+                    webp={wide ? 700 : 493}
+                    size={wide ? [1049, 493] : [493, 493]}
+                    sizes={wide ? '280px' : '130px'}
+                    alt={alt}
+                  />
+                ))}
+              </div>
+              <div className="dock">
+                <img src={project.icon} alt="" width="192" height="192" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div className="phone locked">
+              <Art name="wallpaper" widths={[400, 800]} webp={640} size={[900, 1956]} sizes="(min-width: 800px) 300px, 68vw" />
+              <p aria-hidden="true">
+                Tuesday, June 9
+                <b>10:08</b>
+              </p>
+              <div className="words">
+                <b>Someone at the front door</b>
+                <span>Since 10:06 AM</span>
+              </div>
+            </div>
+          </div>
+          <div className="wrist">
+            <div className="watches">
+              <div className="watch">
+                <Art name="watch-home" widths={[422]} webp={422} size={[422, 514]} sizes="211px" alt="Argo on Apple Watch: someone at the front door, and the alerts of the last 24 hours below." />
+              </div>
+              <div className="watch">
+                <Art name="watch-alert" widths={[422]} webp={422} size={[422, 514]} sizes="211px" alt="An alert on Apple Watch: someone with a parcel at the front door." />
+              </div>
+            </div>
+            <div className="text">
+              <h3>On your Apple Watch</h3>
+              <p>
+                The same sentence, the latest alerts with pictures, and a new picture from any camera. It asks your iPhone, so keep that in reach. Live video, clips and
+                talk stay on the iPhone and iPad.
+              </p>
+            </div>
+          </div>
+        </section>
+
         <section className="back pad">
           <div className="text">
             <h2>See when the parcel came</h2>
@@ -367,6 +457,51 @@ const ArgoPage = ({ page, project, guides }) => (
             </p>
           </div>
           <Phone name="phone-talk" alt="The front door live on iPhone. The microphone is on, and the button says “Talking, tap to stop”." />
+        </section>
+
+        <section className="move pad" id="move">
+          <div className="text">
+            <h2>Turn a camera</h2>
+            <p className="big">Hold an arrow and the camera turns. It stops when you let go. Plus and minus zoom in and out.</p>
+          </div>
+          <div className="yard">
+            <Art name="yard-night" widths={[1100, 2048]} webp={1100} size={[2048, 3072]} sizes="(min-width: 1000px) 90vw, 140vw" alt="A sample camera: a front yard at night, with a palm tree and a lit house across the street." />
+          </div>
+          <div className="controls">
+            <fieldset>
+              <legend>Saved views</legend>
+              {VIEWS.map(([value, label], i) => (
+                <label key={value}>
+                  <input type="radio" name="view" value={value} defaultChecked={i === 0} />
+                  {label}
+                </label>
+              ))}
+            </fieldset>
+            <div className="turn" role="group" aria-label="Turn the sample camera" hidden>
+              {ARROWS.map(([move, label, path]) => <Hold key={move} {...{ move, label, path }} />)}
+            </div>
+            <div className="zoom" role="group" aria-label="Zoom the sample camera" hidden>
+              {ZOOMS.map(([move, label, path]) => <Hold key={move} {...{ move, label, path }} />)}
+            </div>
+          </div>
+          <p className="which">
+            This works with cameras that can move, once you’ve <a href="https://docs.frigate.video/configuration/cameras/#setting-up-camera-ptz-controls">set up their controls in Frigate</a>.
+            The saved views are the ones in the camera. A fixed camera doesn’t show the arrows.
+          </p>
+        </section>
+
+        <section className="places pad" id="places">
+          <div className="text">
+            <h2>Home and the lake house, together</h2>
+            <p className="big">Do you run Frigate in more than one place? Add each one. Their cameras and alerts show together, each with the name you gave the place.</p>
+            <p>Each place has its own Frigate login, and Argo sends it only to that server. If one can’t be reached, the others still work and Argo says which one it can’t see.</p>
+            <p>An iPhone runs one VPN at a time. If you use Tailscale, both servers need to be on the same Tailscale network, or shared with it.</p>
+          </div>
+          <div className="both">
+            <Art name="two-home" widths={[600, 1110]} webp={800} size={[1110, 745]} sizes="(min-width: 1000px) 40vw, 92vw" alt="Home in Argo: the four cameras of the place called Home." />
+            <Art name="two-lake" widths={[600, 1110]} webp={800} size={[1110, 433]} sizes="(min-width: 1000px) 40vw, 92vw" alt="Below them, the two cameras of the place called Lake house." />
+            <Banner project={project} title="Dog detected in Pool Deck" place="Lake house" text="Detected on Pool" thumb="pool" />
+          </div>
         </section>
 
         <section className="private pad">
@@ -429,7 +564,7 @@ const ArgoPage = ({ page, project, guides }) => (
           <h2><b>$2.99</b> once, after 7 free days</h2>
           <div className="text">
             <p>That is the US price. The trial doesn’t turn into a charge. When it ends, Argo stops showing your cameras and alerts unless you buy it.</p>
-            <p>One purchase covers every iPhone and iPad on your Apple Account, and Family Sharing covers your family group. The sample cameras are always free.</p>
+            <p>One purchase covers every iPhone and iPad on your Apple Account, with the Apple Watch app. Family Sharing covers your family group. The sample cameras are always free.</p>
             <Get project={project} />
           </div>
         </section>

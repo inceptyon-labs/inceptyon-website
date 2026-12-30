@@ -133,12 +133,13 @@ html, body { background: #235a98; }
 
 .lock { background: var(--noon); }
 .screen { position: relative; display: grid; justify-items: center; }
-.lock .phone { position: relative; width: min(66vw, 20rem); }
-.lock .phone img { height: 100%; object-fit: cover; }
-.lock .phone::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0) 42%); }
-.lock .phone::after { content: ""; position: absolute; top: 1.8%; left: 50%; width: 29%; aspect-ratio: 3.4; border-radius: 99px; background: #000; transform: translateX(-50%); }
-.lock .phone p { position: absolute; inset: 9.5% 0 auto; container-type: inline-size; text-align: center; font-weight: 600; line-height: 1.2; }
-.lock .phone b { display: block; font-size: 32cqw; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+.lock .phone { width: min(66vw, 20rem); }
+.locked { position: relative; }
+.locked img { height: 100%; object-fit: cover; }
+.locked::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0) 42%); }
+.locked::after, .board::after { content: ""; position: absolute; top: 1.8%; left: 50%; width: 29%; aspect-ratio: 3.4; border-radius: 99px; background: #000; transform: translateX(-50%); }
+.locked p { position: absolute; inset: 9.5% 0 auto; container-type: inline-size; text-align: center; font-weight: 600; line-height: 1.2; }
+.locked p b { display: block; font-size: 32cqw; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
 .lock .banner { position: absolute; bottom: 13%; width: min(30rem, 100%); }
 .lock .banner .thumb img { object-position: 50% 50%; }
 @media (max-width: 999px) { .screen, .lock .more { margin-top: 2.5rem; } }
@@ -223,9 +224,63 @@ html, body { background: #235a98; }
   }
 }
 
+/* ── Widgets and the Watch ── */
+
+.glance { background: linear-gradient(#405a8d, #425686); }
+.phones { display: flex; }
+.glance .phone { position: relative; flex: none; width: 19rem; }
+.glance .board { z-index: 1; }
+.board .soft { height: 100%; object-fit: fill; transform: scale(1.12); }
+.board::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(6 22 34 / 0.34); }
+.widgets { position: absolute; z-index: 2; inset: 9.5% 6.5% auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.widgets img { border-radius: 20.5%; }
+.dock { position: absolute; z-index: 2; inset: auto 4% 1.9%; display: grid; place-items: center; padding: 4.5%; border-radius: 2.1rem; background: rgb(255 255 255 / 0.2); }
+.dock img { width: 17%; border-radius: 22.5%; }
+.widgets picture:nth-child(n + 3) img { grid-column: 1 / -1; border-radius: 9.63% / 20.5%; }
+.glance .locked::before { background: linear-gradient(rgb(0 0 0 / 0.55) 34%, rgb(0 0 0 / 0) 58%); }
+.locked .words { position: absolute; inset: 29.5% 8% auto; font-size: 0.875rem; font-weight: 500; line-height: 1.3; }
+.locked .words b { display: block; max-width: 9.5em; font-size: 1.0625rem; font-weight: 650; line-height: 1.2; }
+.watches { display: flex; gap: 1.5rem; }
+.watch { position: relative; width: min(12rem, 42vw); padding: min(0.55rem, 2.2vw); border-radius: 23% / 19.4%; background: #05070c; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.28); }
+.watch::after { content: ""; position: absolute; top: 27%; right: -0.42rem; width: 0.42rem; height: 19%; border-radius: 0 0.25rem 0.25rem 0; background: #a9b4c6; }
+.watch img { border-radius: 18% / 14.8%; }
+.wrist > .text { margin-top: 1.5rem; }
+.argo .wrist h3 + p { margin-top: 0.35rem; }
+@media (max-width: 799px) {
+  .phones { gap: 1.25rem; margin: 2.5rem calc(var(--side) * -1) 1.5rem; padding: 0.5rem var(--side) 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); }
+  .glance .phone { width: min(74vw, 19rem); scroll-snap-align: start; }
+}
+@media (min-width: 800px) {
+  .phones { flex-direction: row-reverse; justify-content: flex-end; gap: 1.75rem; margin-block: 3.5rem; }
+  .glance .phone { width: min(22rem, 40vw); }
+}
+@media (min-width: 800px) and (max-width: 1099px) {
+  .wrist { display: grid; grid-template-columns: auto 1fr; gap: 2.5rem; align-items: center; }
+  .wrist > .text { margin: 0; }
+}
+@media (min-width: 1100px) {
+  .glance { display: grid; grid-template: auto 1fr / 1fr auto; column-gap: clamp(2.5rem, 5vw, 6rem); }
+  .phones { grid-area: 1 / 2 / 3; gap: 0; margin: 0; }
+  .glance .locked { margin-top: 4.5rem; }
+  .glance .phone { width: 19rem; }
+  .glance .locked { margin-right: -3.5rem; }
+  .board { align-self: start; }
+  .wrist { align-self: end; margin-top: 3.5rem; }
+}
+@media (min-width: 1300px) { .glance .locked { margin-right: 1.75rem; } .glance .phone { width: min(24rem, 23vw); } }
+
+/* The Lock Screen comes out from behind the Home Screen of the same iPhone. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 800px) {
+    .phones { view-timeline: --phones block; }
+    .glance .locked { animation: from-behind linear both; animation-timeline: --phones; animation-range: cover 16% cover 40%; }
+    @keyframes from-behind { from { transform: translateX(72%) scale(0.94); } }
+  }
+}
+
 /* ── The timeline ── */
 
-.back { display: grid; gap: clamp(2rem, 4vw, 3.5rem); background: linear-gradient(#405a8d, var(--dusk)); }
+.back { display: grid; gap: clamp(2rem, 4vw, 3.5rem); background: linear-gradient(#425686, var(--dusk)); }
 .recorder { width: min(100%, 72rem, 125svh); margin-inline: auto; }
 .frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr)); gap: 0.75rem; }
 .frames img { border-radius: 0.6rem; }
@@ -390,6 +445,68 @@ html, body { background: #235a98; }
   .talk .photo { grid-row: 1; align-self: stretch; }
   .talk > .text { padding-block: 4rem; padding-right: 0; }
   .talk > .phone { width: min(20vw, 21rem); margin: 5rem var(--side) 5rem auto; }
+}
+
+/* ── A camera that turns ── */
+
+.move { background: #07090e; }
+.yard { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #05080e; }
+/* --x and --y are the point of the photo in the middle of the view, --z is the zoom. argo-page.js changes them by hand. */
+.yard img { --x: 0.5; --y: 0.37; --z: 1.05; transform: translate(calc((0.5 - var(--x) * var(--z)) * 100%), calc((0.1875 - var(--y) * var(--z)) * 100%)) scale(var(--z)); transform-origin: 0 0; }
+.move:has([value="driveway"]:checked) .yard img { --x: 0.56; --y: 0.72; --z: 1.2; }
+.move:has([value="palm"]:checked) .yard img { --x: 0.28; --y: 0.375; --z: 2; }
+@media (prefers-reduced-motion: no-preference) { .move:not(.by-hand) .yard img { transition: transform 1.4s cubic-bezier(0.45, 0.05, 0.25, 1); } }
+.controls { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 1.75rem clamp(1rem, 9vw, 4rem); }
+.controls fieldset { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.controls legend { margin-bottom: 0.6rem; font-weight: 600; }
+.controls label { position: relative; display: flex; align-items: center; min-height: 46px; padding: 0.3rem clamp(0.85rem, 3.6vw, 1.1rem); border-radius: 99px; background: rgb(255 255 255 / 0.16); font-weight: 600; cursor: pointer; transition: background-color 150ms, color 150ms; }
+.controls input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.controls label:has(:checked) { background: #fff; color: #10151f; }
+.controls label:has(:focus-visible) { outline: 3px solid var(--amber); outline-offset: 3px; }
+.turn { display: grid; grid-template: "a up b" "left c right" "d down e" / 56px 56px 56px; gap: 0.25rem 0.5rem; }
+.zoom { display: grid; gap: 0.75rem; }
+.controls [hidden] { display: none; }
+.controls button { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgb(255 255 255 / 0.16); color: #fff; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+@media (hover: hover) { .controls button:hover { background: rgb(255 255 255 / 0.26); } }
+.controls .held-down { background: #fff; color: #10151f; }
+.controls :is(.up, .down, .left, .right) { grid-area: var(--place); }
+.controls .up { --place: up; }
+.controls .down { --place: down; }
+.controls .left { --place: left; }
+.controls .right { --place: right; }
+.controls svg { width: 28px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.which { max-width: 36rem; font-size: 1.0625rem; line-height: 1.55; }
+.which a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.which a:hover { text-decoration-thickness: 3px; }
+@media (max-width: 1099px) {
+  .yard { margin: 2.5rem calc(var(--side) * -1) 1.75rem; }
+  .which { margin-top: 2rem; }
+}
+@media (min-width: 1100px) {
+  .move { display: grid; grid-template: auto auto auto / minmax(0, 1fr) min(61vw, 66rem); align-content: center; align-items: start; gap: 2rem clamp(2.5rem, 4vw, 5rem); }
+  .yard { grid-area: 1 / 2 / 4; align-self: center; border-radius: 1rem; }
+  .controls { justify-content: start; }
+}
+
+/* ── More than one place ── */
+
+.places { background: linear-gradient(#22365f, #1b2c52); }
+.both { display: grid; gap: 0.75rem; }
+.both > picture img { border-radius: 6.8% / 10.1%; }
+.both > picture + picture img { border-radius: 6.8% / 17.4%; }
+.both .banner { position: relative; justify-self: end; width: min(26rem, 94%); margin-top: -1.1rem; }
+@media (max-width: 999px) { .both { max-width: 40rem; margin-top: 2.5rem; } }
+@media (min-width: 1000px) {
+  .places { display: grid; grid-template-columns: 1fr min(44vw, 40rem); gap: clamp(3rem, 6vw, 7rem); align-items: center; }
+}
+/* The second place joins the first. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .both { view-timeline: --both block; }
+    .both > picture + picture img { animation: join linear both; animation-timeline: --both; animation-range: cover 14% cover 32%; }
+    .both .banner { animation: arrive linear both; animation-timeline: --both; animation-range: cover 30% cover 40%; }
+    @keyframes join { from { transform: translate(24%, 38%); } }
+  }
 }
 
 /* ── Privacy, setup, price ── */

@@ -62,7 +62,7 @@
         <header>
             <div class="kicker">Argo for Frigate</div>
             <h1>Privacy Policy</h1>
-            <div class="updated">Effective December 27, 2026</div>
+            <div class="updated">Effective December 30, 2026</div>
             <nav class="top-links" aria-label="Argo">
                 <a href="/argo">About Argo</a>
                 <a href="https://apps.apple.com/us/app/argo-for-frigate/id6837063318">App Store</a>
@@ -75,13 +75,15 @@
         </div>
 
         <h2>What stays on your device</h2>
-        <p>Your Frigate address, username and password, the certificate you chose to trust, and your Frigate login token are kept in the iOS Keychain on this device only. They are not included in backups that go to another device. Your settings (camera names, which alerts are quiet, and where home is if you set it) also stay on the device. Signing out removes the login.</p>
+        <p>Your Frigate address, username and password, the certificate you chose to trust, and your Frigate login token are kept in the iOS Keychain on this device only. They are not included in backups that go to another device. Your settings (camera names, which alerts are quiet, and where home is if you set it) also stay on the device. Signing out removes the login. If you add more than one Frigate server, Argo keeps a separate login for each and sends it only to that server.</p>
+        <p>If you use Argo's widgets, the last picture of each camera you chose is kept on the device, for when your server can't be reached. It is not included in backups, and it is deleted when you sign out.</p>
+        <p>The Apple Watch app gets its alerts and pictures from Argo on your iPhone. Your login stays on the iPhone, and the Watch keeps none of it after you leave the app.</p>
 
         <h2>Your Frigate server</h2>
-        <p>Everything you watch in Argo, live video, sound, snapshots, clips and alert details, comes directly from the Frigate server you sign in to, over your home network or your own VPN such as Tailscale. When you talk through a camera, your voice goes directly to your Frigate server. Inceptyon Labs is not involved in any of this and has no access to your server.</p>
+        <p>Everything you watch in Argo, live video, sound, snapshots, clips and alert details, comes directly from the Frigate server or servers you sign in to, over your home network or your own VPN such as Tailscale. When you talk through a camera, your voice goes directly to your Frigate server. Inceptyon Labs is not involved in any of this and has no access to your server.</p>
 
         <h2>Notifications</h2>
-        <p>Notifications are optional. When you turn them on, Argo registers your device with the Argo relay, a service run by Inceptyon Labs on Cloudflare. The relay stores:</p>
+        <p>Notifications are optional. When you turn them on, Argo registers your device with the Argo relay, a service run by Inceptyon Labs on Cloudflare. If you use more than one Frigate server, there is a separate record for each. The relay stores:</p>
         <ul>
             <li>the push token Apple gives this app on your device,</li>
             <li>a random ID for your device, and a hashed key that lets only the app change or delete that record,</li>
@@ -90,10 +92,10 @@
             <li>whether notifications are paused, a counter for those changes, when a paused app last checked in, and when the last alert was delivered (kept for 30 days).</li>
         </ul>
         <p>Frigate encrypts each alert for your device before sending it. The relay passes the encrypted alert to Apple's push service unchanged and cannot read it; Argo decrypts it on your device and fetches the picture from your own Frigate server. The relay keeps no record of alert contents. With each alert, Frigate also sends the contact email address from its own notification settings. The relay does not store it. Like any web service, Cloudflare sees the IP address of your device when Argo contacts the relay, and of your Frigate server when it sends an alert. The relay uses your device's address briefly to limit sign-ups; it does not store it.</p>
-        <p>Turning notifications off pauses delivery. Signing out deletes your device's record from the relay. The random ID stays on a list of removed devices, so that late alerts for it are refused.</p>
+        <p>Turning notifications off pauses delivery. Signing out of a server deletes its record from the relay. The random ID stays on a list of removed devices, so that late alerts for it are refused.</p>
 
         <h2>Location</h2>
-        <p>If you ask Argo to keep alerts quiet while you're home, it uses iOS region monitoring to learn only whether you are within about 150 metres of the place you set as home. Your location stays on your device and is never sent to us or to your Frigate server. Without this setting, Argo does not use location at all.</p>
+        <p>If you ask Argo to keep alerts quiet while you're home, it uses iOS region monitoring to learn only whether you are within about 150 metres of the place you set as home. Each Frigate server can have its own place. Your location stays on your device and is never sent to us or to your Frigate server. Without this setting, Argo does not use location at all.</p>
 
         <h2>Microphone and photos</h2>
         <p>Argo uses the microphone only while you are talking through a camera, and only after you allow it. It adds clips to your photo library only when you choose to save one.</p>

@@ -4,15 +4,15 @@ export default {
   path: '/argo',
   slug: 'argo',
   kind: 'app',
-  title: 'Argo: iPhone and iPad app for Frigate NVR',
+  title: 'Argo: Frigate NVR app for iPhone, iPad and Apple Watch',
   description:
-    'An iPhone and iPad app for Frigate NVR that says what’s happening in plain words, plays live video inside the alert and stays quiet when it’s only the cat.',
+    'A Frigate NVR app for iPhone, iPad and Apple Watch that says what’s happening in plain words, plays live video inside the alert and stays quiet for the cat.',
   heading: 'Argo for Frigate',
   Layout: ArgoPage,
-  lead: 'An iPhone and iPad app for the Frigate camera recorder you run at home. It alerts you when something happens, and says what in words everyone at home understands.',
+  lead: 'An iPhone, iPad and Apple Watch app for the Frigate camera recorder you run at home. It alerts you when something happens, and says what in words everyone at home understands.',
   facts: [
     ['Server', 'A Frigate server your device can reach, and a Frigate login'],
-    ['Works on', 'iPhone and iPad with iOS or iPadOS 18 or later'],
+    ['Works on', 'iPhone and iPad with iOS or iPadOS 18 or later, and Apple Watch with watchOS 11 or later'],
     ['Tested with', 'Frigate 0.18'],
   ],
   questions: [
@@ -45,6 +45,10 @@ export default {
     {
       q: 'Can I try it without a Frigate server?',
       a: <p>Yes. Tap “Try it with sample cameras” on the sign-in screen. The sample cameras are always free.</p>,
+    },
+    {
+      q: 'Does the Watch app work without my iPhone?',
+      a: <p>No. The Watch asks your iPhone, so the iPhone has to be in reach. It works wherever the iPhone can reach Frigate, at home or on your VPN.</p>,
     },
     {
       q: 'What if Frigate’s certificate changes?',
