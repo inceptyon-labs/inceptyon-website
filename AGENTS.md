@@ -84,7 +84,7 @@ Each file in `src/pages/` is one page, such as `/argo` or `/argo/frigate-notific
 - `kind: 'app'` has `facts`, `sections` and `questions`. `kind: 'guide'` has an `updated` date. `slug` is the project it belongs to.
 - Check every statement against the released version of the app, not `main`. When an app changes its price, requirements or data use, update its page and its support and privacy pages together.
 - `src/lib/schema.js` builds the structured data. No ratings or reviews unless they are real and shown on the page.
-- `dist/sitemap.xml` and `dist/llms.txt` are generated. A new page appears in the sitemap by itself.
+- `dist/sitemap.xml` and `dist/llms.txt` are generated. A new page appears in the sitemap by itself. Its date there is the last commit to the page's own files (`sources` in `scripts/prerender.js`), so a page built from other files needs them added.
 - `public/_headers` sets the security and cache headers, and `public/404.html` makes unknown addresses return 404.
 
 ### Support, privacy and terms pages
