@@ -127,7 +127,7 @@ export const PROJECTS = [
     instances: ['macOS'],
     stack: ['SWIFT', 'MLX', 'YAML'],
     established_on: D(2025, 1, 8),
-    latest_release: D(2026, 4, 5),
+    latest_release: D(2026, 12, 27),
     logo: '/project-gargantua.png',
     links: [
       { label: 'WEBSITE', href: 'https://gargantua.inceptyon.io' },
@@ -158,7 +158,7 @@ export const PROJECTS = [
     instances: ['iOS', 'macOS'],
     stack: ['SWIFT', 'SWIFTDATA'],
     established_on: D(2025, 3, 10),
-    latest_release: D(2026, 11, 8),
+    latest_release: D(2026, 12, 28),
     logo: '/project-mise.png',
     links: [
       { label: 'APP STORE', href: 'https://apps.apple.com/us/app/mise-from-list-to-table/id6761640072' },
@@ -297,7 +297,7 @@ export const PROJECTS = [
     instances: ['macOS', 'WIN', 'LINUX'],
     stack: ['TAURI', 'REACT'],
     established_on: D(2026, 3, 4),
-    latest_release: D(2026, 4, 24),
+    latest_release: D(2026, 11, 28),
     logo: '/project-tars.svg',
     links: [
       { label: 'GITHUB', href: 'https://github.com/inceptyon-labs/TARS' },
@@ -449,7 +449,7 @@ export const PROJECTS = [
     instances: ['tvOS', 'iOS', 'iPadOS'],
     stack: ['SWIFT', 'VLCKIT', 'RUST'],
     established_on: D(2026, 10, 17),
-    latest_release: D(2026, 12, 22),
+    latest_release: D(2026, 12, 28),
     logo: '/project-ithaca.png',
     links: [
       { label: 'APP STORE', href: 'https://apps.apple.com/us/app/ithaca-for-plex/id6837716351' },
@@ -518,7 +518,7 @@ export const PROJECTS = [
     instances: ['iOS', 'iPadOS', 'watchOS'],
     stack: ['SWIFT', 'SWIFTDATA'],
     established_on: D(2026, 11, 24),
-    latest_release: D(2026, 12, 20),
+    latest_release: D(2026, 12, 30),
     logo: '/project-siren.png',
     links: [
       { label: 'APP STORE', href: 'https://apps.apple.com/us/app/siren-audiobooks/id6838914918' },
