@@ -39,10 +39,11 @@
         .wrap { max-width: 640px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
         header { text-align: center; padding-bottom: 2.5rem; }
         .kicker {
+            display: block; margin-bottom: 0.75rem;
             font-size: 12px; font-weight: 600; letter-spacing: 0.18em;
             text-transform: uppercase; color: var(--steel);
         }
-        h1 { font-size: 2rem; font-weight: 700; color: var(--bone); margin-top: 0.75rem; }
+        h1 { font-size: 2rem; font-weight: 700; color: var(--bone); }
         .updated { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
         .rule { border: none; height: 1px; background: var(--hairline); margin: 2.5rem auto; width: 100%; }
         h2 { font-size: 1.2rem; font-weight: 600; color: var(--bone); margin: 2.25rem 0 0.75rem; }
@@ -63,8 +64,7 @@
 <body>
     <main class="wrap">
         <header>
-            <div class="kicker">Siren Audiobooks</div>
-            <h1>Support</h1>
+            <h1><span class="kicker">Siren Audiobooks</span> Support</h1>
             <nav class="top-links" aria-label="Siren">
                 <a href="/siren">About Siren</a>
                 <a href="https://apps.apple.com/us/app/siren-audiobooks/id6838914918">App Store</a>

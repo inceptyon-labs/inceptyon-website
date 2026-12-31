@@ -39,11 +39,12 @@
         .wrap { max-width: 640px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
         header { text-align: center; padding-bottom: 2.5rem; }
         .kicker {
+            display: block; margin-bottom: 0.75rem;
             font-family: -apple-system, "SF Pro Text", sans-serif;
             font-size: 12px; font-weight: 600; letter-spacing: 0.18em;
             text-transform: uppercase; color: var(--brass-bright);
         }
-        h1 { font-size: 2rem; font-weight: 700; color: var(--brass-bright); margin-top: 0.75rem; }
+        h1 { font-size: 2rem; font-weight: 700; color: var(--brass-bright); }
         .rule {
             border: none; height: 1px; background: var(--hairline);
             margin: 2.5rem auto; width: 100%; position: relative; overflow: visible;
@@ -69,8 +70,7 @@
 <body>
     <main class="wrap">
         <header>
-            <div class="kicker">Ephemeris</div>
-            <h1>Support</h1>
+            <h1><span class="kicker">Ephemeris</span> Support</h1>
             <nav class="top-links" aria-label="Ephemeris">
                 <a href="/ephemeris">About Ephemeris</a>
                 <a href="https://apps.apple.com/us/app/ephemeris-daily-star-puzzles/id6797104170">App Store</a>
