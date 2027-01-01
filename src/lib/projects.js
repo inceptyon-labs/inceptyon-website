@@ -134,6 +134,7 @@ export const PROJECTS = [
       { label: 'GITHUB', href: 'https://github.com/inceptyon-labs/gargantua' },
     ],
     primary_link: 'https://gargantua.inceptyon.io',
+    schema_id: 'https://gargantua.inceptyon.io/#software',
   },
   {
     code: '05',

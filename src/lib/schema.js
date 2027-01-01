@@ -21,7 +21,7 @@ const app = (project, name) => {
   const code = hrefs(project, (label) => label === 'GITHUB')
   return {
     '@type': project.game ? ['VideoGame', mobile] : mobile,
-    '@id': `${SITE}/#app-${project.slug}`,
+    '@id': project.schema_id ?? `${SITE}/#app-${project.slug}`,
     name: project.title,
     ...(name && name !== project.title && { alternateName: name }),
     description: project.plain,

@@ -18,7 +18,11 @@ const About = () => (
         <p className="mt-4 text-[1.125rem] lg:text-[1.25rem]">
           Inceptyon Labs is an independent software studio in Tampa, Florida, started in 2024. Some of
           our projects are apps and games for anyone. Others are tools we built for ourselves and then
-          shared. We work on whatever interests us, so the list runs from wine to{' '}
+          shared, such as{' '}
+          <a href="https://gargantua.inceptyon.io/" className="underline underline-offset-4 hover:decoration-2">
+            Gargantua, a Mac cleaner
+          </a>
+          . We work on whatever interests us, so the list runs from wine to{' '}
           <a href="https://sequentyol.com/" className="underline underline-offset-4 hover:decoration-2">
             number sequences
           </a>
